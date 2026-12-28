@@ -5,6 +5,8 @@ from sqlalchemy.orm import Session
 from controllers.base_controller import BaseController
 from repositories.equipo_repository import EquipoRepository
 from repositories.pokemon_repository import PokemonRepository
+from services import CalculadoraEstadisticas, ReglasJuego, ValidadorConfiguracion, cargar_reglas
+from services.validador_configuracion import STAT_KEYS
 
 
 class PokemonController(BaseController):
@@ -15,10 +17,14 @@ class PokemonController(BaseController):
         session_factory,
         pokemon_repository: PokemonRepository | None = None,
         equipo_repository: EquipoRepository | None = None,
+        reglas: ReglasJuego | None = None,
     ):
         super().__init__(session_factory)
         self.repository = pokemon_repository or PokemonRepository()
         self.equipo_repository = equipo_repository or EquipoRepository()
+        self.reglas = reglas or cargar_reglas()
+        self.validador = ValidadorConfiguracion(self.reglas)
+        self.calculadora = CalculadoraEstadisticas()
 
     def listar_especies(self, busqueda: str | None = None) -> list[dict]:
         def operation(session: Session) -> list[dict]:
@@ -105,3 +111,124 @@ class PokemonController(BaseController):
             return name
 
         return self.ejecutar(operation, commit=True)
+
+    def listar_objetos(self) -> list[dict]:
+        def operation(session: Session) -> list[dict]:
+            return [
+                {"id": item.id, "nombre": item.nombre, "categoria": item.categoria,
+                 "descripcion": item.descripcion, "efecto": item.efecto}
+                for item in self.repository.listar_objetos(session)
+            ]
+        return self.ejecutar(operation)
+
+    def listar_movimientos_compatibles(self, pokemon_id: int) -> list[dict]:
+        def operation(session: Session) -> list[dict]:
+            pokemon = self.repository.buscar_configuracion_completa(session, pokemon_id)
+            if pokemon is None:
+                raise ValueError("El Pokémon configurado no existe.")
+            return [
+                {"id": move.id, "nombre": move.nombre, "tipo": move.tipo_elemental,
+                 "categoria": move.categoria, "potencia": move.potencia,
+                 "precision": move.precision, "pp": move.pp}
+                for move in self.repository.listar_movimientos_compatibles(session, pokemon.especie_id)
+            ]
+        return self.ejecutar(operation)
+
+    def obtener_configuracion(self, pokemon_id: int) -> dict:
+        def operation(session: Session) -> dict:
+            pokemon = self.repository.buscar_configuracion_completa(session, pokemon_id)
+            if pokemon is None:
+                raise ValueError("El Pokémon configurado no existe.")
+            ivs = {stat: getattr(pokemon, f"iv_{stat}") for stat in STAT_KEYS}
+            evs = {stat: getattr(pokemon, f"ev_{stat}") for stat in STAT_KEYS}
+            base_stats = pokemon.especie.estadisticas_base
+            calculated = self.calculadora.calcular(
+                base_stats, ivs, evs, pokemon.nivel, pokemon.naturaleza
+            )
+            return {
+                "id": pokemon.id,
+                "equipo_id": pokemon.equipo_id,
+                "especie_id": pokemon.especie_id,
+                "num_pokedex": pokemon.especie.num_pokedex,
+                "nombre": pokemon.especie.nombre,
+                "tipo1": pokemon.especie.tipo1,
+                "tipo2": pokemon.especie.tipo2,
+                "nivel": pokemon.nivel,
+                "habilidad": pokemon.habilidad,
+                "naturaleza": pokemon.naturaleza,
+                "objeto_id": pokemon.objeto_id,
+                "objeto_nombre": pokemon.objeto.nombre if pokemon.objeto else None,
+                "ivs": ivs,
+                "evs": evs,
+                "estadisticas_base": base_stats,
+                "estadisticas_finales": calculated,
+                "movimientos": [
+                    {"slot": entry.slot, "movimiento_id": entry.movimiento_id,
+                     "nombre": entry.movimiento.nombre}
+                    for entry in pokemon.movimientos_equipados
+                ],
+            }
+        return self.ejecutar(operation)
+
+    def guardar_configuracion(self, pokemon_id: int, data: dict) -> dict:
+        """Guarda estadísticas, habilidad, naturaleza, objeto y movimientos en una transacción."""
+        if not isinstance(data, dict):
+            raise ValueError("La configuración recibida no es válida.")
+        normalized = self.validador.validar_configuracion(data)
+        objeto_id = data.get("objeto_id")
+        if objeto_id in (None, ""):
+            objeto_id = None
+        elif isinstance(objeto_id, bool) or not isinstance(objeto_id, int) or objeto_id <= 0:
+            raise ValueError("Selecciona un objeto válido.")
+
+        raw_moves = data.get("movimientos", [])
+        if not isinstance(raw_moves, list):
+            raise ValueError("Los movimientos deben proporcionarse como una lista.")
+        if len(raw_moves) > 4:
+            raise ValueError("Un Pokémon no puede tener más de cuatro movimientos.")
+        normalized_moves: list[dict] = []
+        occupied_slots: set[int] = set()
+        for entry in raw_moves:
+            if not isinstance(entry, dict):
+                raise ValueError("Cada movimiento debe incluir su posición y su identificador.")
+            slot = entry.get("slot")
+            move_id = entry.get("movimiento_id")
+            if isinstance(slot, bool) or not isinstance(slot, int) or slot not in (1, 2, 3, 4):
+                raise ValueError("Las posiciones de movimientos deben estar entre 1 y 4.")
+            if slot in occupied_slots:
+                raise ValueError(f"La posición {slot} está repetida.")
+            if isinstance(move_id, bool) or not isinstance(move_id, int) or move_id <= 0:
+                raise ValueError("Selecciona un movimiento válido en cada posición ocupada.")
+            occupied_slots.add(slot)
+            normalized_moves.append({"slot": slot, "movimiento_id": move_id})
+
+        def operation(session: Session) -> dict:
+            pokemon = self.repository.buscar_configuracion_completa(session, pokemon_id)
+            if pokemon is None:
+                raise ValueError("El Pokémon configurado no existe.")
+            if objeto_id is not None and self.repository.buscar_objeto(session, objeto_id) is None:
+                raise ValueError("El objeto seleccionado no existe en el catálogo.")
+
+            compatible_ids = self.repository.listar_movimientos_compatibles_ids(
+                session, pokemon.especie_id
+            )
+            for entry in normalized_moves:
+                if entry["movimiento_id"] not in compatible_ids:
+                    raise ValueError(
+                        "Uno de los movimientos seleccionados no es compatible con esta especie. "
+                        "Comprueba el catálogo de aprendizajes."
+                    )
+
+            pokemon.nivel = normalized["nivel"]
+            pokemon.habilidad = normalized["habilidad"]
+            pokemon.naturaleza = normalized["naturaleza"]
+            for stat in STAT_KEYS:
+                setattr(pokemon, f"iv_{stat}", normalized["ivs"][stat])
+                setattr(pokemon, f"ev_{stat}", normalized["evs"][stat])
+            pokemon.objeto_id = objeto_id
+            self.repository.reemplazar_movimientos(session, pokemon, normalized_moves)
+            session.flush()
+            return {"id": pokemon.id}
+
+        self.ejecutar(operation, commit=True)
+        return self.obtener_configuracion(pokemon_id)

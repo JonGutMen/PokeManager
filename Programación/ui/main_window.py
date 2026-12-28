@@ -20,6 +20,7 @@ from ui.dialogs import (
 )
 from ui.pages.catalog_page import CatalogPage
 from ui.pages.dashboard_page import DashboardPage
+from ui.pokemon_config_dialog import PokemonConfigDialog, SelectPokemonDialog
 
 
 class MainWindow(QMainWindow):
@@ -162,6 +163,7 @@ class MainWindow(QMainWindow):
         self.teams_page.add_record_action("Eliminar equipo", "delete_team")
         self.teams_page.add_record_action("Añadir Pokémon", "add_pokemon")
         self.teams_page.add_record_action("Retirar Pokémon", "remove_pokemon")
+        self.teams_page.add_record_action("Configurar Pokémon", "configure_pokemon")
         self.teams_page.record_action_requested.connect(self._team_record_action)
 
         self.pokedex_page = self._add_catalog_page(
@@ -324,6 +326,48 @@ class MainWindow(QMainWindow):
             self._add_pokemon(team_id)
         elif action == "remove_pokemon":
             self._remove_pokemon(team_id)
+        elif action == "configure_pokemon":
+            self._configure_pokemon(team_id)
+
+
+    def _configure_pokemon(self, team_id: int) -> None:
+        """Abre el selector y el editor de configuración del Pokémon elegido."""
+        try:
+            pokemon_list = self.pokemon_controller.listar_pokemon_equipo(team_id)
+            if not pokemon_list:
+                QMessageBox.information(
+                    self, "Equipo vacío",
+                    "Añade primero un Pokémon al equipo para poder configurarlo.",
+                )
+                return
+
+            selector = SelectPokemonDialog(pokemon_list, self)
+            if not selector.exec():
+                return
+            pokemon_id = selector.pokemon_id()
+            if pokemon_id is None:
+                return
+
+            details = self.pokemon_controller.obtener_configuracion(pokemon_id)
+            objects = self.pokemon_controller.listar_objetos()
+            compatible_moves = self.pokemon_controller.listar_movimientos_compatibles(pokemon_id)
+            dialog = PokemonConfigDialog(
+                details, objects, compatible_moves, self, rules=self.pokemon_controller.reglas
+            )
+            if not dialog.exec():
+                return
+
+            updated = self.pokemon_controller.guardar_configuracion(pokemon_id, dialog.values())
+            self.refresh_data()
+            final_stats = updated["estadisticas_finales"]
+            self.statusBar().showMessage(
+                f"Configuración de {updated['nombre']} guardada. "
+                f"PS {final_stats['hp']} · Atq. {final_stats['ataque']} · "
+                f"Def. {final_stats['defensa']} · Vel. {final_stats['velocidad']}",
+                9000,
+            )
+        except Exception as exc:
+            self._show_error("No se pudo guardar la configuración", exc)
 
     def _delete_team(self, team_id: int) -> None:
         team_name = self._selected_cell_text(self.teams_page, 1)

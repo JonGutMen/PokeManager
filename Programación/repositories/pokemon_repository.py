@@ -1,9 +1,12 @@
 """Consultas y operaciones de persistencia para especies y Pokémon configurados."""
 
 from sqlalchemy import select
-from sqlalchemy.orm import Session, joinedload
+from sqlalchemy.orm import Session, joinedload, selectinload
 
-from database.models import EspeciePokemon, PokemonConfigurado
+from database.models import (
+    AprendizajeMovimiento, EspeciePokemon, Movimiento, MovimientoEquipado,
+    Objeto, PokemonConfigurado,
+)
 
 
 class PokemonRepository:
@@ -58,6 +61,55 @@ class PokemonRepository:
         session.add(pokemon)
         session.flush()
         return pokemon
+
+
+    def buscar_configuracion_completa(self, session: Session, pokemon_id: int) -> PokemonConfigurado | None:
+        statement = (
+            select(PokemonConfigurado)
+            .where(PokemonConfigurado.id == pokemon_id)
+            .options(
+                joinedload(PokemonConfigurado.especie),
+                joinedload(PokemonConfigurado.objeto),
+                selectinload(PokemonConfigurado.movimientos_equipados).joinedload(MovimientoEquipado.movimiento),
+            )
+        )
+        return session.scalars(statement).unique().first()
+
+    def listar_objetos(self, session: Session) -> list[Objeto]:
+        return list(session.scalars(select(Objeto).order_by(Objeto.nombre.asc())).all())
+
+    def buscar_objeto(self, session: Session, objeto_id: int) -> Objeto | None:
+        return session.get(Objeto, objeto_id)
+
+    def listar_movimientos_compatibles(self, session: Session, especie_id: int) -> list[Movimiento]:
+        statement = (
+            select(Movimiento)
+            .join(AprendizajeMovimiento, AprendizajeMovimiento.movimiento_id == Movimiento.id)
+            .where(AprendizajeMovimiento.especie_id == especie_id)
+            .order_by(Movimiento.nombre.asc())
+        )
+        return list(session.scalars(statement).all())
+
+    def listar_movimientos_compatibles_ids(self, session: Session, especie_id: int) -> set[int]:
+        statement = select(AprendizajeMovimiento.movimiento_id).where(
+            AprendizajeMovimiento.especie_id == especie_id
+        )
+        return set(session.scalars(statement).all())
+
+    def reemplazar_movimientos(self, session: Session, pokemon: PokemonConfigurado, entries: list[dict]) -> None:
+        # Se elimina primero en una operación de flush independiente para evitar
+        # colisiones temporales con UNIQUE(pokemon_id, slot) al editar un slot.
+        pokemon.movimientos_equipados.clear()
+        session.flush()
+        for entry in entries:
+            session.add(
+                MovimientoEquipado(
+                    pokemon_id=pokemon.id,
+                    slot=entry["slot"],
+                    movimiento_id=entry["movimiento_id"],
+                )
+            )
+        session.flush()
 
     def eliminar_configuracion(self, session: Session, pokemon: PokemonConfigurado) -> None:
         session.delete(pokemon)
