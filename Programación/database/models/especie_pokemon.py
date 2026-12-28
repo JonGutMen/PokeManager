@@ -24,6 +24,9 @@ class EspeciePokemon(Base):
     especie: Mapped[str | None] = mapped_column(String(100), nullable=True)
     tipo1: Mapped[str] = mapped_column(String(30), nullable=False)
     tipo2: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    habilidad1: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    habilidad2: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    habilidad_oculta: Mapped[str | None] = mapped_column(String(100), nullable=True)
     generacion: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
     # Se guardan separadas las seis estadísticas base para facilitar consultas y comparaciones.

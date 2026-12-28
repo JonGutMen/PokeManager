@@ -1,6 +1,6 @@
 """Consultas y operaciones de persistencia para especies y Pokémon configurados."""
 
-from sqlalchemy import select
+from sqlalchemy import String, select
 from sqlalchemy.orm import Session, joinedload, selectinload
 
 from database.models import (
@@ -17,8 +17,7 @@ class PokemonRepository:
         if busqueda:
             term = f"%{busqueda.strip()}%"
             statement = statement.where(
-                EspeciePokemon.nombre.ilike(term)
-                | (EspeciePokemon.num_pokedex.cast(str) == busqueda.strip())
+                EspeciePokemon.nombre.ilike(term) | (EspeciePokemon.num_pokedex.cast(String) == busqueda.strip())
             )
         return list(session.scalars(statement).all())
 
@@ -110,6 +109,42 @@ class PokemonRepository:
                 )
             )
         session.flush()
+
+    def buscar_por_numpokedex(self,session: Session,num_pokedex: int) -> EspeciePokemon | None:
+        statement = select(EspeciePokemon).where(EspeciePokemon.num_pokedex == num_pokedex)
+        return session.scalar(statement)
+
+
+    def filtrar(self,session: Session,tipo: str | None = None,generacion: int | None = None) -> list[EspeciePokemon]:
+        statement = select(EspeciePokemon)
+
+        if tipo is not None:
+            statement = statement.where(EspeciePokemon.tipo1.ilike(tipo) | EspeciePokemon.tipo2.ilike(tipo))
+
+        if generacion is not None:
+            statement = statement.where(EspeciePokemon.generacion == generacion)
+
+        statement = statement.order_by(EspeciePokemon.num_pokedex.asc())
+
+        return list(session.scalars(statement).all())
+
+    def obtener_habilidades(self,session: Session,especie_id: int) -> list[str]:
+        especie = self.buscar_especie(session, especie_id)
+
+        if especie is None:
+            raise ValueError("La especie buscada no existe.")
+
+        habilidades = [
+            especie.habilidad1,
+            especie.habilidad2,
+            especie.habilidad_oculta
+        ]
+
+        return [
+            habilidad
+            for habilidad in habilidades
+            if habilidad is not None and habilidad.strip()
+        ]
 
     def eliminar_configuracion(self, session: Session, pokemon: PokemonConfigurado) -> None:
         session.delete(pokemon)
