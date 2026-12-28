@@ -1,0 +1,19 @@
+"""Prueba ligera: los módulos de la Fase 3 deben compilar sin errores de sintaxis."""
+
+from pathlib import Path
+import py_compile
+
+
+def test_fase3_modules_compile():
+    root = Path(__file__).resolve().parents[1]
+    modules = [
+        root / "run_pokemanager.py",
+        root / "ui" / "components.py",
+        root / "ui" / "dialogs.py",
+        root / "ui" / "main_window.py",
+        root / "ui" / "styles.py",
+        root / "ui" / "pages" / "dashboard_page.py",
+        root / "ui" / "pages" / "catalog_page.py",
+    ]
+    for module in modules:
+        py_compile.compile(str(module), doraise=True)
