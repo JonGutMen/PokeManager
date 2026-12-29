@@ -1,48 +1,60 @@
-"""Ventana principal conectada a repositorios y controladores (Fase 4)."""
+"""Ventana principal de PokéManager con gestión, roles locales y estadísticas (Fase 6)."""
 
+from pathlib import Path
+
+from PySide6.QtCore import Qt
+from PySide6.QtGui import QColor, QPalette
 from PySide6.QtWidgets import (
-    QFrame,
-    QHBoxLayout,
-    QLabel,
-    QMainWindow,
-    QMessageBox,
-    QPushButton,
-    QStackedWidget,
-    QVBoxLayout,
-    QWidget,
+    QComboBox, QFileDialog, QFrame, QHBoxLayout, QLabel, QMainWindow, QMessageBox,
+    QPushButton, QStackedWidget, QVBoxLayout, QWidget,
 )
 
-from controllers import EntrenadorController, EquipoController, PokemonController
+from controllers import (
+    CatalogoController, EntrenadorController, EquipoController,
+    EstadisticasController, PokemonController,
+)
 from database.connection import SessionLocal
+from services import (
+    ContextoSesion, ServicioEstadisticas, ServicioRegistroActividad,
+)
 from ui.components import GlobalSearch, SidebarButton
 from ui.dialogs import (
     AddPokemonDialog, RecordDialog, RemovePokemonDialog, TeamDialog, confirm_delete,
 )
 from ui.pages.catalog_page import CatalogPage
 from ui.pages.dashboard_page import DashboardPage
+from ui.pages.statistics_page import StatisticsPage
 from ui.pokemon_config_dialog import PokemonConfigDialog, SelectPokemonDialog
 
 
 class MainWindow(QMainWindow):
-    def __init__(self, session_factory=SessionLocal):
+    def __init__(self, session_factory=SessionLocal, activity_path: str | Path | None = None):
         super().__init__()
         self.setWindowTitle("PokéManager")
         self.resize(1280, 820)
         self.setMinimumSize(1000, 680)
 
-        self.entrenador_controller = EntrenadorController(session_factory)
-        self.equipo_controller = EquipoController(session_factory)
-        self.pokemon_controller = PokemonController(session_factory)
+        self.session_context = ContextoSesion("Usuario")
+        self.activity_service = ServicioRegistroActividad(activity_path)
+        self.stats_service = ServicioEstadisticas(self.activity_service)
+
+        controller_options = {
+            "session_context": self.session_context,
+            "activity_service": self.activity_service,
+        }
+        self.entrenador_controller = EntrenadorController(session_factory, **controller_options)
+        self.equipo_controller = EquipoController(session_factory, **controller_options)
+        self.pokemon_controller = PokemonController(session_factory, **controller_options)
+        self.catalogo_controller = CatalogoController(session_factory, **controller_options)
+        self.estadisticas_controller = EstadisticasController(
+            session_factory, self.stats_service, **controller_options
+        )
 
         self._nav_buttons: dict[str, SidebarButton] = {}
         self._pages: dict[str, QWidget] = {}
         self._page_titles = {
-            "dashboard": "Inicio",
-            "trainers": "Entrenadores",
-            "teams": "Equipos",
-            "pokedex": "Pokédex",
-            "objects": "Objetos",
-            "moves": "Movimientos",
+            "dashboard": "Inicio", "trainers": "Entrenadores", "teams": "Equipos",
+            "pokedex": "Pokédex", "objects": "Objetos", "moves": "Movimientos",
             "statistics": "Estadísticas",
         }
 
@@ -52,23 +64,24 @@ class MainWindow(QMainWindow):
         root_layout = QHBoxLayout(root)
         root_layout.setContentsMargins(0, 0, 0, 0)
         root_layout.setSpacing(0)
-
         root_layout.addWidget(self._build_sidebar())
+
         content = QWidget()
         content_layout = QVBoxLayout(content)
         content_layout.setContentsMargins(22, 18, 22, 12)
         content_layout.setSpacing(16)
         root_layout.addWidget(content, 1)
-
         content_layout.addWidget(self._build_topbar())
         self.stack = QStackedWidget()
         content_layout.addWidget(self.stack, 1)
 
         self._build_pages()
         self.search.textChanged.connect(self._filter_current_page)
+        self.role_combo.currentTextChanged.connect(self._change_role)
         self.navigate_to("dashboard")
+        self._apply_role_permissions()
         self.refresh_data(show_errors=False)
-        self.statusBar().showMessage("Datos conectados con SQLite.")
+        self.statusBar().showMessage("Datos conectados con SQLite. Registro de actividad local activado.")
 
     def _build_sidebar(self) -> QFrame:
         sidebar = QFrame()
@@ -93,12 +106,9 @@ class MainWindow(QMainWindow):
         section_label.setObjectName("sidebarSection")
         layout.addWidget(section_label)
         entries = [
-            ("⌂   Inicio", "dashboard"),
-            ("♟   Entrenadores", "trainers"),
-            ("▦   Equipos", "teams"),
-            ("⌕   Pokédex", "pokedex"),
-            ("✧   Objetos", "objects"),
-            ("⚔   Movimientos", "moves"),
+            ("⌂   Inicio", "dashboard"), ("♟   Entrenadores", "trainers"),
+            ("▦   Equipos", "teams"), ("⌕   Pokédex", "pokedex"),
+            ("✧   Objetos", "objects"), ("⚔   Movimientos", "moves"),
         ]
         for label, key in entries:
             button = SidebarButton(label, key)
@@ -134,20 +144,76 @@ class MainWindow(QMainWindow):
         layout.addStretch(1)
         self.search = GlobalSearch()
         layout.addWidget(self.search)
-        profile = QPushButton("●  Usuario local")
-        profile.setObjectName("secondaryButton")
-        profile.setEnabled(False)
-        layout.addWidget(profile)
+        role_label = QLabel("Rol local:")
+        role_label.setStyleSheet("color: #68748a; font-weight: 650;")
+        layout.addWidget(role_label)
+        self.role_combo = QComboBox()
+        self.role_combo.setObjectName("roleSelector")
+        self.role_combo.addItems(["Usuario", "Administrador"])
+        self.role_combo.setMinimumHeight(40)
+        self.role_combo.setStyleSheet(
+            "QComboBox#roleSelector {"
+            " background: #ffffff; color: #20283a;"
+            " border: 1px solid #d5dce8; border-radius: 9px;"
+            " padding: 8px 34px 8px 12px; font-weight: 650;"
+            " selection-background-color: #e8edff;"
+            " selection-color: #263b7a;"
+            "}"
+            "QComboBox#roleSelector:hover { border: 1px solid #91a2d4; }"
+            "QComboBox#roleSelector:focus { border: 1px solid #647bd0; }"
+            "QComboBox#roleSelector::drop-down {"
+            " subcontrol-origin: padding; subcontrol-position: top right;"
+            " width: 28px; background: #f1f4fa;"
+            " border-left: 1px solid #d5dce8;"
+            " border-top-right-radius: 8px; border-bottom-right-radius: 8px;"
+            "}"
+            "QComboBox#roleSelector QAbstractItemView {"
+            " background: #ffffff; color: #20283a;"
+            " selection-background-color: #e8edff;"
+            " selection-color: #263b7a;"
+            " border: 1px solid #d5dce8; outline: 0;"
+            " padding: 4px;"
+            "}"
+            "QComboBox#roleSelector QAbstractItemView::item {"
+            " min-height: 30px; padding: 6px 10px;"
+            "}"
+            "QComboBox#roleSelector QAbstractItemView::item:hover {"
+            " background: #f1f4fb; color: #20283a;"
+            "}"
+        )
+        role_palette = self.role_combo.palette()
+        role_palette.setColor(QPalette.ColorRole.Base, QColor("#ffffff"))
+        role_palette.setColor(QPalette.ColorRole.Window, QColor("#ffffff"))
+        role_palette.setColor(QPalette.ColorRole.Text, QColor("#20283a"))
+        role_palette.setColor(QPalette.ColorRole.WindowText, QColor("#20283a"))
+        role_palette.setColor(QPalette.ColorRole.Button, QColor("#f1f4fa"))
+        role_palette.setColor(QPalette.ColorRole.ButtonText, QColor("#20283a"))
+        role_palette.setColor(QPalette.ColorRole.Highlight, QColor("#e8edff"))
+        role_palette.setColor(QPalette.ColorRole.HighlightedText, QColor("#263b7a"))
+        self.role_combo.setPalette(role_palette)
+        self.role_combo.view().setPalette(role_palette)
+        self.role_combo.view().setStyleSheet(
+            "QListView { background: #ffffff; color: #20283a;"
+            " selection-background-color: #e8edff;"
+            " selection-color: #263b7a; border: 1px solid #d5dce8; }"
+            "QListView::item { min-height: 30px; padding: 6px 10px; }"
+            "QListView::item:hover { background: #f1f4fb; color: #20283a; }"
+        )
+        self.role_combo.setToolTip(
+            "Selector de rol local para este prototipo. No es un sistema de autenticación ni protege frente a cambios de rol."
+        )
+        self.role_combo.setMinimumWidth(145)
+        layout.addWidget(self.role_combo)
         return topbar
 
     def _build_pages(self) -> None:
         dashboard = DashboardPage()
         dashboard.navigate_requested.connect(self.navigate_to)
+        self.dashboard_page = dashboard
         self._add_page("dashboard", dashboard)
 
         self.trainers_page = self._add_catalog_page(
-            "trainers", "Entrenadores",
-            "Crea entrenadores y consulta cuántos equipos tiene cada uno.",
+            "trainers", "Entrenadores", "Crea entrenadores y consulta cuántos equipos tiene cada uno.",
             ["ID", "Nombre", "N.º de equipos"], "＋  Nuevo entrenador",
             "Aún no hay entrenadores", "Crea el primer entrenador para comenzar a organizar equipos.", "♟",
         )
@@ -155,8 +221,7 @@ class MainWindow(QMainWindow):
         self.trainers_page.record_action_requested.connect(self._trainer_record_action)
 
         self.teams_page = self._add_catalog_page(
-            "teams", "Equipos",
-            "Crea equipos para tus entrenadores. Cada equipo admite hasta seis Pokémon.",
+            "teams", "Equipos", "Crea equipos para tus entrenadores. Cada equipo admite hasta seis Pokémon.",
             ["ID", "Equipo", "Entrenador", "N.º de Pokémon"], "＋  Nuevo equipo",
             "Aún no hay equipos", "Crea un equipo y asígnalo a uno de tus entrenadores.", "▦",
         )
@@ -167,28 +232,31 @@ class MainWindow(QMainWindow):
         self.teams_page.record_action_requested.connect(self._team_record_action)
 
         self.pokedex_page = self._add_catalog_page(
-            "pokedex", "Pokédex",
-            "Busca especies y consulta sus tipos, generación y estadísticas base.",
+            "pokedex", "Pokédex", "Busca especies y consulta sus tipos, generación y estadísticas base.",
             ["N.º Pokédex", "Nombre", "Tipo 1", "Tipo 2", "Generación", "HP", "Ataque", "Defensa", "At. Esp.", "Def. Esp.", "Velocidad"],
             "Importar catálogo", "La Pokédex está vacía", "Importa el catálogo local para mostrar las especies disponibles.", "⌕",
         )
         self.pokedex_page.set_info("Las especies se consultan directamente desde SQLite.")
 
-        self._add_catalog_page(
-            "objects", "Objetos", "Consulta el catálogo de objetos que pueden equiparse a los Pokémon.",
+        self.objects_page = self._add_catalog_page(
+            "objects", "Objetos", "Administra el catálogo de objetos equipables.",
             ["ID", "Nombre", "Categoría", "Descripción"], "＋  Nuevo objeto",
-            "No hay objetos cargados", "La gestión del catálogo de objetos se conectará en una fase posterior.", "✧",
+            "No hay objetos cargados", "Los objetos importados o creados aparecerán aquí.", "✧",
         )
-        self._add_catalog_page(
-            "moves", "Movimientos", "Consulta los movimientos y sus características y compatibilidades.",
+        self.objects_page.add_record_action("Eliminar objeto", "delete_object")
+        self.objects_page.record_action_requested.connect(self._catalog_record_action)
+
+        self.moves_page = self._add_catalog_page(
+            "moves", "Movimientos", "Administra los movimientos y sus características.",
             ["ID", "Nombre", "Tipo", "Categoría", "Potencia", "Precisión", "PP"], "＋  Nuevo movimiento",
-            "No hay movimientos cargados", "La gestión del catálogo de movimientos se conectará en una fase posterior.", "⚔",
+            "No hay movimientos cargados", "Los movimientos importados o creados aparecerán aquí.", "⚔",
         )
-        self._add_catalog_page(
-            "statistics", "Estadísticas de uso", "Informes semanales de Pokémon, objetos y movimientos para el administrador.",
-            ["Periodo", "Pokémon más usado", "Objeto más usado", "Movimiento más usado"], None,
-            "Todavía no hay informes", "Los informes se implementarán junto al registro de actividad.", "▤",
-        )
+        self.moves_page.add_record_action("Eliminar movimiento", "delete_move")
+        self.moves_page.record_action_requested.connect(self._catalog_record_action)
+
+        self.statistics_page = StatisticsPage()
+        self.statistics_page.generate_requested.connect(self._generate_weekly_report)
+        self._add_page("statistics", self.statistics_page)
 
     def _add_catalog_page(
         self, key: str, title: str, subtitle: str, columns: list[str], action_text: str | None,
@@ -210,12 +278,37 @@ class MainWindow(QMainWindow):
     def navigate_to(self, section: str) -> None:
         if section not in self._pages:
             return
+        if section == "statistics" and not self.session_context.es_administrador:
+            QMessageBox.information(
+                self, "Acceso restringido",
+                "Los informes semanales están reservados al Administrador. Cambia el rol local para acceder.",
+            )
+            return
         self.stack.setCurrentWidget(self._pages[section])
         for key, button in self._nav_buttons.items():
             button.setChecked(key == section)
         self.search.clear()
         self.search.setPlaceholderText(f"Buscar en {self._page_titles[section].lower()}...")
         self.statusBar().showMessage(f"Sección: {self._page_titles[section]}")
+
+    def _change_role(self, role: str) -> None:
+        try:
+            self.session_context.cambiar_rol(role)
+            self._apply_role_permissions()
+            self.statusBar().showMessage(
+                f"Rol local cambiado a {role}. Recuerda: este selector no sustituye a la autenticación.", 8000
+            )
+            if role != "Administrador" and self.stack.currentWidget() is self.statistics_page:
+                self.navigate_to("dashboard")
+        except ValueError as exc:
+            self._show_error("Rol no válido", exc)
+
+    def _apply_role_permissions(self) -> None:
+        is_admin = self.session_context.es_administrador
+        self._nav_buttons["statistics"].setEnabled(is_admin)
+        self.objects_page.set_admin_controls_enabled(is_admin)
+        self.moves_page.set_admin_controls_enabled(is_admin)
+        self.statistics_page.set_access_allowed(is_admin)
 
     def _filter_current_page(self, query: str) -> None:
         page = self.stack.currentWidget()
@@ -224,7 +317,7 @@ class MainWindow(QMainWindow):
             filter_method(query)
 
     def refresh_data(self, *, show_errors: bool = True) -> None:
-        """Recarga entrenadores, equipos y especies desde los controladores."""
+        """Recarga todos los catálogos y la actividad reciente desde fuentes locales."""
         try:
             trainers = self.entrenador_controller.listar_entrenadores()
             self.trainers_page.set_records([
@@ -250,6 +343,23 @@ class MainWindow(QMainWindow):
                 for item in species
             ])
             self.pokedex_page.set_info(f"{len(species)} especie(s) disponibles en la Pokédex local.")
+
+            objects = self.catalogo_controller.listar_objetos()
+            self.objects_page.set_records([
+                (item["id"], [item["id"], item["nombre"], item["categoria"], item["descripcion"]])
+                for item in objects
+            ])
+            self.objects_page.set_info(f"{len(objects)} objeto(s) en el catálogo local.")
+
+            moves = self.catalogo_controller.listar_movimientos()
+            self.moves_page.set_records([
+                (item["id"], [item["id"], item["nombre"], item["tipo"], item["categoria"],
+                              item["potencia"], item["precision"], item["pp"]])
+                for item in moves
+            ])
+            self.moves_page.set_info(f"{len(moves)} movimiento(s) en el catálogo local.")
+            self.dashboard_page.set_recent_activity(self.activity_service.ultimos_eventos(7))
+            self._apply_role_permissions()
         except Exception as exc:
             if show_errors:
                 self._show_error("No se pudieron cargar los datos", exc)
@@ -270,21 +380,61 @@ class MainWindow(QMainWindow):
         if section == "teams":
             self._create_team()
             return
-
-        definitions = {
-            "objects": ("Nuevo objeto", [("Nombre", "Nombre del objeto"), ("Categoría", "Categoría"), ("Descripción", "Descripción breve")]),
-            "moves": ("Nuevo movimiento", [("Nombre", "Nombre del movimiento"), ("Tipo", "Tipo elemental"), ("Categoría", "Físico, especial o estado")]),
-            "pokedex": ("Importar catálogo", [("Archivo", "Ruta del catálogo CSV o JSON")]),
-        }
-        if section not in definitions:
+        if section == "objects":
+            dialog = RecordDialog("Nuevo objeto", [
+                ("Nombre", "Nombre del objeto"), ("Categoría", "Categoría"),
+                ("Descripción", "Descripción breve"), ("Efecto", "Efecto del objeto"),
+            ], self)
+            if dialog.exec():
+                values = dialog.values()
+                try:
+                    result = self.catalogo_controller.crear_objeto(
+                        values["Nombre"], values["Categoría"], values["Descripción"], values["Efecto"]
+                    )
+                    self.refresh_data()
+                    self.statusBar().showMessage(f"Objeto '{result['nombre']}' añadido al catálogo.", 6000)
+                except Exception as exc:
+                    self._show_error("No se pudo añadir el objeto", exc)
             return
-        title, fields = definitions[section]
-        dialog = RecordDialog(title, fields, self)
-        if dialog.exec():
-            QMessageBox.information(
-                self, "Funcionalidad pendiente",
-                "Este formulario todavía no persiste datos. La conexión de catálogos se abordará en una fase posterior.",
+        if section == "moves":
+            dialog = RecordDialog("Nuevo movimiento", [
+                ("Nombre", "Nombre del movimiento"), ("Tipo", "Tipo elemental"),
+                ("Categoría", "Físico, especial o estado"), ("Potencia", "Opcional"),
+                ("Precisión", "0-100; opcional"), ("PP", "Opcional"),
+                ("Descripción", "Descripción o efecto"),
+            ], self)
+            if dialog.exec():
+                values = dialog.values()
+                try:
+                    result = self.catalogo_controller.crear_movimiento(
+                        values["Nombre"], values["Tipo"], values["Categoría"],
+                        values["Potencia"], values["Precisión"], values["PP"], values["Descripción"],
+                    )
+                    self.refresh_data()
+                    self.statusBar().showMessage(f"Movimiento '{result['nombre']}' añadido al catálogo.", 6000)
+                except Exception as exc:
+                    self._show_error("No se pudo añadir el movimiento", exc)
+            return
+        if section == "pokedex":
+            if not self.session_context.es_administrador:
+                QMessageBox.information(self, "Acceso restringido", "La importación del catálogo está reservada al Administrador.")
+                return
+            path, _selected_filter = QFileDialog.getOpenFileName(
+                self, "Seleccionar catálogo de especies", "", "Catálogos (*.csv *.json)"
             )
+            if not path:
+                return
+            try:
+                result = self.catalogo_controller.importar_especies(path)
+                self.refresh_data()
+                QMessageBox.information(
+                    self, "Catálogo importado",
+                    f"Especies creadas: {result['creadas']}\nEspecies actualizadas: {result['actualizadas']}\n"
+                    f"Total procesado: {result['total']}\n\n"
+                    "La tabla de compatibilidad de movimientos se importa por separado.",
+                )
+            except Exception as exc:
+                self._show_error("No se pudo importar el catálogo", exc)
 
     def _create_team(self) -> None:
         try:
@@ -306,8 +456,7 @@ class MainWindow(QMainWindow):
             return
         row_name = self._selected_cell_text(self.trainers_page, 1)
         confirmed = confirm_delete(
-            self,
-            "Eliminar entrenador",
+            self, "Eliminar entrenador",
             f"¿Seguro que quieres eliminar a '{row_name}'? También se eliminarán sus equipos y los Pokémon configurados en ellos.",
         )
         if not confirmed:
@@ -329,53 +478,37 @@ class MainWindow(QMainWindow):
         elif action == "configure_pokemon":
             self._configure_pokemon(team_id)
 
-
     def _configure_pokemon(self, team_id: int) -> None:
-        """Abre el selector y el editor de configuración del Pokémon elegido."""
         try:
             pokemon_list = self.pokemon_controller.listar_pokemon_equipo(team_id)
             if not pokemon_list:
-                QMessageBox.information(
-                    self, "Equipo vacío",
-                    "Añade primero un Pokémon al equipo para poder configurarlo.",
-                )
+                QMessageBox.information(self, "Equipo vacío", "Añade primero un Pokémon al equipo para poder configurarlo.")
                 return
-
             selector = SelectPokemonDialog(pokemon_list, self)
             if not selector.exec():
                 return
             pokemon_id = selector.pokemon_id()
             if pokemon_id is None:
                 return
-
             details = self.pokemon_controller.obtener_configuracion(pokemon_id)
             objects = self.pokemon_controller.listar_objetos()
             compatible_moves = self.pokemon_controller.listar_movimientos_compatibles(pokemon_id)
-            dialog = PokemonConfigDialog(
-                details, objects, compatible_moves, self, rules=self.pokemon_controller.reglas
-            )
+            dialog = PokemonConfigDialog(details, objects, compatible_moves, self, rules=self.pokemon_controller.reglas)
             if not dialog.exec():
                 return
-
             updated = self.pokemon_controller.guardar_configuracion(pokemon_id, dialog.values())
             self.refresh_data()
             final_stats = updated["estadisticas_finales"]
             self.statusBar().showMessage(
-                f"Configuración de {updated['nombre']} guardada. "
-                f"PS {final_stats['hp']} · Atq. {final_stats['ataque']} · "
-                f"Def. {final_stats['defensa']} · Vel. {final_stats['velocidad']}",
-                9000,
+                f"Configuración de {updated['nombre']} guardada. PS {final_stats['hp']} · "
+                f"Atq. {final_stats['ataque']} · Def. {final_stats['defensa']} · Vel. {final_stats['velocidad']}", 9000,
             )
         except Exception as exc:
             self._show_error("No se pudo guardar la configuración", exc)
 
     def _delete_team(self, team_id: int) -> None:
         team_name = self._selected_cell_text(self.teams_page, 1)
-        confirmed = confirm_delete(
-            self,
-            "Eliminar equipo",
-            f"¿Seguro que quieres eliminar el equipo '{team_name}' y sus Pokémon configurados?",
-        )
+        confirmed = confirm_delete(self, "Eliminar equipo", f"¿Seguro que quieres eliminar el equipo '{team_name}' y sus Pokémon configurados?")
         if not confirmed:
             return
         try:
@@ -389,10 +522,7 @@ class MainWindow(QMainWindow):
         try:
             species = self.pokemon_controller.listar_especies()
             if not species:
-                QMessageBox.information(
-                    self, "Pokédex vacía",
-                    "No hay especies cargadas. Importa primero el catálogo CSV/JSON para poder añadir Pokémon.",
-                )
+                QMessageBox.information(self, "Pokédex vacía", "Importa primero el catálogo CSV/JSON para poder añadir Pokémon.")
                 return
             dialog = AddPokemonDialog(species, self)
             if dialog.exec():
@@ -416,6 +546,43 @@ class MainWindow(QMainWindow):
                 self.statusBar().showMessage(f"{name} retirado del equipo.", 6000)
         except Exception as exc:
             self._show_error("No se pudo retirar el Pokémon", exc)
+
+    def _catalog_record_action(self, action: str, record_id: int) -> None:
+        if action == "delete_object":
+            page = self.objects_page
+            title, kind = "Eliminar objeto", "objeto"
+            controller_call = self.catalogo_controller.eliminar_objeto
+        elif action == "delete_move":
+            page = self.moves_page
+            title, kind = "Eliminar movimiento", "movimiento"
+            controller_call = self.catalogo_controller.eliminar_movimiento
+        else:
+            return
+        name = self._selected_cell_text(page, 1)
+        if not confirm_delete(
+            self,
+            title,
+            f"¿Seguro que quieres eliminar {kind} '{name}'? Esta operación puede afectar a las configuraciones que lo utilizan.",
+            confirm_text="Aceptar",
+        ):
+            return
+        try:
+            removed = controller_call(record_id)
+            self.refresh_data()
+            self.statusBar().showMessage(f"{kind.capitalize()} '{removed}' eliminado del catálogo.", 6000)
+        except Exception as exc:
+            self._show_error(f"No se pudo eliminar el {kind}", exc)
+
+    def _generate_weekly_report(self) -> None:
+        try:
+            report = self.estadisticas_controller.generar_informe_semanal()
+            self.statistics_page.set_report(report)
+            self.dashboard_page.set_recent_activity(self.activity_service.ultimos_eventos(7))
+            self.statusBar().showMessage(
+                f"Informe generado: {report['total_eventos']} evento(s) en los últimos siete días.", 7000
+            )
+        except Exception as exc:
+            self._show_error("No se pudo generar el informe semanal", exc)
 
     @staticmethod
     def _selected_cell_text(page: CatalogPage, column: int) -> str:

@@ -13,8 +13,11 @@ class EquipoController(BaseController):
         session_factory,
         equipo_repository: EquipoRepository | None = None,
         entrenador_repository: EntrenadorRepository | None = None,
+        *,
+        session_context=None,
+        activity_service=None,
     ):
-        super().__init__(session_factory)
+        super().__init__(session_factory, session_context=session_context, activity_service=activity_service)
         self.repository = equipo_repository or EquipoRepository()
         self.entrenador_repository = entrenador_repository or EntrenadorRepository()
 
@@ -54,7 +57,12 @@ class EquipoController(BaseController):
                 "numero_pokemon": 0,
             }
 
-        return self.ejecutar(operation, commit=True)
+        result = self.ejecutar(operation, commit=True)
+        self.registrar_actividad("EquipoCreado", "Equipo", result["id"], {
+            "nombre": result["nombre"], "entrenador": result["entrenador"],
+            "entrenador_id": result["entrenador_id"],
+        })
+        return result
 
     def eliminar_equipo(self, equipo_id: int) -> str:
         def operation(session: Session) -> str:
@@ -65,4 +73,6 @@ class EquipoController(BaseController):
             self.repository.eliminar(session, team)
             return name
 
-        return self.ejecutar(operation, commit=True)
+        name = self.ejecutar(operation, commit=True)
+        self.registrar_actividad("EquipoEliminado", "Equipo", equipo_id, {"nombre": name})
+        return name

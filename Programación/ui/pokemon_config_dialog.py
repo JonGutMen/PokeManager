@@ -223,6 +223,10 @@ class PokemonConfigDialog(QDialog):
             ability_note.setObjectName("mutedText")
             form.addRow(ability_note)
         form.addRow("Naturaleza", self.nature_combo)
+        note = QLabel("El cálculo de estadísticas usa el perfil configurado en config/reglas_juego.json.")
+        note.setWordWrap(True)
+        note.setObjectName("mutedText")
+        form.addRow(note)
         return page
 
     def _build_stats_tab(self) -> QWidget:

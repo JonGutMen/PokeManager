@@ -1,4 +1,9 @@
-"""Reglas de juego configurables para validar y calcular estadísticas."""
+"""Reglas de juego configurables para validar y calcular estadísticas.
+
+La documentación de PokéManager no fija una generación concreta ni el límite EV.
+El perfil incluido es una configuración inicial habitual para juegos de tercera
+generación en adelante y se puede ajustar desde config/reglas_juego.json.
+"""
 
 from __future__ import annotations
 

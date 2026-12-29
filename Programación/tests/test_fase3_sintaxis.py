@@ -1,4 +1,4 @@
-"""Prueba ligera: los módulos de la Fase 3 deben compilar sin errores de sintaxis."""
+"""Comprueba que los módulos gráficos de Fase 3/4 compilan."""
 
 from pathlib import Path
 import py_compile
@@ -16,4 +16,5 @@ def test_fase3_modules_compile():
         root / "ui" / "pages" / "catalog_page.py",
     ]
     for module in modules:
+        assert module.is_file(), f"No se encuentra el archivo: {module}"
         py_compile.compile(str(module), doraise=True)

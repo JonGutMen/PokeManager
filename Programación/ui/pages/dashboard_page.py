@@ -64,10 +64,8 @@ class DashboardPage(QWidget):
         activity_title = QLabel("Actividad reciente")
         activity_title.setObjectName("panelTitle")
         activity_layout.addWidget(activity_title)
-        activity_text = QLabel(
-            "Todavía no hay actividad que mostrar.\n\n"
-            "En las siguientes fases se conectará el registro local de operaciones para mostrar aquí los últimos cambios."
-        )
+        self.activity_text = QLabel("Todavía no hay actividad registrada.")
+        activity_text = self.activity_text
         activity_text.setObjectName("mutedText")
         activity_text.setWordWrap(True)
         activity_layout.addWidget(activity_text)
@@ -85,6 +83,20 @@ class DashboardPage(QWidget):
         button.setCursor(Qt.CursorShape.PointingHandCursor)
         button.clicked.connect(lambda _checked=False, key=section: self.navigate_requested.emit(key))
         return button
+
+    def set_recent_activity(self, events: list[dict]) -> None:
+        if not events:
+            self.activity_text.setText("Todavía no hay actividad registrada.")
+            return
+        lines = []
+        for event in events:
+            details = event.get("detalles") or {}
+            label = details.get("nombre") or details.get("pokemon_nombre") or details.get("objeto_nombre") or details.get("movimiento_nombre")
+            action = str(event.get("accion", "Actividad")).replace("AEquipo", " a equipo")
+            timestamp = str(event.get("fecha_hora", ""))[:16].replace("T", " ")
+            suffix = f" · {label}" if label else ""
+            lines.append(f"{timestamp}  ·  {action}{suffix}")
+        self.activity_text.setText("\n".join(lines))
 
     def filter_rows(self, _query: str) -> None:
         # La página de inicio no contiene una tabla que filtrar.

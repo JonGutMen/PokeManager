@@ -76,6 +76,45 @@ QLineEdit#globalSearch:focus, QLineEdit#formInput:focus {
     border: 1px solid #647bd0;
     background: #ffffff;
 }
+QComboBox#roleSelector {
+    background: #ffffff;
+    color: #20283a;
+    border: 1px solid #d5dce8;
+    border-radius: 9px;
+    padding: 8px 34px 8px 12px;
+    font-weight: 650;
+    selection-background-color: #e8edff;
+    selection-color: #263b7a;
+}
+QComboBox#roleSelector:hover, QComboBox#roleSelector:focus {
+    border: 1px solid #91a2d4;
+    background: #ffffff;
+}
+QComboBox#roleSelector::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 28px;
+    background: #f1f4fa;
+    border-left: 1px solid #d5dce8;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+QComboBox#roleSelector QAbstractItemView {
+    background: #ffffff;
+    color: #20283a;
+    selection-background-color: #e8edff;
+    selection-color: #263b7a;
+    border: 1px solid #d5dce8;
+    outline: 0;
+}
+QComboBox#roleSelector QAbstractItemView::item {
+    min-height: 30px;
+    padding: 6px 10px;
+}
+QComboBox#roleSelector QAbstractItemView::item:hover {
+    background: #f1f4fb;
+    color: #20283a;
+}
 QPushButton#primaryButton {
     background: #536bc0;
     color: #ffffff;

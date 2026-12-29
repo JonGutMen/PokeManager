@@ -1,0 +1,9 @@
+{
+  "perfil_formula": "gen3_plus",
+  "nivel_minimo": 1,
+  "nivel_maximo": 100,
+  "iv_minimo": 0,
+  "iv_maximo": 31,
+  "ev_maximo_total": 510,
+  "ev_maximo_estadistica": 252
+}

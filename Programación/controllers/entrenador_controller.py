@@ -7,8 +7,9 @@ from repositories.entrenador_repository import EntrenadorRepository
 
 
 class EntrenadorController(BaseController):
-    def __init__(self, session_factory, repository: EntrenadorRepository | None = None):
-        super().__init__(session_factory)
+    def __init__(self, session_factory, repository: EntrenadorRepository | None = None, *,
+                 session_context=None, activity_service=None):
+        super().__init__(session_factory, session_context=session_context, activity_service=activity_service)
         self.repository = repository or EntrenadorRepository()
 
     def listar_entrenadores(self) -> list[dict]:
@@ -36,7 +37,9 @@ class EntrenadorController(BaseController):
             trainer = self.repository.crear(session, normalized)
             return {"id": trainer.id, "nombre": trainer.nombre, "numero_equipos": 0}
 
-        return self.ejecutar(operation, commit=True)
+        result = self.ejecutar(operation, commit=True)
+        self.registrar_actividad("EntrenadorCreado", "Entrenador", result["id"], {"nombre": result["nombre"]})
+        return result
 
     def eliminar_entrenador(self, entrenador_id: int) -> str:
         def operation(session: Session) -> str:
@@ -48,4 +51,6 @@ class EntrenadorController(BaseController):
             self.repository.eliminar(session, trainer)
             return name
 
-        return self.ejecutar(operation, commit=True)
+        name = self.ejecutar(operation, commit=True)
+        self.registrar_actividad("EntrenadorEliminado", "Entrenador", entrenador_id, {"nombre": name})
+        return name
