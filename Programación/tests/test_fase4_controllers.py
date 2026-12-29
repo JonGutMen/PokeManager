@@ -94,7 +94,7 @@ def test_add_remove_pokemon_and_team_capacity(session_factory):
     species = pokemon_controller.listar_especies()
     pikachu = next(item for item in species if item["nombre"] == "Pikachu")
 
-    added = pokemon_controller.anadir_pokemon(team["id"], pikachu["id"], nivel=50)
+    added = pokemon_controller.anadir_pokemon(team["id"], pikachu["num_pokedex"], nivel=50)
     assert added["nombre"] == "Pikachu"
     assert pokemon_controller.listar_pokemon_equipo(team["id"])[0]["nivel"] == 50
 
@@ -103,10 +103,10 @@ def test_add_remove_pokemon_and_team_capacity(session_factory):
     assert pokemon_controller.listar_pokemon_equipo(team["id"]) == []
 
     for level in range(1, 7):
-        pokemon_controller.anadir_pokemon(team["id"], pikachu["id"], nivel=level)
+        pokemon_controller.anadir_pokemon(team["id"], pikachu["num_pokedex"], nivel=level)
 
     with pytest.raises(ValueError, match="seis Pokémon"):
-        pokemon_controller.anadir_pokemon(team["id"], pikachu["id"], nivel=7)
+        pokemon_controller.anadir_pokemon(team["id"], pikachu["num_pokedex"], nivel=7)
 
     assert len(pokemon_controller.listar_pokemon_equipo(team["id"])) == 6
 
@@ -125,7 +125,7 @@ def test_cannot_add_unknown_species_or_remove_pokemon_from_wrong_team(session_fa
         pokemon_controller.anadir_pokemon(first_team["id"], 999, 10)
 
     pikachu = next(item for item in pokemon_controller.listar_especies() if item["nombre"] == "Pikachu")
-    pokemon = pokemon_controller.anadir_pokemon(first_team["id"], pikachu["id"], 10)
+    pokemon = pokemon_controller.anadir_pokemon(first_team["id"], pikachu["num_pokedex"], 10)
     with pytest.raises(ValueError, match="no pertenece"):
         pokemon_controller.quitar_pokemon(second_team["id"], pokemon["id"])
 
@@ -139,7 +139,7 @@ def test_trainer_delete_cascades_through_team_to_pokemon(session_factory):
     trainer = trainer_controller.crear_entrenador("Tracey")
     team = team_controller.crear_equipo("Explorador", trainer["id"])
     species = pokemon_controller.listar_especies()[0]
-    pokemon_controller.anadir_pokemon(team["id"], species["id"], 15)
+    pokemon_controller.anadir_pokemon(team["id"], species["num_pokedex"], 15)
 
     trainer_controller.eliminar_entrenador(trainer["id"])
 
@@ -158,7 +158,7 @@ def test_team_delete_removes_configured_pokemon(session_factory):
     trainer = trainer_controller.crear_entrenador("Misty")
     team = team_controller.crear_equipo("Agua y amigos", trainer["id"])
     species = pokemon_controller.listar_especies()[0]
-    pokemon_controller.anadir_pokemon(team["id"], species["id"], 12)
+    pokemon_controller.anadir_pokemon(team["id"], species["num_pokedex"], 12)
     team_controller.eliminar_equipo(team["id"])
 
     with session_factory() as session:

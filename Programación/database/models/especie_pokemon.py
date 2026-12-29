@@ -1,4 +1,8 @@
-"""Modelo de especie de la Pokédex (datos compartidos por todos sus ejemplares)."""
+"""Modelo de especie de la Pokédex.
+
+El número nacional de la Pokédex identifica directamente la especie y es su
+clave primaria. Los ejemplares configurados mantienen su propio ID.
+"""
 
 from sqlalchemy import CheckConstraint, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -18,8 +22,8 @@ class EspeciePokemon(Base):
         ),
     )
 
-    id: Mapped[int] = mapped_column(primary_key=True)
-    num_pokedex: Mapped[int] = mapped_column(Integer, nullable=False, unique=True, index=True)
+    # La Pokédex es la identidad estable de una especie: no se genera otro ID.
+    num_pokedex: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=False)
     nombre: Mapped[str] = mapped_column(String(100), nullable=False, index=True)
     especie: Mapped[str | None] = mapped_column(String(100), nullable=True)
     tipo1: Mapped[str] = mapped_column(String(30), nullable=False)
@@ -29,7 +33,6 @@ class EspeciePokemon(Base):
     habilidad_oculta: Mapped[str | None] = mapped_column(String(100), nullable=True)
     generacion: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
-    # Se guardan separadas las seis estadísticas base para facilitar consultas y comparaciones.
     hp: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     ataque: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     defensa: Mapped[int] = mapped_column(Integer, nullable=False, default=0)

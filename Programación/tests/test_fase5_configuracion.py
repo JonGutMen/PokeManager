@@ -32,6 +32,9 @@ def seed_phase5(session_factory):
             num_pokedex=25,
             nombre="Pikachu",
             tipo1="Eléctrico",
+            habilidad1="Estática",
+            habilidad2="Pararrayos",
+            habilidad_oculta="Electricidad Estática",
             hp=35,
             ataque=55,
             defensa=40,
@@ -46,8 +49,8 @@ def seed_phase5(session_factory):
         session.add_all([species, tackle, thunderbolt, ember, item])
         session.flush()
         session.add_all([
-            AprendizajeMovimiento(especie_id=species.id, movimiento_id=tackle.id),
-            AprendizajeMovimiento(especie_id=species.id, movimiento_id=thunderbolt.id),
+            AprendizajeMovimiento(num_pokedex=species.num_pokedex, movimiento_id=tackle.id),
+            AprendizajeMovimiento(num_pokedex=species.num_pokedex, movimiento_id=thunderbolt.id),
         ])
         session.commit()
 
@@ -56,7 +59,7 @@ def create_pokemon(session_factory):
     seed_phase5(session_factory)
     trainer = EntrenadorController(session_factory).crear_entrenador("Ash")
     team = EquipoController(session_factory).crear_equipo("Equipo Kanto", trainer["id"])
-    pokemon = PokemonController(session_factory).anadir_pokemon(team["id"], 1, nivel=50)
+    pokemon = PokemonController(session_factory).anadir_pokemon(team["id"], 25, nivel=50)
     return pokemon["id"]
 
 
@@ -145,6 +148,21 @@ def test_controller_saves_full_configuration_and_calculates_stats(session_factor
     assert saved["objeto_nombre"] == "Bola Luminosa"
     assert len(saved["movimientos"]) == 2
     assert saved["estadisticas_finales"]["ataque"] > saved["estadisticas_base"]["ataque"]
+
+
+def test_controller_rejects_ability_not_registered_for_species(session_factory):
+    pokemon_id = create_pokemon(session_factory)
+    controller = PokemonController(session_factory)
+    with pytest.raises(ValueError, match="no pertenece a las habilidades registradas"):
+        controller.guardar_configuracion(pokemon_id, {
+            "nivel": 10,
+            "habilidad": "Habilidad inventada",
+            "naturaleza": None,
+            "ivs": blank_vectors(),
+            "evs": blank_vectors(),
+            "objeto_id": None,
+            "movimientos": [],
+        })
 
 
 def test_controller_rejects_move_not_compatible_with_species(session_factory):

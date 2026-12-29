@@ -2,17 +2,18 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
+    QAbstractSpinBox,
     QComboBox,
     QDialog,
-    QDialogButtonBox,
     QFormLayout,
     QGridLayout,
     QGroupBox,
     QHBoxLayout,
     QLabel,
-    QLineEdit,
     QMessageBox,
     QScrollArea,
     QSpinBox,
@@ -22,6 +23,7 @@ from PySide6.QtWidgets import (
 )
 
 from services import CalculadoraEstadisticas
+from ui.dialogs import add_accept_cancel_buttons
 from services.validador_configuracion import NATURALEZAS, STAT_KEYS
 
 STAT_LABELS = {
@@ -51,12 +53,7 @@ class SelectPokemonDialog(QDialog):
         form = QFormLayout()
         form.addRow("Pokémon del equipo", self.pokemon_combo)
         root.addLayout(form)
-        buttons = QDialogButtonBox(
-            QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
-        )
-        buttons.accepted.connect(self.accept)
-        buttons.rejected.connect(self.reject)
-        root.addWidget(buttons)
+        add_accept_cancel_buttons(self, root, self.accept)
 
     def pokemon_id(self) -> int | None:
         value = self.pokemon_combo.currentData()
@@ -76,6 +73,51 @@ class PokemonConfigDialog(QDialog):
         rules=None,
     ):
         super().__init__(parent)
+        self.setObjectName("pokemonConfigDialog")
+        assets_dir = Path(__file__).resolve().parent / "assets"
+        spin_up_image = (assets_dir / "spin_up.png").as_posix()
+        spin_down_image = (assets_dir / "spin_down.png").as_posix()
+        self.setStyleSheet(
+            "QDialog#pokemonConfigDialog { background: #f2f5fa; color: #172033; }"
+            "QDialog#pokemonConfigDialog QLabel { color: #1f2a3d; background: transparent; }"
+            "QDialog#pokemonConfigDialog QWidget#configTabPage { background: #ffffff; }"
+            "QDialog#pokemonConfigDialog QTabWidget::pane { background: #ffffff; "
+            "border: 1px solid #d5deeb; border-radius: 8px; top: -1px; }"
+            "QDialog#pokemonConfigDialog QTabBar::tab { background: #e7edf5; "
+            "color: #26364f; padding: 10px 16px; margin-right: 3px; "
+            "border: 1px solid #d5deeb; border-bottom: none; border-top-left-radius: 7px; "
+            "border-top-right-radius: 7px; }"
+            "QDialog#pokemonConfigDialog QTabBar::tab:selected { background: #ffffff; "
+            "color: #1d376b; font-weight: 700; }"
+            "QDialog#pokemonConfigDialog QGroupBox { background: #ffffff; "
+            "color: #1f2a3d; border: 1px solid #d5deeb; border-radius: 9px; "
+            "margin-top: 12px; padding: 12px; font-weight: 700; }"
+            "QDialog#pokemonConfigDialog QGroupBox::title { subcontrol-origin: margin; "
+            "left: 12px; padding: 0 5px; color: #263b63; }"
+            "QDialog#pokemonConfigDialog QComboBox { background: #ffffff; color: #172033; "
+            "border: 1px solid #bdc9da; border-radius: 6px; padding: 7px 9px; "
+            "selection-background-color: #4058a8; selection-color: #ffffff; }"
+            "QDialog#pokemonConfigDialog QSpinBox { background: #ffffff; color: #172033; "
+            "border: 1px solid #bdc9da; border-radius: 6px; padding: 6px 29px 6px 9px; "
+            "selection-background-color: #4058a8; selection-color: #ffffff; min-height: 22px; }"
+            "QDialog#pokemonConfigDialog QSpinBox::up-button { "
+            "subcontrol-origin: border; subcontrol-position: top right; "
+            "width: 25px; border-left: 1px solid #bdc9da; "
+            "border-bottom: 1px solid #bdc9da; border-top-right-radius: 5px; "
+            "background: #e8eef7; }"
+            "QDialog#pokemonConfigDialog QSpinBox::down-button { "
+            "subcontrol-origin: border; subcontrol-position: bottom right; "
+            "width: 25px; border-left: 1px solid #bdc9da; "
+            "border-bottom-right-radius: 5px; background: #e8eef7; }"
+            f'QDialog#pokemonConfigDialog QSpinBox::up-arrow {{ image: url("{spin_up_image}"); width: 10px; height: 10px; }}'
+            f'QDialog#pokemonConfigDialog QSpinBox::down-arrow {{ image: url("{spin_down_image}"); width: 10px; height: 10px; }}'
+            "QDialog#pokemonConfigDialog QSpinBox::up-button:hover, "
+            "QDialog#pokemonConfigDialog QSpinBox::down-button:hover { background: #d7e2f2; }"
+            "QDialog#pokemonConfigDialog QComboBox QAbstractItemView { background: #ffffff; "
+            "color: #172033; selection-background-color: #dce6fa; "
+            "selection-color: #172033; border: 1px solid #bdc9da; }"
+            "QDialog#pokemonConfigDialog QScrollArea { background: #ffffff; }"
+        )
         self.details = details
         self.objects = objects
         self.compatible_moves = compatible_moves
@@ -111,30 +153,57 @@ class PokemonConfigDialog(QDialog):
         self.tabs.addTab(self._build_moves_tab(), "Movimientos")
         root.addWidget(self.tabs, 1)
 
-        buttons = QDialogButtonBox(
-            QDialogButtonBox.StandardButton.Save | QDialogButtonBox.StandardButton.Cancel
-        )
-        buttons.accepted.connect(self._validate_and_accept)
-        buttons.rejected.connect(self.reject)
-        root.addWidget(buttons)
+        add_accept_cancel_buttons(self, root, self._validate_and_accept)
         self._update_preview()
+
+    @staticmethod
+    def _configure_spinbox(spin: QSpinBox) -> None:
+        """Fuerza los botones y flechas nativos de incremento/decremento visibles."""
+        spin.setButtonSymbols(QAbstractSpinBox.ButtonSymbols.UpDownArrows)
+        spin.setAccelerated(True)
+        spin.setMinimumHeight(36)
+        spin.setKeyboardTracking(False)
 
     def _build_general_tab(self) -> QWidget:
         page = QWidget()
+        page.setObjectName("configTabPage")
         form = QFormLayout(page)
         form.setContentsMargins(18, 18, 18, 18)
         form.setVerticalSpacing(14)
 
         self.level_spin = QSpinBox()
+        self._configure_spinbox(self.level_spin)
         self.level_spin.setRange(self.min_level, self.max_level)
         self.level_spin.setValue(int(self.details.get("nivel", 50)))
         self.level_spin.setObjectName("formInput")
         self.level_spin.valueChanged.connect(self._update_preview)
 
-        self.ability_edit = QLineEdit(self.details.get("habilidad") or "")
-        self.ability_edit.setPlaceholderText("Habilidad del Pokémon")
-        self.ability_edit.setMaxLength(100)
-        self.ability_edit.setObjectName("formInput")
+        # La lista se construye exclusivamente con las habilidades de esta especie.
+        ability_options = []
+        seen_abilities = set()
+        for key in ("habilidad1", "habilidad2", "habilidad_oculta"):
+            ability = self.details.get(key)
+            if isinstance(ability, str) and ability.strip():
+                ability = ability.strip()
+                normalized = ability.casefold()
+                if normalized not in seen_abilities:
+                    ability_options.append(ability)
+                    seen_abilities.add(normalized)
+
+        self.ability_combo = QComboBox()
+        self.ability_combo.setObjectName("formInput")
+        self.ability_combo.addItem("Sin habilidad asignada", None)
+        for ability in ability_options:
+            self.ability_combo.addItem(ability, ability)
+
+        current_ability = self.details.get("habilidad")
+        ability_index = self.ability_combo.findData(current_ability)
+        self.ability_combo.setCurrentIndex(ability_index if ability_index >= 0 else 0)
+        if not ability_options:
+            self.ability_combo.setEnabled(False)
+            self.ability_combo.setToolTip(
+                "Esta especie no tiene habilidades registradas en el catálogo."
+            )
 
         self.nature_combo = QComboBox()
         self.nature_combo.setObjectName("formInput")
@@ -147,16 +216,18 @@ class PokemonConfigDialog(QDialog):
         self.nature_combo.currentIndexChanged.connect(self._update_preview)
 
         form.addRow("Nivel", self.level_spin)
-        form.addRow("Habilidad", self.ability_edit)
+        form.addRow("Habilidad", self.ability_combo)
+        if not ability_options:
+            ability_note = QLabel("No hay habilidades registradas para esta especie.")
+            ability_note.setWordWrap(True)
+            ability_note.setObjectName("mutedText")
+            form.addRow(ability_note)
         form.addRow("Naturaleza", self.nature_combo)
-        note = QLabel("El cálculo de estadísticas usa el perfil configurado en config/reglas_juego.json.")
-        note.setWordWrap(True)
-        note.setObjectName("mutedText")
-        form.addRow(note)
         return page
 
     def _build_stats_tab(self) -> QWidget:
         page = QWidget()
+        page.setObjectName("configTabPage")
         root = QVBoxLayout(page)
         root.setContentsMargins(15, 15, 15, 15)
         root.setSpacing(12)
@@ -172,6 +243,7 @@ class PokemonConfigDialog(QDialog):
         for row, stat in enumerate(STAT_KEYS, start=1):
             grid.addWidget(QLabel(STAT_LABELS[stat]), row, 0)
             iv_spin = QSpinBox()
+            self._configure_spinbox(iv_spin)
             iv_spin.setRange(self.min_iv, self.max_iv)
             iv_spin.setValue(int(ivs.get(stat, 0)))
             iv_spin.valueChanged.connect(self._update_preview)
@@ -179,6 +251,7 @@ class PokemonConfigDialog(QDialog):
             grid.addWidget(iv_spin, row, 1)
 
             ev_spin = QSpinBox()
+            self._configure_spinbox(ev_spin)
             ev_spin.setRange(0, self.max_ev_per_stat)
             ev_spin.setValue(int(evs.get(stat, 0)))
             ev_spin.valueChanged.connect(self._update_preview)
@@ -204,6 +277,7 @@ class PokemonConfigDialog(QDialog):
 
     def _build_item_tab(self) -> QWidget:
         page = QWidget()
+        page.setObjectName("configTabPage")
         form = QFormLayout(page)
         form.setContentsMargins(18, 18, 18, 18)
         self.item_combo = QComboBox()
@@ -222,6 +296,7 @@ class PokemonConfigDialog(QDialog):
 
     def _build_moves_tab(self) -> QWidget:
         page = QWidget()
+        page.setObjectName("configTabPage")
         root = QVBoxLayout(page)
         root.setContentsMargins(18, 18, 18, 18)
         root.setSpacing(12)
@@ -289,7 +364,7 @@ class PokemonConfigDialog(QDialog):
         ]
         return {
             "nivel": self.level_spin.value(),
-            "habilidad": self.ability_edit.text(),
+            "habilidad": self.ability_combo.currentData(),
             "naturaleza": self.nature_combo.currentData(),
             "ivs": self._current_ivs(),
             "evs": self._current_evs(),

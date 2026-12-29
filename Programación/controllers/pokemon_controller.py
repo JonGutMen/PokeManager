@@ -31,11 +31,13 @@ class PokemonController(BaseController):
             species = self.repository.listar_especies(session, busqueda)
             return [
                 {
-                    "id": item.id,
                     "num_pokedex": item.num_pokedex,
                     "nombre": item.nombre,
                     "tipo1": item.tipo1,
                     "tipo2": item.tipo2,
+                    "habilidad1": item.habilidad1,
+                    "habilidad2": item.habilidad2,
+                    "habilidad_oculta": item.habilidad_oculta,
                     "generacion": item.generacion,
                     "hp": item.hp,
                     "ataque": item.ataque,
@@ -58,8 +60,7 @@ class PokemonController(BaseController):
             return [
                 {
                     "id": pokemon.id,
-                    "especie_id": pokemon.especie_id,
-                    "num_pokedex": pokemon.especie.num_pokedex,
+                    "num_pokedex": pokemon.num_pokedex,
                     "nombre": pokemon.especie.nombre,
                     "nivel": pokemon.nivel,
                 }
@@ -68,7 +69,7 @@ class PokemonController(BaseController):
 
         return self.ejecutar(operation)
 
-    def anadir_pokemon(self, equipo_id: int, especie_id: int, nivel: int = 1) -> dict:
+    def anadir_pokemon(self, equipo_id: int, num_pokedex: int, nivel: int = 1) -> dict:
         if not isinstance(nivel, int) or nivel < 1:
             raise ValueError("El nivel debe ser un número entero mayor o igual que 1.")
 
@@ -77,7 +78,7 @@ class PokemonController(BaseController):
             if team is None:
                 raise ValueError("El equipo seleccionado no existe.")
 
-            species = self.repository.buscar_especie(session, especie_id)
+            species = self.repository.buscar_especie(session, num_pokedex)
             if species is None:
                 raise ValueError("La especie seleccionada no existe en la Pokédex.")
 
@@ -88,13 +89,12 @@ class PokemonController(BaseController):
             pokemon = self.repository.crear_configuracion(
                 session,
                 equipo_id=equipo_id,
-                especie_id=especie_id,
+                num_pokedex=num_pokedex,
                 nivel=nivel,
             )
             return {
                 "id": pokemon.id,
-                "especie_id": pokemon.especie_id,
-                "num_pokedex": species.num_pokedex,
+                "num_pokedex": pokemon.num_pokedex,
                 "nombre": species.nombre,
                 "nivel": pokemon.nivel,
             }
@@ -130,7 +130,7 @@ class PokemonController(BaseController):
                 {"id": move.id, "nombre": move.nombre, "tipo": move.tipo_elemental,
                  "categoria": move.categoria, "potencia": move.potencia,
                  "precision": move.precision, "pp": move.pp}
-                for move in self.repository.listar_movimientos_compatibles(session, pokemon.especie_id)
+                for move in self.repository.listar_movimientos_compatibles(session, pokemon.num_pokedex)
             ]
         return self.ejecutar(operation)
 
@@ -148,11 +148,13 @@ class PokemonController(BaseController):
             return {
                 "id": pokemon.id,
                 "equipo_id": pokemon.equipo_id,
-                "especie_id": pokemon.especie_id,
-                "num_pokedex": pokemon.especie.num_pokedex,
+                "num_pokedex": pokemon.num_pokedex,
                 "nombre": pokemon.especie.nombre,
                 "tipo1": pokemon.especie.tipo1,
                 "tipo2": pokemon.especie.tipo2,
+                "habilidad1": pokemon.especie.habilidad1,
+                "habilidad2": pokemon.especie.habilidad2,
+                "habilidad_oculta": pokemon.especie.habilidad_oculta,
                 "nivel": pokemon.nivel,
                 "habilidad": pokemon.habilidad,
                 "naturaleza": pokemon.naturaleza,
@@ -206,11 +208,27 @@ class PokemonController(BaseController):
             pokemon = self.repository.buscar_configuracion_completa(session, pokemon_id)
             if pokemon is None:
                 raise ValueError("El Pokémon configurado no existe.")
+
+            allowed_abilities = {
+                value.strip()
+                for value in (
+                    pokemon.especie.habilidad1,
+                    pokemon.especie.habilidad2,
+                    pokemon.especie.habilidad_oculta,
+                )
+                if isinstance(value, str) and value.strip()
+            }
+            selected_ability = normalized["habilidad"]
+            if selected_ability is not None and selected_ability not in allowed_abilities:
+                raise ValueError(
+                    "La habilidad seleccionada no pertenece a las habilidades registradas de esta especie."
+                )
+
             if objeto_id is not None and self.repository.buscar_objeto(session, objeto_id) is None:
                 raise ValueError("El objeto seleccionado no existe en el catálogo.")
 
             compatible_ids = self.repository.listar_movimientos_compatibles_ids(
-                session, pokemon.especie_id
+                session, pokemon.num_pokedex
             )
             for entry in normalized_moves:
                 if entry["movimiento_id"] not in compatible_ids:

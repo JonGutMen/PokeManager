@@ -169,7 +169,7 @@ class MainWindow(QMainWindow):
         self.pokedex_page = self._add_catalog_page(
             "pokedex", "Pokédex",
             "Busca especies y consulta sus tipos, generación y estadísticas base.",
-            ["ID", "N.º", "Nombre", "Tipo 1", "Tipo 2", "Generación", "HP", "Ataque", "Defensa", "At. Esp.", "Def. Esp.", "Velocidad"],
+            ["N.º Pokédex", "Nombre", "Tipo 1", "Tipo 2", "Generación", "HP", "Ataque", "Defensa", "At. Esp.", "Def. Esp.", "Velocidad"],
             "Importar catálogo", "La Pokédex está vacía", "Importa el catálogo local para mostrar las especies disponibles.", "⌕",
         )
         self.pokedex_page.set_info("Las especies se consultan directamente desde SQLite.")
@@ -242,8 +242,8 @@ class MainWindow(QMainWindow):
 
             species = self.pokemon_controller.listar_especies()
             self.pokedex_page.set_records([
-                (item["id"], [
-                    item["id"], item["num_pokedex"], item["nombre"], item["tipo1"], item["tipo2"],
+                (item["num_pokedex"], [
+                    item["num_pokedex"], item["nombre"], item["tipo1"], item["tipo2"],
                     item["generacion"], item["hp"], item["ataque"], item["defensa"],
                     item["ataque_especial"], item["defensa_especial"], item["velocidad"],
                 ])
@@ -396,8 +396,8 @@ class MainWindow(QMainWindow):
                 return
             dialog = AddPokemonDialog(species, self)
             if dialog.exec():
-                species_id, level = dialog.values()
-                result = self.pokemon_controller.anadir_pokemon(team_id, species_id, level)
+                num_pokedex, level = dialog.values()
+                result = self.pokemon_controller.anadir_pokemon(team_id, num_pokedex, level)
                 self.refresh_data()
                 self.statusBar().showMessage(f"{result['nombre']} añadido al equipo.", 6000)
         except Exception as exc:

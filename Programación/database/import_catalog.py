@@ -11,8 +11,10 @@ Los ficheros de compatibilidad se importan después de especies y movimientos.
 from __future__ import annotations
 
 import argparse
+import ast
 import csv
 import json
+import re
 import unicodedata
 from pathlib import Path
 from typing import Any
@@ -57,7 +59,7 @@ def _get(record: dict[str, Any], *names: str, default: Any = None) -> Any:
         if key in normalized:
             value = normalized[key]
             if value is None or (isinstance(value, str) and value.strip().lower() in NULL_VALUES):
-                return default
+                continue
             return value
     return default
 
@@ -119,6 +121,155 @@ def _read_records(path: str | Path, collection_name: str) -> list[dict[str, Any]
     return records
 
 
+ABILITY_FIELD_ALIASES = {
+    "habilidad1": (
+        "habilidad1", "habilidad_1", "habilidad 1", "habilidad_principal",
+        "habilidad_primaria", "ability1", "ability_1", "ability 1",
+        "ability1_name", "ability_1_name", "primary_ability", "ability_primary",
+        "ability", "habilidad",
+    ),
+    "habilidad2": (
+        "habilidad2", "habilidad_2", "habilidad 2", "habilidad_secundaria",
+        "habilidad_secundaria_1", "ability2", "ability_2", "ability 2",
+        "ability2_name", "ability_2_name", "secondary_ability", "ability_secondary",
+    ),
+    "habilidad_oculta": (
+        "habilidad_oculta", "habilidad oculta", "habilidad_oculta_nombre",
+        "hidden_ability", "hiddenability", "ability_hidden", "ability_hidden_name",
+        "hidden ability", "habilidad_escondida",
+    ),
+}
+
+
+def _ability_text(value: Any) -> str | None:
+    """Extrae un nombre de habilidad de una cadena o de un objeto tipo API."""
+    if value is None:
+        return None
+    if isinstance(value, dict):
+        nested = value.get("name") or value.get("nombre") or value.get("ability") or value.get("habilidad")
+        if isinstance(nested, dict):
+            nested = nested.get("name") or nested.get("nombre")
+        value = nested
+    if isinstance(value, (str, int, float)):
+        result = str(value).strip()
+        return result or None
+    return None
+
+
+def _parse_ability_collection(value: Any) -> dict[str, str | None]:
+    """Interpreta columnas compuestas `abilities`/`habilidades`.
+
+    Admite listas sencillas (JSON o representación Python) y la estructura
+    habitual de PokéAPI: {ability: {name: ...}, is_hidden: bool, slot: int}.
+    En listas sencillas, los dos primeros nombres se consideran habilidades
+    normales; no se adivina cuál es oculta si el origen no lo especifica.
+    """
+    result: dict[str, str | None] = {
+        "habilidad1": None,
+        "habilidad2": None,
+        "habilidad_oculta": None,
+    }
+    if value is None:
+        return result
+
+    parsed = value
+    if isinstance(parsed, str):
+        raw = parsed.strip()
+        if not raw:
+            return result
+        try:
+            parsed = json.loads(raw)
+        except (json.JSONDecodeError, TypeError):
+            try:
+                parsed = ast.literal_eval(raw)
+            except (ValueError, SyntaxError):
+                cleaned = raw.strip("[](){}")
+                parsed = [part.strip().strip("'\" ") for part in re.split(r"[;,|]", cleaned)]
+
+    # Algunos JSON agrupan la lista bajo la clave abilities/habilidades.
+    if isinstance(parsed, dict):
+        nested_list = parsed.get("abilities") or parsed.get("habilidades")
+        if isinstance(nested_list, list):
+            parsed = nested_list
+        elif any(key in parsed for key in ("ability", "name", "nombre", "habilidad")):
+            parsed = [parsed]
+        else:
+            # Formato de diccionario {primary: ..., secondary: ..., hidden: ...}.
+            for target, aliases in {
+                "habilidad1": ("primary", "normal", "habilidad1", "ability1"),
+                "habilidad2": ("secondary", "habilidad2", "ability2"),
+                "habilidad_oculta": ("hidden", "hidden_ability", "habilidad_oculta"),
+            }.items():
+                for alias in aliases:
+                    if alias in parsed:
+                        result[target] = _ability_text(parsed[alias])
+                        break
+            return result
+
+    if isinstance(parsed, str):
+        parsed = [parsed]
+    if not isinstance(parsed, list):
+        return result
+
+    normal_abilities: list[tuple[int | None, str]] = []
+    for item in parsed:
+        hidden = False
+        slot: int | None = None
+        if isinstance(item, dict):
+            hidden_raw = item.get("is_hidden", item.get("hidden", item.get("oculta", False)))
+            hidden = hidden_raw is True or str(hidden_raw).strip().lower() in {"1", "true", "yes", "si", "sí"}
+            try:
+                slot = int(item.get("slot")) if item.get("slot") is not None else None
+            except (TypeError, ValueError):
+                slot = None
+            ability_value = item.get("ability", item.get("habilidad", item.get("name", item.get("nombre"))))
+            name = _ability_text(ability_value)
+        else:
+            name = _ability_text(item)
+        if not name:
+            continue
+        if hidden:
+            result["habilidad_oculta"] = name
+        else:
+            normal_abilities.append((slot, name))
+
+    # Prioriza los slots explícitos de PokéAPI y completa con el orden de la lista.
+    for slot, name in normal_abilities:
+        if slot == 1 and result["habilidad1"] is None:
+            result["habilidad1"] = name
+        elif slot == 2 and result["habilidad2"] is None:
+            result["habilidad2"] = name
+    remaining = [name for slot, name in normal_abilities if slot not in (1, 2)]
+    for name in remaining:
+        if result["habilidad1"] is None:
+            result["habilidad1"] = name
+        elif result["habilidad2"] is None:
+            result["habilidad2"] = name
+    # Si el array trae slots 1/2 sin un slot explícito pero no hay otros valores,
+    # rellena las posiciones que aún estén vacías manteniendo el orden original.
+    for _slot, name in normal_abilities:
+        if name in (result["habilidad1"], result["habilidad2"]):
+            continue
+        if result["habilidad1"] is None:
+            result["habilidad1"] = name
+        elif result["habilidad2"] is None:
+            result["habilidad2"] = name
+    return result
+
+
+def _species_abilities(record: dict[str, Any]) -> dict[str, str | None]:
+    """Obtiene habilidades desde columnas individuales o una columna compuesta."""
+    combined = _get(record, "habilidades", "abilities", "ability_list", "lista_habilidades")
+    values = _parse_ability_collection(combined)
+
+    # Las columnas individuales tienen prioridad sobre la lista compuesta.
+    for field, aliases in ABILITY_FIELD_ALIASES.items():
+        explicit = _ability_text(_get(record, *aliases))
+        if explicit:
+            values[field] = explicit
+    return values
+
+
 def _species_stats(record: dict[str, Any], row_number: int) -> dict[str, int]:
     stats_container = _get(record, "estadisticasBase", "estadisticas_base", "base_stats", "stats")
     if isinstance(stats_container, str):
@@ -161,11 +312,13 @@ def import_species(session: Session, path: str | Path) -> tuple[int, int]:
             if num_pokedex <= 0:
                 raise ValueError("'num_pokedex' debe ser mayor que cero.")
             stats = _species_stats(record, row_number)
+            abilities = _species_abilities(record)
             values = {
                 "nombre": nombre,
                 "especie": _to_text(_get(record, "especie", "genus", "categoria_especie"), "especie", optional=True),
                 "tipo1": tipo1,
                 "tipo2": _to_text(_get(record, "tipo2", "type2"), "tipo2", optional=True),
+                **abilities,
                 "generacion": _to_int(_get(record, "generacion", "generation"), "generacion", optional=True),
                 **stats,
             }
@@ -270,9 +423,9 @@ def import_learning(session: Session, path: str | Path) -> tuple[int, int]:
             if movement is None:
                 raise ValueError("no se ha encontrado el movimiento; importa primero el catálogo de movimientos.")
 
-            relation = session.get(AprendizajeMovimiento, (species.id, movement.id))
+            relation = session.get(AprendizajeMovimiento, (species.num_pokedex, movement.id))
             if relation is None:
-                session.add(AprendizajeMovimiento(especie_id=species.id, movimiento_id=movement.id))
+                session.add(AprendizajeMovimiento(num_pokedex=species.num_pokedex, movimiento_id=movement.id))
                 created += 1
             else:
                 existing += 1

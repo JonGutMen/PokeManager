@@ -17,6 +17,56 @@ from PySide6.QtWidgets import (
 )
 
 
+def add_accept_cancel_buttons(
+    dialog: QDialog,
+    layout: QVBoxLayout,
+    accept_handler,
+    *,
+    accept_text: str = "Aceptar",
+) -> tuple[QPushButton, QPushButton]:
+    """Añade botones visibles y de alto contraste a un diálogo.
+
+    Se usan botones propios en lugar de etiquetas dependientes de la
+    traducción del sistema o del estilo Qt.
+    """
+    row = QHBoxLayout()
+    row.setContentsMargins(0, 12, 0, 0)
+    row.setSpacing(10)
+    row.addStretch(1)
+
+    cancel_button = QPushButton("Cancelar", dialog)
+    cancel_button.setObjectName("dialogCancelButton")
+    cancel_button.setMinimumSize(112, 40)
+    cancel_button.setCursor(Qt.CursorShape.PointingHandCursor)
+    cancel_button.setStyleSheet(
+        "QPushButton { background: #e8edf5; color: #24324a; "
+        "border: 1px solid #c9d2e2; border-radius: 8px; padding: 8px 18px; "
+        "font-weight: 650; } "
+        "QPushButton:hover { background: #dce4f0; } "
+        "QPushButton:pressed { background: #cfd9e8; }"
+    )
+    cancel_button.clicked.connect(dialog.reject)
+
+    accept_button = QPushButton(accept_text, dialog)
+    accept_button.setObjectName("dialogAcceptButton")
+    accept_button.setMinimumSize(112, 40)
+    accept_button.setCursor(Qt.CursorShape.PointingHandCursor)
+    accept_button.setDefault(True)
+    accept_button.setStyleSheet(
+        "QPushButton { background: #4058a8; color: #ffffff; "
+        "border: 1px solid #354b98; border-radius: 8px; padding: 8px 18px; "
+        "font-weight: 700; } "
+        "QPushButton:hover { background: #354b98; } "
+        "QPushButton:pressed { background: #293d82; }"
+    )
+    accept_button.clicked.connect(accept_handler)
+
+    row.addWidget(cancel_button)
+    row.addWidget(accept_button)
+    layout.addLayout(row)
+    return accept_button, cancel_button
+
+
 class ConfirmDeleteDialog(QDialog):
     """Diálogo de confirmación con botones explícitos y alto contraste."""
 
@@ -138,10 +188,7 @@ class TeamDialog(QDialog):
         form.addRow("Nombre", self.name_edit)
         form.addRow("Entrenador", self.trainer_combo)
         root.addLayout(form)
-        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Save | QDialogButtonBox.StandardButton.Cancel)
-        buttons.accepted.connect(self._validate_and_accept)
-        buttons.rejected.connect(self.reject)
-        root.addWidget(buttons)
+        add_accept_cancel_buttons(self, root, self._validate_and_accept)
 
     def values(self) -> tuple[str, int | None]:
         return self.name_edit.text().strip(), self.trainer_combo.currentData()
@@ -167,7 +214,7 @@ class AddPokemonDialog(QDialog):
         for item in species:
             self.species_combo.addItem(
                 f"N.º {item['num_pokedex']:03d} · {item['nombre']} ({item['tipo1']})",
-                item["id"],
+                item["num_pokedex"],
             )
         self.level_spin = QSpinBox()
         # La especificación del proyecto no define un máximo de nivel; no se impone aquí.
@@ -179,10 +226,7 @@ class AddPokemonDialog(QDialog):
         form.addRow("Especie", self.species_combo)
         form.addRow("Nivel", self.level_spin)
         root.addLayout(form)
-        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Save | QDialogButtonBox.StandardButton.Cancel)
-        buttons.accepted.connect(self._validate_and_accept)
-        buttons.rejected.connect(self.reject)
-        root.addWidget(buttons)
+        add_accept_cancel_buttons(self, root, self._validate_and_accept)
 
     def values(self) -> tuple[int | None, int]:
         return self.species_combo.currentData(), self.level_spin.value()
@@ -212,10 +256,7 @@ class RemovePokemonDialog(QDialog):
         form = QFormLayout()
         form.addRow("Pokémon", self.pokemon_combo)
         root.addLayout(form)
-        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
-        buttons.accepted.connect(self._validate_and_accept)
-        buttons.rejected.connect(self.reject)
-        root.addWidget(buttons)
+        add_accept_cancel_buttons(self, root, self._validate_and_accept)
 
     def pokemon_id(self) -> int | None:
         return self.pokemon_combo.currentData()
