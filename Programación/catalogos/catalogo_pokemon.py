@@ -32,6 +32,8 @@ class catalogoPokemon:
 
     def filtrar(self, tipo: str | None = None, generacion:int | None = None) -> list[EspeciePokemon]:
 
+        """funcion para filtrar por tipos y generación, de forma independiente o conjunta"""
+        
         tipoPoke = tipo.strip() if tipo is not None else None
 
         if tipoPoke == "":
@@ -40,12 +42,26 @@ class catalogoPokemon:
         return self._repositorio.filtrar(self._session, tipo=tipoPoke, generacion=generacion)
 
     def obtener_movimientos_compatibles(self, num_pokedex: int) -> list[Movimiento]:
+        """devuelve un vector de tipo movimiento para los movimientos que puede aprender la especie buscada por num pokedex"""
+
         especie = self.buscar_por_numpokedex(num_pokedex)
 
         return self._repositorio.listar_movimientos_compatibles(self._session, especie_id=especie.id)
 
     def obtener_habilidades(self, num_pokedex: int) -> list[str]:
+
+        """devuelve un vector de strings con el nombre de cada habilidad"""
+
         especie = self.buscar_por_numpokedex(num_pokedex)
 
         return self._repositorio.obtener_habilidades(self._session, especie_id = especie.id)
+
+    def existe(self, num_pokedex: int) -> bool:
+        """funcion <<atajo>> que devuelve si un pokemon existe. ahorra comprobaciones extra."""
+        especie = self._repositorio.buscar_por_numpokedex(self._session, num_pokedex)
+
+        if especie is None: 
+            return False
+
+        return True
         
