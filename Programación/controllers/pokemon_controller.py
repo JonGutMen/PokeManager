@@ -302,3 +302,113 @@ class PokemonController(BaseController):
                     "pokemon_nombre": updated["nombre"],
                 })
         return updated
+
+
+    def filtrar_pokemon_configurados(
+        self,
+        *,
+        generacion: int | None = None,
+        tipo: str | None = None,
+        nivel_minimo: int | None = None,
+        nivel_maximo: int | None = None,
+        busqueda: str | None = None,
+    ) -> list[dict]:
+        """Devuelve Pokémon de equipos que cumplen todos los filtros indicados."""
+        if generacion is not None and (isinstance(generacion, bool) or not isinstance(generacion, int) or generacion <= 0):
+            raise ValueError("La generación debe ser un entero positivo.")
+        if nivel_minimo is not None and (isinstance(nivel_minimo, bool) or not isinstance(nivel_minimo, int) or nivel_minimo < 1):
+            raise ValueError("El nivel mínimo debe ser un entero mayor o igual que 1.")
+        if nivel_maximo is not None and (isinstance(nivel_maximo, bool) or not isinstance(nivel_maximo, int) or nivel_maximo < 1):
+            raise ValueError("El nivel máximo debe ser un entero mayor o igual que 1.")
+        if nivel_minimo is not None and nivel_maximo is not None and nivel_minimo > nivel_maximo:
+            raise ValueError("El nivel mínimo no puede superar al nivel máximo.")
+        if tipo is not None and not tipo.strip():
+            tipo = None
+
+        def operation(session: Session) -> list[dict]:
+            pokemon_list = self.repository.filtrar_configurados(
+                session,
+                generacion=generacion,
+                tipo=tipo,
+                nivel_minimo=nivel_minimo,
+                nivel_maximo=nivel_maximo,
+                busqueda=busqueda,
+            )
+            return [
+                {
+                    "id": pokemon.id,
+                    "num_pokedex": pokemon.num_pokedex,
+                    "nombre": pokemon.especie.nombre,
+                    "tipo1": pokemon.especie.tipo1,
+                    "tipo2": pokemon.especie.tipo2,
+                    "generacion": pokemon.especie.generacion,
+                    "nivel": pokemon.nivel,
+                    "equipo_id": pokemon.equipo_id,
+                    "equipo": pokemon.equipo.nombre,
+                    "entrenador": pokemon.equipo.entrenador.nombre,
+                }
+                for pokemon in pokemon_list
+            ]
+
+        return self.ejecutar(operation)
+
+    def comparar_especies(self, num_pokedex_1: int, num_pokedex_2: int) -> dict:
+        """Compara las seis estadísticas base de dos especies de la Pokédex."""
+        for value in (num_pokedex_1, num_pokedex_2):
+            if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
+                raise ValueError("Selecciona dos números de Pokédex válidos.")
+        if num_pokedex_1 == num_pokedex_2:
+            raise ValueError("Selecciona dos especies diferentes para compararlas.")
+
+        labels = {
+            "hp": "PS",
+            "ataque": "Ataque",
+            "defensa": "Defensa",
+            "ataque_especial": "Ataque especial",
+            "defensa_especial": "Defensa especial",
+            "velocidad": "Velocidad",
+        }
+
+        def operation(session: Session) -> dict:
+            first = self.repository.buscar_especie(session, num_pokedex_1)
+            second = self.repository.buscar_especie(session, num_pokedex_2)
+            if first is None:
+                raise ValueError(f"La especie N.º {num_pokedex_1} no existe en la Pokédex.")
+            if second is None:
+                raise ValueError(f"La especie N.º {num_pokedex_2} no existe en la Pokédex.")
+            first_stats = first.estadisticas_base
+            second_stats = second.estadisticas_base
+            comparisons = [
+                {
+                    "clave": key,
+                    "estadistica": labels[key],
+                    "pokemon1": first_stats[key],
+                    "pokemon2": second_stats[key],
+                    "diferencia": first_stats[key] - second_stats[key],
+                }
+                for key in labels
+            ]
+            return {
+                "pokemon1": {
+                    "num_pokedex": first.num_pokedex,
+                    "nombre": first.nombre,
+                    "tipo1": first.tipo1,
+                    "tipo2": first.tipo2,
+                },
+                "pokemon2": {
+                    "num_pokedex": second.num_pokedex,
+                    "nombre": second.nombre,
+                    "tipo1": second.tipo1,
+                    "tipo2": second.tipo2,
+                },
+                "estadisticas": comparisons,
+            }
+
+        result = self.ejecutar(operation)
+        self.registrar_actividad("PokemonComparados", "EspeciePokemon", None, {
+            "pokemon1_num_pokedex": num_pokedex_1,
+            "pokemon2_num_pokedex": num_pokedex_2,
+            "pokemon1_nombre": result["pokemon1"]["nombre"],
+            "pokemon2_nombre": result["pokemon2"]["nombre"],
+        })
+        return result

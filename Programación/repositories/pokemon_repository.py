@@ -1,11 +1,11 @@
 """Consultas y operaciones de persistencia para especies y Pokémon configurados."""
 
-from sqlalchemy import select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session, joinedload, selectinload
 
 from database.models import (
     AprendizajeMovimiento, EspeciePokemon, Movimiento, MovimientoEquipado,
-    Objeto, PokemonConfigurado,
+    Objeto, PokemonConfigurado, Equipo,
 )
 
 
@@ -113,3 +113,48 @@ class PokemonRepository:
 
     def eliminar_configuracion(self, session: Session, pokemon: PokemonConfigurado) -> None:
         session.delete(pokemon)
+
+
+    def filtrar_configurados(
+        self,
+        session: Session,
+        *,
+        generacion: int | None = None,
+        tipo: str | None = None,
+        nivel_minimo: int | None = None,
+        nivel_maximo: int | None = None,
+        busqueda: str | None = None,
+    ) -> list[PokemonConfigurado]:
+        """Filtra ejemplares configurados por generación, tipo, nivel y texto."""
+        statement = (
+            select(PokemonConfigurado)
+            .join(PokemonConfigurado.especie)
+            .join(PokemonConfigurado.equipo)
+            .join(Equipo.entrenador)
+            .options(
+                joinedload(PokemonConfigurado.especie),
+                joinedload(PokemonConfigurado.equipo).joinedload(Equipo.entrenador),
+            )
+            .order_by(EspeciePokemon.num_pokedex.asc(), PokemonConfigurado.nivel.desc())
+        )
+        if generacion is not None:
+            statement = statement.where(EspeciePokemon.generacion == generacion)
+        if tipo:
+            normalized_type = tipo.strip()
+            statement = statement.where(
+                or_(
+                    func.lower(EspeciePokemon.tipo1) == normalized_type.casefold(),
+                    func.lower(EspeciePokemon.tipo2) == normalized_type.casefold(),
+                )
+            )
+        if nivel_minimo is not None:
+            statement = statement.where(PokemonConfigurado.nivel >= nivel_minimo)
+        if nivel_maximo is not None:
+            statement = statement.where(PokemonConfigurado.nivel <= nivel_maximo)
+        if busqueda and busqueda.strip():
+            term = busqueda.strip()
+            conditions = [EspeciePokemon.nombre.ilike(f"%{term}%")]
+            if term.isdigit():
+                conditions.append(EspeciePokemon.num_pokedex == int(term))
+            statement = statement.where(or_(*conditions))
+        return list(session.scalars(statement).unique().all())

@@ -19,6 +19,7 @@ from ui.components import EmptyState, PageHeader
 class CatalogPage(QWidget):
     action_requested = Signal(str)
     record_action_requested = Signal(str, int)
+    global_action_requested = Signal(str)
 
     def __init__(
         self,
@@ -35,6 +36,9 @@ class CatalogPage(QWidget):
         self.section_key = section_key
         self._columns = columns
         self._record_buttons: list[QPushButton] = []
+        self._record_buttons_by_action: dict[str, QPushButton] = {}
+        self._record_action_available: dict[str, bool] = {}
+        self._global_buttons: list[QPushButton] = []
         self._admin_controls_enabled = True
 
         root = QVBoxLayout(self)
@@ -93,8 +97,28 @@ class CatalogPage(QWidget):
         button.clicked.connect(lambda _checked=False, key=action: self._emit_record_action(key))
         self.actions_layout.insertWidget(self.actions_layout.count() - 1, button)
         self._record_buttons.append(button)
+        self._record_buttons_by_action[action] = button
+        self._record_action_available[action] = True
         self.actions_widget.setVisible(True)
         return button
+
+    def add_global_action(self, label: str, action: str) -> QPushButton:
+        """Añade una acción que no depende de seleccionar una fila de la tabla."""
+        button = QPushButton(label)
+        button.setObjectName("secondaryButton")
+        button.setCursor(Qt.CursorShape.PointingHandCursor)
+        button.clicked.connect(lambda _checked=False, key=action: self.global_action_requested.emit(key))
+        self.actions_layout.insertWidget(self.actions_layout.count() - 1, button)
+        self._global_buttons.append(button)
+        self.actions_widget.setVisible(True)
+        return button
+
+    def set_record_action_available(self, action: str, available: bool) -> None:
+        """Añade una condición adicional para habilitar una acción con fila seleccionada."""
+        if action not in self._record_buttons_by_action:
+            raise KeyError(f"Acción desconocida: {action}")
+        self._record_action_available[action] = bool(available)
+        self._update_action_states()
 
     def _emit_record_action(self, action: str) -> None:
         record_id = self.selected_record_id
@@ -102,8 +126,9 @@ class CatalogPage(QWidget):
             self.record_action_requested.emit(action, record_id)
 
     def _update_action_states(self) -> None:
-        enabled = self.selected_record_id is not None and self._admin_controls_enabled
-        for button in self._record_buttons:
+        has_selection = self.selected_record_id is not None
+        for action, button in self._record_buttons_by_action.items():
+            enabled = has_selection and self._admin_controls_enabled and self._record_action_available.get(action, True)
             button.setEnabled(enabled)
 
     def set_info(self, message: str) -> None:
