@@ -55,6 +55,7 @@ exe = EXE(
     codesign_identity=None,
     entitlements_file=None,
     version=str(ROOT / "version_info.txt"),
+    icon=str(ROOT / "assets" / "pokemanager.ico"),
 )
 
 collection = COLLECT(

@@ -793,10 +793,6 @@
    'C:\\Users\\gutie\\Documents\\Apuntes carrera\\ISO (Ingeniería del '
    'software)\\PokeManager\\Programación\\build\\PokeManager\\base_library.zip',
    'DATA'),
-  ('catalogos\\plantilla_aprendizaje.csv',
-   'C:\\Users\\gutie\\Documents\\Apuntes carrera\\ISO (Ingeniería del '
-   'software)\\PokeManager\\Programación\\catalogos\\plantilla_aprendizaje.csv',
-   'DATA'),
   ('catalogos\\plantilla_aprendizajes.csv',
    'C:\\Users\\gutie\\Documents\\Apuntes carrera\\ISO (Ingeniería del '
    'software)\\PokeManager\\Programación\\catalogos\\plantilla_aprendizajes.csv',
