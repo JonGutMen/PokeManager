@@ -18,8 +18,11 @@ class PokemonController(BaseController):
         pokemon_repository: PokemonRepository | None = None,
         equipo_repository: EquipoRepository | None = None,
         reglas: ReglasJuego | None = None,
+        *,
+        session_context=None,
+        activity_service=None,
     ):
-        super().__init__(session_factory)
+        super().__init__(session_factory, session_context=session_context, activity_service=activity_service)
         self.repository = pokemon_repository or PokemonRepository()
         self.equipo_repository = equipo_repository or EquipoRepository()
         self.reglas = reglas or cargar_reglas()
@@ -99,7 +102,12 @@ class PokemonController(BaseController):
                 "nivel": pokemon.nivel,
             }
 
-        return self.ejecutar(operation, commit=True)
+        result = self.ejecutar(operation, commit=True)
+        self.registrar_actividad("PokemonAñadidoAEquipo", "PokemonConfigurado", result["id"], {
+            "num_pokedex": result["num_pokedex"], "pokemon_nombre": result["nombre"],
+            "nivel": result["nivel"], "equipo_id": equipo_id,
+        })
+        return result
 
     def quitar_pokemon(self, equipo_id: int, pokemon_id: int) -> str:
         def operation(session: Session) -> str:
@@ -107,10 +115,16 @@ class PokemonController(BaseController):
             if pokemon is None:
                 raise ValueError("El Pokémon seleccionado no pertenece a ese equipo o ya no existe.")
             name = pokemon.especie.nombre
+            num_pokedex = pokemon.num_pokedex
             self.repository.eliminar_configuracion(session, pokemon)
-            return name
+            return {"nombre": name, "num_pokedex": num_pokedex}
 
-        return self.ejecutar(operation, commit=True)
+        result = self.ejecutar(operation, commit=True)
+        self.registrar_actividad("PokemonRetiradoDeEquipo", "PokemonConfigurado", pokemon_id, {
+            "num_pokedex": result["num_pokedex"], "pokemon_nombre": result["nombre"],
+            "equipo_id": equipo_id,
+        })
+        return result["nombre"]
 
     def listar_objetos(self) -> list[dict]:
         def operation(session: Session) -> list[dict]:
@@ -204,6 +218,8 @@ class PokemonController(BaseController):
             occupied_slots.add(slot)
             normalized_moves.append({"slot": slot, "movimiento_id": move_id})
 
+        previous = self.obtener_configuracion(pokemon_id)
+
         def operation(session: Session) -> dict:
             pokemon = self.repository.buscar_configuracion_completa(session, pokemon_id)
             if pokemon is None:
@@ -249,4 +265,40 @@ class PokemonController(BaseController):
             return {"id": pokemon.id}
 
         self.ejecutar(operation, commit=True)
-        return self.obtener_configuracion(pokemon_id)
+        updated = self.obtener_configuracion(pokemon_id)
+        self.registrar_actividad("PokemonConfiguracionActualizada", "PokemonConfigurado", pokemon_id, {
+            "num_pokedex": updated["num_pokedex"],
+            "pokemon_nombre": updated["nombre"],
+            "nivel": updated["nivel"],
+        })
+        old_object = previous.get("objeto_id")
+        new_object = updated.get("objeto_id")
+        if old_object != new_object:
+            if updated.get("objeto_nombre"):
+                self.registrar_actividad("ObjetoEquipado", "Objeto", new_object, {
+                    "objeto_nombre": updated["objeto_nombre"],
+                    "num_pokedex": updated["num_pokedex"],
+                    "pokemon_nombre": updated["nombre"],
+                })
+            elif old_object is not None:
+                self.registrar_actividad("ObjetoRetirado", "Objeto", old_object, {
+                    "num_pokedex": updated["num_pokedex"],
+                    "pokemon_nombre": updated["nombre"],
+                })
+        old_moves = {entry["movimiento_id"]: entry for entry in previous.get("movimientos", [])}
+        new_moves = {entry["movimiento_id"]: entry for entry in updated.get("movimientos", [])}
+        for move_id, entry in new_moves.items():
+            if move_id not in old_moves:
+                self.registrar_actividad("MovimientoEquipado", "Movimiento", move_id, {
+                    "movimiento_nombre": entry["nombre"],
+                    "num_pokedex": updated["num_pokedex"],
+                    "pokemon_nombre": updated["nombre"],
+                })
+        for move_id, entry in old_moves.items():
+            if move_id not in new_moves:
+                self.registrar_actividad("MovimientoRetirado", "Movimiento", move_id, {
+                    "movimiento_nombre": entry["nombre"],
+                    "num_pokedex": updated["num_pokedex"],
+                    "pokemon_nombre": updated["nombre"],
+                })
+        return updated

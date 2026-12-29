@@ -35,6 +35,7 @@ class CatalogPage(QWidget):
         self.section_key = section_key
         self._columns = columns
         self._record_buttons: list[QPushButton] = []
+        self._admin_controls_enabled = True
 
         root = QVBoxLayout(self)
         root.setContentsMargins(0, 4, 0, 0)
@@ -101,7 +102,7 @@ class CatalogPage(QWidget):
             self.record_action_requested.emit(action, record_id)
 
     def _update_action_states(self) -> None:
-        enabled = self.selected_record_id is not None
+        enabled = self.selected_record_id is not None and self._admin_controls_enabled
         for button in self._record_buttons:
             button.setEnabled(enabled)
 
@@ -161,3 +162,10 @@ class CatalogPage(QWidget):
                 title.setText("No hay coincidencias" if visible_count == 0 else "Todavía no hay registros")
         else:
             self.empty_state.setVisible(True)
+    def set_admin_controls_enabled(self, enabled: bool) -> None:
+        """Habilita/deshabilita alta y acciones de catálogo reservadas al administrador."""
+        self._admin_controls_enabled = bool(enabled)
+        if self.header.action_button is not None:
+            self.header.action_button.setEnabled(self._admin_controls_enabled)
+        self._update_action_states()
+

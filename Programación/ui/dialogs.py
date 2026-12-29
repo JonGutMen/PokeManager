@@ -4,7 +4,6 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QComboBox,
     QDialog,
-    QDialogButtonBox,
     QFormLayout,
     QHBoxLayout,
     QLabel,
@@ -70,7 +69,14 @@ def add_accept_cancel_buttons(
 class ConfirmDeleteDialog(QDialog):
     """Diálogo de confirmación con botones explícitos y alto contraste."""
 
-    def __init__(self, title: str, message: str, parent: QWidget | None = None):
+    def __init__(
+        self,
+        title: str,
+        message: str,
+        parent: QWidget | None = None,
+        *,
+        confirm_text: str = "Eliminar",
+    ):
         super().__init__(parent)
         self.setWindowTitle(title)
         self.setModal(True)
@@ -105,28 +111,34 @@ class ConfirmDeleteDialog(QDialog):
         )
         cancel_button.clicked.connect(self.reject)
 
-        delete_button = QPushButton("Eliminar", self)
-        delete_button.setObjectName("confirmDeleteButton")
-        delete_button.setMinimumSize(112, 42)
-        delete_button.setCursor(Qt.CursorShape.PointingHandCursor)
-        delete_button.setDefault(True)
-        delete_button.setStyleSheet(
+        confirm_button = QPushButton(confirm_text, self)
+        confirm_button.setObjectName("confirmDeleteButton")
+        confirm_button.setMinimumSize(112, 42)
+        confirm_button.setCursor(Qt.CursorShape.PointingHandCursor)
+        confirm_button.setDefault(True)
+        confirm_button.setStyleSheet(
             "QPushButton { background-color: #c62828; color: #ffffff; "
             "border: 1px solid #a91f1f; border-radius: 8px; padding: 9px 16px; "
             "font-weight: 700; } "
             "QPushButton:hover { background-color: #a91f1f; } "
             "QPushButton:pressed { background-color: #861919; }"
         )
-        delete_button.clicked.connect(self.accept)
+        confirm_button.clicked.connect(self.accept)
 
         button_row.addWidget(cancel_button)
-        button_row.addWidget(delete_button)
+        button_row.addWidget(confirm_button)
         layout.addLayout(button_row)
 
 
-def confirm_delete(parent: QWidget, title: str, message: str) -> bool:
-    """Muestra una confirmación de borrado y devuelve True solo al aceptar."""
-    dialog = ConfirmDeleteDialog(title, message, parent)
+def confirm_delete(
+    parent: QWidget,
+    title: str,
+    message: str,
+    *,
+    confirm_text: str = "Eliminar",
+) -> bool:
+    """Muestra una confirmación y devuelve True solo al aceptar."""
+    dialog = ConfirmDeleteDialog(title, message, parent, confirm_text=confirm_text)
     return dialog.exec() == QDialog.DialogCode.Accepted
 
 
@@ -153,12 +165,14 @@ class RecordDialog(QDialog):
             form.addRow(key, edit)
         root.addLayout(form)
 
-        buttons = QDialogButtonBox(
-            QDialogButtonBox.StandardButton.Save | QDialogButtonBox.StandardButton.Cancel
+        # Botones propios para que Aceptar/Cancelar sean visibles y coherentes
+        # con el resto de diálogos de la aplicación.
+        add_accept_cancel_buttons(
+            self,
+            root,
+            self._validate_and_accept,
+            accept_text="Aceptar",
         )
-        buttons.accepted.connect(self._validate_and_accept)
-        buttons.rejected.connect(self.reject)
-        root.addWidget(buttons)
 
     def values(self) -> dict[str, str]:
         return {key: field.text().strip() for key, field in self.fields.items()}
