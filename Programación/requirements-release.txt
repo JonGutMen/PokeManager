@@ -1,0 +1,6 @@
+# Dependencias de ejecución y empaquetado para Windows 10/11.
+# Python 3.14 requiere PySide6 6.10 o posterior y PyInstaller 6.15 o posterior.
+PySide6>=6.10,<7
+SQLAlchemy>=2.0,<3.0
+PyInstaller>=6.15,<7
+pytest>=8.0
