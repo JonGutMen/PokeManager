@@ -837,6 +837,10 @@
   ('python314.dll',
    'C:\\Users\\gutie\\AppData\\Local\\Python\\pythoncore-3.14-64\\python314.dll',
    'BINARY'),
+  ('seed\\pokemanager.db',
+   'C:\\Users\\gutie\\Documents\\Apuntes carrera\\ISO (Ingeniería del '
+   'software)\\PokeManager\\Programación\\seed\\pokemanager.db',
+   'DATA'),
   ('select.pyd',
    'C:\\Users\\gutie\\AppData\\Local\\Python\\pythoncore-3.14-64\\DLLs\\select.pyd',
    'EXTENSION'),

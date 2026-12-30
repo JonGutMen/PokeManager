@@ -5,12 +5,19 @@ from pathlib import Path
 from PyInstaller.utils.hooks import collect_submodules
 
 ROOT = Path(SPECPATH).resolve()
+SEED_DB = ROOT / "seed" / "pokemanager.db"
+if not SEED_DB.is_file():
+    raise FileNotFoundError(
+        f"No existe {SEED_DB}. Ejecuta build_windows.ps1 para crear la plantilla "
+        "desde data/pokemanager.db antes de construir la distribución."
+    )
 
 # Recursos de solo lectura incluidos en el paquete.
 datas = [
     (str(ROOT / "config" / "reglas_juego.json"), "config"),
     (str(ROOT / "ui" / "assets" / "spin_up.png"), "ui/assets"),
     (str(ROOT / "ui" / "assets" / "spin_down.png"), "ui/assets"),
+    (str(SEED_DB), "seed"),
 ]
 
 # Plantillas de catálogo disponibles junto al ejecutable para facilitar su copia.
@@ -55,7 +62,6 @@ exe = EXE(
     codesign_identity=None,
     entitlements_file=None,
     version=str(ROOT / "version_info.txt"),
-    icon=str(ROOT / "assets" / "pokemanager.ico"),
 )
 
 collection = COLLECT(

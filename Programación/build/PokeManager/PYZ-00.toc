@@ -59,6 +59,10 @@
   ('annotationlib',
    'C:\\Users\\gutie\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\annotationlib.py',
    'PYMODULE'),
+  ('app_paths',
+   'C:\\Users\\gutie\\Documents\\Apuntes carrera\\ISO (Ingeniería del '
+   'software)\\PokeManager\\Programación\\app_paths.py',
+   'PYMODULE'),
   ('argparse',
    'C:\\Users\\gutie\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\argparse.py',
    'PYMODULE'),
