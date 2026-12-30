@@ -13,3 +13,7 @@
 {"fecha_hora":"2026-12-29T11:56:38.352635+00:00","rol":"Usuario","accion":"PokemonComparados","tipo_entidad":"EspeciePokemon","entidad_id":null,"detalles":{"pokemon1_num_pokedex":1,"pokemon2_num_pokedex":8,"pokemon1_nombre":"Bulbasaur","pokemon2_nombre":"Wartortle"}}
 {"fecha_hora":"2026-12-29T11:57:03.262483+00:00","rol":"Usuario","accion":"PokemonComparados","tipo_entidad":"EspeciePokemon","entidad_id":null,"detalles":{"pokemon1_num_pokedex":1,"pokemon2_num_pokedex":802,"pokemon1_nombre":"Bulbasaur","pokemon2_nombre":"Marshadow"}}
 {"fecha_hora":"2026-12-29T12:02:38.263689+00:00","rol":"Usuario","accion":"PokemonComparados","tipo_entidad":"EspeciePokemon","entidad_id":null,"detalles":{"pokemon1_num_pokedex":1,"pokemon2_num_pokedex":4,"pokemon1_nombre":"Bulbasaur","pokemon2_nombre":"Charmander"}}
+{"fecha_hora":"2026-12-30T09:26:08.691326+00:00","rol":"Administrador","accion":"ObjetoAñadidoAlCatalogo","tipo_entidad":"Objeto","entidad_id":1,"detalles":{"id":1,"nombre":"asd"}}
+{"fecha_hora":"2026-12-30T09:26:22.031296+00:00","rol":"Administrador","accion":"ObjetoEliminadoDelCatalogo","tipo_entidad":"Objeto","entidad_id":1,"detalles":{"nombre":"asd"}}
+{"fecha_hora":"2026-12-30T09:26:49.162487+00:00","rol":"Administrador","accion":"MovimientoAñadidoAlCatalogo","tipo_entidad":"Movimiento","entidad_id":1,"detalles":{"id":1,"nombre":"se<g<swe"}}
+{"fecha_hora":"2026-12-30T09:27:12.666984+00:00","rol":"Administrador","accion":"MovimientoEliminadoDelCatalogo","tipo_entidad":"Movimiento","entidad_id":1,"detalles":{"nombre":"se<g<swe"}}

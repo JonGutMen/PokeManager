@@ -20,6 +20,7 @@ class CatalogPage(QWidget):
     action_requested = Signal(str)
     record_action_requested = Signal(str, int)
     global_action_requested = Signal(str)
+    record_double_clicked = Signal(int)
 
     def __init__(
         self,
@@ -65,6 +66,8 @@ class CatalogPage(QWidget):
         self.table.setHorizontalHeaderLabels(columns)
         self.table.setAlternatingRowColors(True)
         self.table.setShowGrid(False)
+        self.table.setWordWrap(True)
+        self.table.setToolTip("Haz doble clic en una fila para consultar todos sus detalles.")
         self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
@@ -72,6 +75,7 @@ class CatalogPage(QWidget):
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         self.table.setMinimumHeight(270)
         self.table.itemSelectionChanged.connect(self._update_action_states)
+        self.table.itemDoubleClicked.connect(self._on_item_double_clicked)
         root.addWidget(self.table, 1)
 
         self.empty_state = EmptyState(empty_title, empty_message, empty_symbol)
@@ -88,6 +92,24 @@ class CatalogPage(QWidget):
             return None
         value = item.data(Qt.ItemDataRole.UserRole)
         return int(value) if value is not None else None
+
+    def configure_columns(self, widths: dict[int, int], *, stretch_last: bool = True) -> None:
+        """Configura anchos mínimos/prácticos para tablas con columnas descriptivas."""
+        header = self.table.horizontalHeader()
+        header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+        header.setStretchLastSection(stretch_last)
+        for column, width in widths.items():
+            if 0 <= column < self.table.columnCount():
+                self.table.setColumnWidth(column, width)
+
+    def _on_item_double_clicked(self, item: QTableWidgetItem) -> None:
+        row = item.row()
+        first_item = self.table.item(row, 0)
+        if first_item is None:
+            return
+        record_id = first_item.data(Qt.ItemDataRole.UserRole)
+        if record_id is not None:
+            self.record_double_clicked.emit(int(record_id))
 
     def add_record_action(self, label: str, action: str) -> QPushButton:
         button = QPushButton(label)
@@ -143,9 +165,11 @@ class CatalogPage(QWidget):
             for column_index, value in enumerate(row_values[: len(self._columns)]):
                 item = QTableWidgetItem("" if value is None else str(value))
                 item.setFlags(item.flags() & ~Qt.ItemFlag.ItemIsEditable)
+                item.setToolTip("" if value is None else str(value))
                 if column_index == 0:
                     item.setData(Qt.ItemDataRole.UserRole, record_id)
                 self.table.setItem(row_index, column_index, item)
+        self.table.resizeRowsToContents()
         self._update_empty_state()
         self._update_action_states()
 
@@ -158,7 +182,9 @@ class CatalogPage(QWidget):
             for column_index, value in enumerate(row_values[: len(self._columns)]):
                 item = QTableWidgetItem("" if value is None else str(value))
                 item.setFlags(item.flags() & ~Qt.ItemFlag.ItemIsEditable)
+                item.setToolTip("" if value is None else str(value))
                 self.table.setItem(row_index, column_index, item)
+        self.table.resizeRowsToContents()
         self._update_empty_state()
         self._update_action_states()
 

@@ -5,8 +5,8 @@ from pathlib import Path
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QPalette
 from PySide6.QtWidgets import (
-    QComboBox, QFileDialog, QFrame, QHBoxLayout, QLabel, QMainWindow, QMessageBox,
-    QPushButton, QStackedWidget, QVBoxLayout, QWidget,
+    QComboBox, QDialog, QFileDialog, QFrame, QHBoxLayout, QLabel, QMainWindow, QMessageBox,
+    QPlainTextEdit, QPushButton, QStackedWidget, QVBoxLayout, QWidget,
 )
 
 from controllers import (
@@ -251,20 +251,28 @@ class MainWindow(QMainWindow):
         self.pokedex_page.add_global_action("Comparar Pokémon", "compare_pokemon")
 
         self.objects_page = self._add_catalog_page(
-            "objects", "Objetos", "Administra el catálogo de objetos equipables.",
-            ["ID", "Nombre", "Categoría", "Descripción"], "＋  Nuevo objeto",
+            "objects", "Objetos", "Administra el catálogo de objetos equipables. Haz doble clic en una fila para ver la descripción completa.",
+            ["ID", "Nombre", "Categoría", "Descripción", "Efecto"], "＋  Nuevo objeto",
             "No hay objetos cargados", "Los objetos importados o creados aparecerán aquí.", "✧",
         )
+        self.objects_page.configure_columns({0: 60, 1: 170, 2: 125, 3: 330, 4: 330})
         self.objects_page.add_record_action("Eliminar objeto", "delete_object")
         self.objects_page.record_action_requested.connect(self._catalog_record_action)
+        self.objects_page.record_double_clicked.connect(
+            lambda record_id: self._show_catalog_details("objects", record_id)
+        )
 
         self.moves_page = self._add_catalog_page(
-            "moves", "Movimientos", "Administra los movimientos y sus características.",
-            ["ID", "Nombre", "Tipo", "Categoría", "Potencia", "Precisión", "PP"], "＋  Nuevo movimiento",
+            "moves", "Movimientos", "Consulta las características y descripción de cada movimiento. Haz doble clic en una fila para ver todos los detalles.",
+            ["ID", "Nombre", "Tipo", "Categoría", "Potencia", "Precisión", "PP", "Descripción"], "＋  Nuevo movimiento",
             "No hay movimientos cargados", "Los movimientos importados o creados aparecerán aquí.", "⚔",
         )
+        self.moves_page.configure_columns({0: 55, 1: 155, 2: 100, 3: 105, 4: 80, 5: 90, 6: 55, 7: 370})
         self.moves_page.add_record_action("Eliminar movimiento", "delete_move")
         self.moves_page.record_action_requested.connect(self._catalog_record_action)
+        self.moves_page.record_double_clicked.connect(
+            lambda record_id: self._show_catalog_details("moves", record_id)
+        )
 
         self.statistics_page = StatisticsPage()
         self.statistics_page.generate_requested.connect(self._generate_weekly_report)
@@ -359,7 +367,7 @@ class MainWindow(QMainWindow):
 
             objects = self.catalogo_controller.listar_objetos()
             self.objects_page.set_records([
-                (item["id"], [item["id"], item["nombre"], item["categoria"], item["descripcion"]])
+                (item["id"], [item["id"], item["nombre"], item["categoria"], item["descripcion"], item["efecto"]])
                 for item in objects
             ])
             self.objects_page.set_info(f"{len(objects)} objeto(s) en el catálogo local.")
@@ -367,7 +375,7 @@ class MainWindow(QMainWindow):
             moves = self.catalogo_controller.listar_movimientos()
             self.moves_page.set_records([
                 (item["id"], [item["id"], item["nombre"], item["tipo"], item["categoria"],
-                              item["potencia"], item["precision"], item["pp"]])
+                              item["potencia"], item["precision"], item["pp"], item["descripcion"]])
                 for item in moves
             ])
             self.moves_page.set_info(f"{len(moves)} movimiento(s) en el catálogo local.")
@@ -644,6 +652,60 @@ class MainWindow(QMainWindow):
                 self.statusBar().showMessage(f"{name} retirado del equipo.", 6000)
         except Exception as exc:
             self._show_error("No se pudo retirar el Pokémon", exc)
+
+    def _show_catalog_details(self, section: str, record_id: int) -> None:
+        """Muestra descripciones extensas en un diálogo legible al hacer doble clic."""
+        if section == "objects":
+            records = self.catalogo_controller.listar_objetos()
+            fields = (("Categoría", "categoria"), ("Descripción", "descripcion"), ("Efecto", "efecto"))
+            title_prefix = "Objeto"
+        elif section == "moves":
+            records = self.catalogo_controller.listar_movimientos()
+            fields = (
+                ("Tipo", "tipo"), ("Categoría", "categoria"), ("Potencia", "potencia"),
+                ("Precisión", "precision"), ("PP", "pp"), ("Descripción", "descripcion"),
+            )
+            title_prefix = "Movimiento"
+        else:
+            return
+
+        record = next((item for item in records if item["id"] == record_id), None)
+        if record is None:
+            self._show_error("Registro no encontrado", RuntimeError("El registro ya no existe en el catálogo."))
+            return
+
+        dialog = QDialog(self)
+        dialog.setWindowTitle(f"{title_prefix}: {record['nombre']}")
+        dialog.setMinimumSize(560, 420)
+        dialog.resize(680, 540)
+        layout = QVBoxLayout(dialog)
+        heading = QLabel(record["nombre"])
+        heading.setStyleSheet("font-size: 19px; font-weight: 700; color: #20283a; padding: 4px 0;")
+        layout.addWidget(heading)
+
+        for label, key in fields:
+            value = record.get(key)
+            if value is None or value == "":
+                continue
+            field_label = QLabel(label)
+            field_label.setStyleSheet("font-weight: 650; color: #35415a; padding-top: 5px;")
+            layout.addWidget(field_label)
+            text = QPlainTextEdit()
+            text.setReadOnly(True)
+            text.setStyleSheet(
+                "QPlainTextEdit { background: #ffffff; color: #20283a; "
+                "border: 1px solid #d5dce8; border-radius: 7px; padding: 6px; }"
+            )
+            text.setPlainText(str(value))
+            text.setMinimumHeight(42)
+            text.setMaximumHeight(125 if key in {"descripcion", "efecto"} else 55)
+            layout.addWidget(text)
+
+        close_button = QPushButton("Cerrar")
+        close_button.setObjectName("primaryButton")
+        close_button.clicked.connect(dialog.accept)
+        layout.addWidget(close_button, 0, Qt.AlignmentFlag.AlignRight)
+        dialog.exec()
 
     def _catalog_record_action(self, action: str, record_id: int) -> None:
         if action == "delete_object":
