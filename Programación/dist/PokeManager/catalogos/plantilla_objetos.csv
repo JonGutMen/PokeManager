@@ -1,1 +1,388 @@
 nombre,descripcion,efecto,categoria
+Zumo de Baya,"Zumo de bayas 100% natural que restaura 20 PS de un Pokémon.","Restaura 20 PS.",Curación de PS
+Diamansfera,"Una esfera brillante que potencia los movimientos de tipo Acero y Dragón. Debe llevarla Dialga.","En Dialga aumenta el daño de Acero y Dragón.",Objetos de especie
+Lustresfera,"Una bonita esfera que potencia los ataques de tipo Agua y Dragón. Debe llevarla Palkia.","En Palkia aumenta el daño de Agua y Dragón.",Objetos de especie
+Baya Zreza,"Los Pokémon pueden llevarla y usarla para recuperarse de la parálisis.","Cura la parálisis.",Bayas curativas
+Baya Atania,"Los Pokémon pueden llevarla y usarla para recuperarse de la somnolencia.","Despierta al portador.",Bayas curativas
+Baya Meloc,"Los Pokémon pueden llevarla y usarla para curarse del envenenamiento.","Cura el envenenamiento.",Bayas curativas
+Baya Safre,"Los Pokémon pueden llevarla y usarla para curarse las quemaduras.","Cura las quemaduras.",Bayas curativas
+Baya Perasi,"Los Pokémon pueden llevarla y usarla para descongelarse.","Descongela al portador.",Bayas curativas
+Baya Zanama,"Los Pokémon pueden llevarla y usarla para restaurar 10 PP de un movimiento.","Recupera hasta 10 PP de un movimiento agotado.",Bayas curativas
+Baya Aranja,"Los Pokémon pueden llevarla y usarla para restaurar 10 PS.","Restaura 10 PS cuando los PS bajan a la mitad o menos.",Bayas curativas
+Baya Caquic,"Los Pokémon pueden llevarla y usarla para librarse de la confusión.","Elimina la confusión.",Bayas curativas
+Baya Ziuela,"Los Pokémon pueden llevarla y usarla para recuperarse de problemas de estado.","Cura un problema de estado o la confusión.",Bayas curativas
+Baya Zidra,"Los Pokémon pueden llevarla y usarla para restaurar algunos PS.","Recupera un cuarto de los PS máximos cuando los PS bajan a la mitad o menos.",Bayas curativas
+Baya Higog,"Los Pokémon pueden llevarla y usarla para restaurar algunos PS en un momento de apuro. Su sabor puede causar confusión si no les gusta.","Recupera PS cuando quedan pocos y puede confundir si al portador le desagrada el sabor picante.",Bayas de sabor
+Baya Wiki,"Los Pokémon pueden llevarla y usarla para restaurar algunos PS en un momento de apuro. Su sabor puede causar confusión si no les gusta.","Recupera PS cuando quedan pocos y puede confundir si al portador le desagrada el sabor seco.",Bayas de sabor
+Baya Ango,"Los Pokémon pueden llevarla y usarla para restaurar algunos PS en un momento de apuro. Su sabor puede causar confusión si no les gusta.","Recupera PS cuando quedan pocos y puede confundir si al portador le desagrada el sabor dulce.",Bayas de sabor
+Baya Guaya,"Los Pokémon pueden llevarla y usarla para restaurar algunos PS en un momento de apuro. Su sabor puede causar confusión si no les gusta.","Recupera PS cuando quedan pocos y puede confundir si al portador le desagrada el sabor amargo.",Bayas de sabor
+Baya Pabaya,"Los Pokémon pueden llevarla y usarla para restaurar algunos PS en un momento de apuro. Su sabor puede causar confusión si no les gusta.","Recupera PS cuando quedan pocos y puede confundir si al portador le desagrada el sabor ácido.",Bayas de sabor
+Baya Frambu,"Se utiliza en la producción de Pokécubos que potencian el carisma. Es de color rojizo y sabor picante.","Sirve para preparar recetas de bayas como Pokécubos o Pokochos según la región.",Bayas para recetas
+Baya Oram,"Se utiliza en la producción de Pokécubos que potencian la belleza. Es de color azulado y sabor seco.","Sirve para preparar recetas de bayas como Pokécubos o Pokochos según la región.",Bayas para recetas
+Baya Latano,"Se utiliza en la producción de Pokécubos que potencian la dulzura. Es de color rosa y sabor dulce.","Sirve para preparar recetas de bayas como Pokécubos o Pokochos según la región.",Bayas para recetas
+Baya Peragu,"Se utiliza en la producción de Pokécubos que potencian el ingenio. Es de color verde y sabor amargo.","Sirve para preparar recetas de bayas como Pokécubos o Pokochos según la región.",Bayas para recetas
+Baya Pinia,"Se utiliza en la producción de Pokécubos que potencian la dureza. Es de color amarillo y sabor ácido.","Sirve para preparar recetas de bayas como Pokécubos o Pokochos según la región.",Bayas para recetas
+Baya Grana,"Al usarla con un Pokémon, lo vuelve más amistoso, pero también reduce sus PS de base.","Reduce hasta 10 EV de PS y permite aumentar la amistad.",Bayas reductoras de EV
+Baya Algama,"Al usarla con un Pokémon, lo vuelve más amistoso, pero también reduce su Ataque de base.","Reduce hasta 10 EV de Ataque y permite aumentar la amistad.",Bayas reductoras de EV
+Baya Ispero,"Al usarla con un Pokémon, lo vuelve más amistoso, pero también reduce su Defensa de base.","Reduce hasta 10 EV de Defensa y permite aumentar la amistad.",Bayas reductoras de EV
+Baya Meluce,"Al usarla con un Pokémon, lo vuelve más amistoso, pero también reduce su Ataque Especial de base.","Reduce hasta 10 EV de Ataque Especial y permite aumentar la amistad.",Bayas reductoras de EV
+Baya Uvav,"Al usarla con un Pokémon, lo vuelve más amistoso, pero también reduce su Defensa Especial de base.","Reduce hasta 10 EV de Defensa Especial y permite aumentar la amistad.",Bayas reductoras de EV
+Baya Tamate,"Al usarla con un Pokémon, lo vuelve más amistoso, pero también reduce su Velocidad de base.","Reduce hasta 10 EV de Velocidad y permite aumentar la amistad.",Bayas reductoras de EV
+Baya Mais,"Se utiliza en la producción de Pokécubos que potencian la belleza. Es una baya muy rara en otras regiones.","Sirve para preparar recetas de bayas como Pokécubos o Pokochos según la región.",Bayas para recetas
+Baya Aostan,"Se utiliza en la producción de Pokécubos que potencian la dulzura. Es una baya muy rara en otras regiones.","Sirve para preparar recetas de bayas como Pokécubos o Pokochos según la región.",Bayas para recetas
+Baya Rautan,"Se utiliza en la producción de Pokécubos que potencian el ingenio. Es una baya muy rara en otras regiones.","Sirve para preparar recetas de bayas como Pokécubos o Pokochos según la región.",Bayas para recetas
+Baya Monli,"Se utiliza en la producción de Pokécubos que potencian la dureza. Es una baya muy rara en otras regiones.","Sirve para preparar recetas de bayas como Pokécubos o Pokochos según la región.",Bayas para recetas
+Baya Wikano,"Se utiliza en la producción de Pokécubos que potencian la dulzura. Es una baya muy rara en otras regiones.","Sirve para preparar recetas de bayas como Pokécubos o Pokochos según la región.",Bayas para recetas
+Baya Plama,"Se utiliza en la producción de Pokécubos que potencian la belleza. Es una baya muy rara en otras regiones.","Sirve para preparar recetas de bayas como Pokécubos o Pokochos según la región.",Bayas para recetas
+Baya Sambia,"Se utiliza en la producción de Pokécubos que potencian el ingenio. Es una baya muy rara en otras regiones.","Sirve para preparar recetas de bayas como Pokécubos o Pokochos según la región.",Bayas para recetas
+Baya Rudion,"Se utiliza en la producción de Pokécubos que potencian el ingenio. Es una baya muy rara en otras regiones.","Sirve para preparar recetas de bayas como Pokécubos o Pokochos según la región.",Bayas para recetas
+Baya Andano,"Se utiliza en la producción de Pokécubos que potencian la belleza. Es una baya muy rara en otras regiones.","Sirve para preparar recetas de bayas como Pokécubos o Pokochos según la región.",Bayas para recetas
+Baya Caoca,"Si la lleva un Pokémon, debilita un ataque supereficaz de tipo Fuego que reciba.","Se consume para reducir a la mitad el daño de un ataque supereficaz de tipo Fuego.",Bayas defensivas
+Baya Pasio,"Si la lleva un Pokémon, debilita un ataque supereficaz de tipo Agua que reciba.","Se consume para reducir a la mitad el daño de un ataque supereficaz de tipo Agua.",Bayas defensivas
+Baya Gualot,"Si la lleva un Pokémon, debilita un ataque supereficaz de tipo Eléctrico que reciba.","Se consume para reducir a la mitad el daño de un ataque supereficaz de tipo Eléctrico.",Bayas defensivas
+Baya Tamar,"Si la lleva un Pokémon, debilita un ataque supereficaz de tipo Planta que reciba.","Se consume para reducir a la mitad el daño de un ataque supereficaz de tipo Planta.",Bayas defensivas
+Baya Rimoya,"Si la lleva un Pokémon, debilita un ataque supereficaz de tipo Hielo que reciba.","Se consume para reducir a la mitad el daño de un ataque supereficaz de tipo Hielo.",Bayas defensivas
+Baya Pomaro,"Si la lleva un Pokémon, debilita un ataque supereficaz de tipo Lucha que reciba.","Se consume para reducir a la mitad el daño de un ataque supereficaz de tipo Lucha.",Bayas defensivas
+Baya Kebia,"Si la lleva un Pokémon, debilita un ataque supereficaz de tipo Veneno que reciba.","Se consume para reducir a la mitad el daño de un ataque supereficaz de tipo Veneno.",Bayas defensivas
+Baya Acardo,"Si la lleva un Pokémon, debilita un ataque supereficaz de tipo Tierra que reciba.","Se consume para reducir a la mitad el daño de un ataque supereficaz de tipo Tierra.",Bayas defensivas
+Baya Kouba,"Si la lleva un Pokémon, debilita un ataque supereficaz de tipo Volador que reciba.","Se consume para reducir a la mitad el daño de un ataque supereficaz de tipo Volador.",Bayas defensivas
+Baya Payapa,"Si la lleva un Pokémon, debilita un ataque supereficaz de tipo Psíquico que reciba.","Se consume para reducir a la mitad el daño de un ataque supereficaz de tipo Psíquico.",Bayas defensivas
+Baya Yecana,"Si la lleva un Pokémon, debilita un ataque supereficaz de tipo Bicho que reciba.","Se consume para reducir a la mitad el daño de un ataque supereficaz de tipo Bicho.",Bayas defensivas
+Baya Alcho,"Si la lleva un Pokémon, debilita un ataque supereficaz de tipo Roca que reciba.","Se consume para reducir a la mitad el daño de un ataque supereficaz de tipo Roca.",Bayas defensivas
+Baya Drasi,"Si la lleva un Pokémon, debilita un ataque supereficaz de tipo Fantasma que reciba.","Se consume para reducir a la mitad el daño de un ataque supereficaz de tipo Fantasma.",Bayas defensivas
+Baya Anjiro,"Si la lleva un Pokémon, debilita un ataque supereficaz de tipo Dragón que reciba.","Se consume para reducir a la mitad el daño de un ataque supereficaz de tipo Dragón.",Bayas defensivas
+Baya Dillo,"Si la lleva un Pokémon, debilita un ataque supereficaz de tipo Siniestro que reciba.","Se consume para reducir a la mitad el daño de un ataque supereficaz de tipo Siniestro.",Bayas defensivas
+Baya Baribá,"Si la lleva un Pokémon, debilita un ataque supereficaz de tipo Acero que reciba.","Se consume para reducir a la mitad el daño de un ataque supereficaz de tipo Acero.",Bayas defensivas
+Baya Chilan,"Si la lleva un Pokémon, debilita un ataque de tipo Normal que reciba.","Reduce a la mitad el daño de un ataque de tipo Normal.",Bayas defensivas
+Baya Lichi,"Si la lleva un Pokémon, le aumenta el Ataque en un momento de apuro.","Aumenta un nivel la característica de Ataque al quedar pocos PS.",Bayas de refuerzo
+Baya Gonlan,"Si la lleva un Pokémon, le aumenta la Defensa en un momento de apuro.","Aumenta un nivel la característica de Defensa al quedar pocos PS.",Bayas de refuerzo
+Baya Aslac,"Si la lleva un Pokémon, le aumenta la Velocidad en un momento de apuro.","Aumenta un nivel la característica de Velocidad al quedar pocos PS.",Bayas de refuerzo
+Baya Yapati,"Si la lleva un Pokémon, le aumenta el Ataque Especial en un momento de apuro.","Aumenta un nivel la característica de Ataque Especial al quedar pocos PS.",Bayas de refuerzo
+Baya Aricoc,"Si la lleva un Pokémon, le aumenta la Defensa Especial en un momento de apuro.","Aumenta un nivel la característica de Defensa Especial al quedar pocos PS.",Bayas de refuerzo
+Baya Zonlan,"Si la lleva un Pokémon, le aumenta la probabilidad de asestar un golpe crítico en un momento de apuro.","Aumenta la probabilidad de crítico con pocos PS.",Bayas de refuerzo
+Baya Arabol,"Si la lleva un Pokémon, le aumenta mucho una característica en un momento de apuro.","Sube dos niveles una característica al azar con pocos PS.",Bayas de refuerzo
+Baya Enigma,"Si la lleva un Pokémon, le restaura los PS cuando le alcanza un ataque supereficaz.","Recupera un cuarto de los PS máximos tras sufrir un golpe supereficaz.",Bayas de reacción
+Baya Lagro,"Si la lleva un Pokémon, le aumenta una única vez la precisión de un movimiento en un momento de apuro.","Mejora en un 20 % la precisión del siguiente movimiento con pocos PS.",Bayas de refuerzo
+Baya Chiri,"Si la lleva un Pokémon, puede actuar en primer lugar una vez en un momento de apuro.","Permite actuar antes dentro de la misma prioridad con pocos PS.",Bayas de refuerzo
+Baya Jaboca,"Si la lleva un Pokémon y recibe un ataque físico, el atacante también recibe daño.","Daña al atacante si usa un ataque físico.",Bayas de reacción
+Baya Magua,"Si la lleva un Pokémon y recibe un ataque especial, el atacante también recibe daño.","Daña al atacante si usa un ataque especial.",Bayas de reacción
+Polvo Brillo,"Lanza un destello que reduce la Precisión del rival. Debe llevarlo un Pokémon.","Reduce en un 10 % la precisión de los ataques dirigidos al portador.",Objetos equipables
+Hierba Blanca,"Restaura cualquier característica reducida en combate. Es de un solo uso y debe llevarla un Pokémon.","Elimina una vez las bajadas de características del portador.",Objetos equipables
+Brazal Firme,"Sólido y pesado brazal que reduce la Velocidad en combate, pero permite que las características aumenten más rápidamente. Debe llevarlo un Pokémon.","Duplica los EV obtenidos en combate y reduce la Velocidad a la mitad.",Entrenamiento de EV
+Repartir Exp,"Al activar el dispositivo, todos los Pokémon de tu equipo ganan puntos de experiencia tras los combates.","Comparte la experiencia de combate según las reglas de la edición.",Entrenamiento
+Garra Rápida,"Garra ligera y afilada que permite que el Pokémon que la lleve ataque a veces más rápido.","Da un 20 % de probabilidad de actuar primero dentro de la misma prioridad.",Objetos equipables
+Cascabel Alivio,"Un cascabel con un tañido calmante que reconforta al Pokémon que lo lleva y lo vuelve más amistoso.","Aumenta la amistad que gana el portador.",Entrenamiento
+Hierba Mental,"El Pokémon que la lleva se libera de los efectos que le restringen qué movimientos puede utilizar. Es de un solo uso.","Elimina una vez restricciones como Mofa, Otra Vez o enamoramiento.",Objetos equipables
+Cinta Elección,"Una cinta muy particular que aumenta el Ataque, pero solo permite usar un movimiento. Debe llevarla un Pokémon.","Multiplica el Ataque por 1,5 y limita al primer movimiento elegido hasta cambiar.",Objetos de elección
+Roca del Rey,"El Pokémon que la lleva puede amedrentar al objetivo al que inflige daño con un ataque.","Puede hacer retroceder al objetivo y permite ciertas evoluciones por intercambio.",Objetos equipables
+Polvo Plata,"Polvo de brillo argénteo que potencia los movimientos de tipo Bicho. Debe llevarlo un Pokémon.","Potencia un 20 % los movimientos de tipo Bicho.",Potenciadores de tipo
+Moneda Amuleto,"Si el Pokémon que la lleva participa en un combate, se duplica el dinero ganado.","Duplica el premio en dinero si participa el portador.",Entrenamiento
+Amuleto,"Si lo lleva el primer Pokémon del equipo, se reduce la probabilidad de que se acerquen Pokémon salvajes.","Reduce los encuentros con Pokémon salvajes cuando lidera el equipo.",Entrenamiento
+Rocío Bondad,"Un orbe fantástico que potencia los movimientos de tipo Psíquico y Dragón. Debe llevarlo Latios o Latias.","Potencia los movimientos de Dragón y Psíquico de Latios o Latias en las entregas modernas.",Objetos de especie
+Diente Marino,"Tiene el brillo afilado de la plata y aumenta el Ataque Especial. Debe llevarlo Clamperl.","Duplica el Ataque Especial de Clamperl y permite su evolución a Huntail por intercambio.",Objetos de especie
+Escama Marina,"Tiene un débil brillo rosado y aumenta la Defensa Especial. Debe llevarla Clamperl.","Duplica la Defensa Especial de Clamperl y permite su evolución a Gorebyss por intercambio.",Objetos de especie
+Bola de Humo,"Permite huir siempre de combates contra Pokémon salvajes. Debe llevarla un Pokémon.","Permite huir de los Pokémon salvajes.",Objetos equipables
+Piedra Eterna,"El Pokémon que lleva esta piedra mágica no evoluciona.","Impide la evolución y permite transmitir la naturaleza en la crianza.",Entrenamiento
+Cinta Aguante,"El Pokémon que la lleva a veces resiste los golpes que potencialmente lo debilitarían y se queda con 1 PS.","Da un 10 % de probabilidad de resistir con 1 PS un ataque que debilitaría al portador.",Objetos equipables
+Huevo Suerte,"Huevo lleno de felicidad que aumenta ligeramente los puntos de experiencia del Pokémon que lo lleva.","Aumenta en un 50 % la experiencia que recibe el portador.",Entrenamiento
+Periscopio,"Su lente permite detectar los puntos débiles de un Pokémon y aumentar con ello la probabilidad de asestar un golpe crítico. Debe llevarlo un Pokémon.","Sube un nivel la probabilidad de crítico.",Objetos equipables
+Revest. Metálico,"Película metálica que potencia los movimientos de tipo Acero. Debe llevarlo un Pokémon.","Potencia el tipo Acero y permite ciertas evoluciones por intercambio.",Potenciadores de tipo
+Restos,"Este objeto restaura gradualmente los PS del Pokémon que lo lleva.","Recupera 1/16 de los PS máximos al final de cada turno.",Objetos equipables
+Bola Luminosa,"Asombrosa esfera que aumenta el Ataque y el Ataque Especial. Debe llevarla Pikachu.","Duplica el Ataque y el Ataque Especial de Pikachu.",Objetos de especie
+Arena Fina,"La suavidad de la arena potencia los movimientos de tipo Tierra. Debe llevarla un Pokémon.","Potencia un 20 % los movimientos de tipo Tierra.",Potenciadores de tipo
+Piedra Dura,"La robustez de la piedra potencia los movimientos de tipo Roca. Debe llevarla un Pokémon.","Potencia un 20 % los movimientos de tipo Roca.",Potenciadores de tipo
+Semilla Milagro,"La vitalidad de la semilla potencia los movimientos de tipo Planta. Debe llevarla un Pokémon.","Potencia un 20 % los movimientos de tipo Planta.",Potenciadores de tipo
+Gafas de Sol,"Gafas de aspecto sospechoso que potencian los movimientos de tipo Siniestro. Debe llevarlas un Pokémon.","Potencia un 20 % los movimientos de tipo Siniestro.",Potenciadores de tipo
+Cinturón Negro,"Aumenta la concentración y potencia los movimientos de tipo Lucha. Debe llevarlo un Pokémon.","Potencia un 20 % los movimientos de tipo Lucha.",Potenciadores de tipo
+Imán,"Su potente magnetismo potencia los movimientos de tipo Eléctrico. Debe llevarlo un Pokémon.","Potencia un 20 % los movimientos de tipo Eléctrico.",Potenciadores de tipo
+Agua Mística,"Gema con forma de gota de agua que potencia los movimientos de tipo Agua. Debe llevarla un Pokémon.","Potencia un 20 % los movimientos de tipo Agua.",Potenciadores de tipo
+Pico Afilado,"Pico largo y afilado que potencia los movimientos de tipo Volador. Debe llevarlo un Pokémon.","Potencia un 20 % los movimientos de tipo Volador.",Potenciadores de tipo
+Flecha Venenosa,"Pequeña flecha venenosa que potencia los movimientos de tipo Veneno. Debe llevarla un Pokémon.","Potencia un 20 % los movimientos de tipo Veneno.",Potenciadores de tipo
+Hielo Perpetuo,"Fragmento de hielo que repele el calor y potencia los movimientos de tipo Hielo. Debe llevarlo un Pokémon.","Potencia un 20 % los movimientos de tipo Hielo.",Potenciadores de tipo
+Hechizo,"Misterioso y siniestro objeto que potencia los movimientos de tipo Fantasma. Debe llevarlo un Pokémon.","Potencia un 20 % los movimientos de tipo Fantasma.",Potenciadores de tipo
+Cuchara Torcida,"Cuchara imbuida de energía telequinética que potencia los movimientos de tipo Psíquico. Debe llevarla un Pokémon.","Potencia un 20 % los movimientos de tipo Psíquico.",Potenciadores de tipo
+Carbón,"Actúa como combustible y potencia los movimientos de tipo Fuego. Debe llevarlo un Pokémon.","Potencia un 20 % los movimientos de tipo Fuego.",Potenciadores de tipo
+Colmillo de Dragón,"Colmillo afilado de gran dureza que potencia los movimientos de tipo Dragón. Debe llevarlo un Pokémon.","Potencia un 20 % los movimientos de tipo Dragón.",Potenciadores de tipo
+Pañuelo de Seda,"La delicadeza del pañuelo potencia los movimientos de tipo Normal. Debe llevarlo un Pokémon.","Potencia un 20 % los movimientos de tipo Normal.",Potenciadores de tipo
+Cascabel Concha,"Cada vez que el portador inflige daño, recupera algunos PS. Debe llevarlo un Pokémon.","Recupera aproximadamente 1/8 del daño directo infligido.",Objetos equipables
+Incienso Marino,"Incienso de exótico aroma que potencia los movimientos de tipo Agua. Debe llevarlo un Pokémon.","Potencia los movimientos de Agua.",Potenciadores de tipo
+Incienso Suave,"Su peculiar aroma reduce la Precisión del rival. Debe llevarlo un Pokémon.","Reduce la precisión de los ataques dirigidos al portador.",Objetos equipables
+Puño Suerte,"Un guante que aumenta la probabilidad de asestar un golpe crítico. Debe llevarlo Chansey.","Sube dos niveles la probabilidad de crítico de Chansey.",Objetos de especie
+Polvo Metálico,"Polvo muy fino, pero a la vez poderoso, que aumenta la Defensa. Debe llevarlo Ditto.","Duplica la Defensa de Ditto sin transformar.",Objetos de especie
+Hueso Grueso,"Extraño tipo de hueso que potencia los ataques físicos. Debe llevarlo Cubone o Marowak.","Duplica el Ataque de Cubone y Marowak.",Objetos de especie
+Puerro,"Puerro muy largo y duro que aumenta la probabilidad de asestar un golpe crítico. Debe llevarlo Farfetch’d o Sirfetch’d.","Sube dos niveles la probabilidad de crítico de Farfetch’d y Sirfetch’d.",Objetos de especie
+Pañuelo Rojo,"Aumenta el carisma en los concursos. Debe llevarlo un Pokémon.","Mejora la puntuación de carisma en concursos.",Pañuelos
+Pañuelo Azul,"Aumenta la belleza en los concursos. Debe llevarlo un Pokémon.","Mejora la puntuación de belleza en concursos.",Pañuelos
+Pañuelo Rosa,"Aumenta la dulzura en los concursos. Debe llevarlo un Pokémon.","Mejora la puntuación de dulzura en concursos.",Pañuelos
+Pañuelo Verde,"Aumenta el ingenio en los concursos. Debe llevarlo un Pokémon.","Mejora la puntuación de ingenio en concursos.",Pañuelos
+Pañuelo Amarillo,"Aumenta la dureza en los concursos. Debe llevarlo un Pokémon.","Mejora la puntuación de dureza en concursos.",Pañuelos
+Lupa,"Aumenta ligeramente la precisión de los movimientos. Debe llevarla un Pokémon.","Aumenta un 10 % la precisión de los movimientos del portador.",Objetos equipables
+Cinta Fuerte,"Cinta del pelo que aumenta ligeramente la potencia de los ataques físicos. Debe llevarla un Pokémon.","Potencia un 10 % los ataques físicos.",Objetos equipables
+Gafas Especiales,"Gafas de cristal grueso que potencian ligeramente los ataques especiales. Debe llevarlas un Pokémon.","Potencia un 10 % los ataques especiales.",Objetos equipables
+Cinta Experto,"Cinturón negro y desgastado que potencia ligeramente los movimientos supereficaces. Debe llevarlo un Pokémon.","Aumenta un 20 % el daño de los ataques supereficaces.",Objetos equipables
+Refleluz,"Prolonga la duración de barreras como las creadas por Reflejo y Pantalla de Luz. Debe llevarlo un Pokémon.","Amplía de cinco a ocho turnos la duración de las pantallas del portador.",Objetos equipables
+Vidasfera,"Potencia los movimientos, pero consume PS con cada ataque. Debe llevarla un Pokémon.","Aumenta el daño un 30 % a costa de un 10 % de los PS máximos tras infligir daño directo.",Objetos equipables
+Hierba Única,"Permite el uso inmediato de movimientos que requieren un turno para cargarse. Es de un solo uso y debe llevarla un Pokémon.","Permite omitir una vez el turno de carga de un movimiento compatible.",Objetos equipables
+Toxisfera,"Extraña esfera que envenena gravemente al Pokémon que la lleva en combate.","Provoca envenenamiento grave al portador al final del turno.",Objetos de penalización
+Llamasfera,"Extraña esfera que causa quemaduras al Pokémon que la lleva en combate.","Quema al portador al final del turno.",Objetos de penalización
+Polvo Veloz,"Polvo muy fino, pero a la vez poderoso, que aumenta la Velocidad. Debe llevarlo Ditto.","Duplica la Velocidad de Ditto sin transformar.",Objetos de especie
+Banda Aguante,"Si el Pokémon que la lleva tiene los PS al máximo, resiste una vez un golpe que lo debilitaría y se queda con 1 PS.","Con todos los PS permite sobrevivir una vez a un golpe mortal con 1 PS.",Objetos equipables
+Telescopio,"Si el Pokémon que lo lleva se mueve después que el rival, aumenta la precisión del movimiento que use.","Aumenta un 20 % la precisión si el objetivo ya ha actuado.",Objetos equipables
+Metrónomo,"Potencia un movimiento que se use de forma consecutiva, pero el efecto se pierde si se emplea otro movimiento. Debe llevarlo un Pokémon.","Potencia el uso consecutivo del mismo ataque hasta duplicar el daño.",Objetos equipables
+Bola Férrea,"Reduce la Velocidad del Pokémon que la lleva. Si levita o es de tipo Volador, se torna sensible a movimientos de tipo Tierra.","Reduce a la mitad la Velocidad y mantiene al portador en el suelo.",Objetos de penalización
+Cola Plúmbea,"Es muy pesada y hace que el Pokémon que la lleva se mueva más lento de lo normal.","Hace actuar al final dentro de la misma prioridad.",Objetos de penalización
+Lazo Destino,"Un hilo largo y delgado de color rojo que transmite el enamoramiento del portador al Pokémon del que se ha enamorado.","Devuelve el enamoramiento y en la crianza transmite cinco IV de los padres.",Objetos equipables
+Lodo Negro,"Si lo lleva un Pokémon de tipo Veneno, restaura gradualmente sus PS. Si es de otro tipo, sus PS se reducirán.","Cura 1/16 de los PS máximos a un portador de Veneno y daña a los demás.",Objetos equipables
+Roca Helada,"Prolonga la duración de las nevadas provocadas por el Pokémon que la lleva.","Prolonga el granizo o la nieve del portador hasta ocho turnos.",Objetos equipables
+Roca Suave,"Prolonga la duración de las tormentas de arena provocadas por el Pokémon que la lleva.","Prolonga la tormenta de arena del portador hasta ocho turnos.",Objetos equipables
+Roca Calor,"Prolonga la duración del tiempo soleado provocado por el Pokémon que la lleva.","Prolonga el sol del portador hasta ocho turnos.",Objetos equipables
+Roca Lluvia,"Prolonga la duración de la lluvia provocada por el Pokémon que la lleva.","Prolonga la lluvia del portador hasta ocho turnos.",Objetos equipables
+Garra Garfio,"Prolonga la duración de ataques multiturno como Atadura y Constricción si la lleva un Pokémon.","Prolonga a siete turnos los ataques de daño residual que atrapan.",Objetos equipables
+Pañuelo Elección,"Un pañuelo muy particular que aumenta la Velocidad, pero solo permite usar un movimiento. Debe llevarlo un Pokémon.","Multiplica la Velocidad por 1,5 y limita al primer movimiento elegido hasta cambiar.",Objetos de elección
+Toxiestrella,"Daña en cada turno al Pokémon que la lleva. Puede adherirse al Pokémon que ataque al portador con un movimiento de contacto.","Daña al portador cada turno y puede pasar a quien lo toque sin llevar objeto.",Objetos de penalización
+Brazal Recio,"Reduce la Velocidad en combate, pero permite que el Ataque de base aumente más rápidamente. Debe llevarlo un Pokémon.","Aporta EV extra de Ataque y reduce la Velocidad a la mitad.",Entrenamiento de EV
+Cinto Recio,"Reduce la Velocidad en combate, pero permite que la Defensa de base aumente más rápidamente. Debe llevarlo un Pokémon.","Aporta EV extra de Defensa y reduce la Velocidad a la mitad.",Entrenamiento de EV
+Lente Recia,"Reduce la Velocidad en combate, pero permite que el Ataque Especial de base aumente más rápidamente. Debe llevarla un Pokémon.","Aporta EV extra de Ataque Especial y reduce la Velocidad a la mitad.",Entrenamiento de EV
+Banda Recia,"Reduce la Velocidad en combate, pero permite que la Defensa Especial de base aumente más rápidamente. Debe llevarla un Pokémon.","Aporta EV extra de Defensa Especial y reduce la Velocidad a la mitad.",Entrenamiento de EV
+Franja Recia,"Reduce la Velocidad en combate, pero permite que la Velocidad de base aumente más rápidamente. Debe llevarla un Pokémon.","Aporta EV extra de Velocidad y reduce la Velocidad a la mitad.",Entrenamiento de EV
+Pesa Recia,"Reduce la Velocidad en combate, pero permite que los PS de base aumenten más rápidamente. Debe llevarla un Pokémon.","Aporta EV extra de PS y reduce la Velocidad a la mitad.",Entrenamiento de EV
+Muda Concha,"Esta concha desechada permite que el portador siempre pueda cambiarse por otro Pokémon que no esté combatiendo.","Permite retirarse aunque un efecto impida el cambio.",Objetos equipables
+Raíz Grande,"El Pokémon que la lleva recupera más PS al usar movimientos que drenan energía.","Aumenta un 30 % los PS recuperados por absorción.",Objetos equipables
+Gafas Elección,"Unas gafas muy particulares que aumentan el Ataque Especial, pero solo permiten usar un movimiento. Debe llevarlas un Pokémon.","Multiplica el Ataque Especial por 1,5 y limita al primer movimiento elegido hasta cambiar.",Objetos de elección
+Tabla Llama,"Tabla de piedra que potencia los movimientos de tipo Fuego. Debe llevarla un Pokémon.","Potencia los ataques de tipo Fuego y permite a Arceus adoptar ese tipo.",Tablas
+Tabla Linfa,"Tabla de piedra que potencia los movimientos de tipo Agua. Debe llevarla un Pokémon.","Potencia los ataques de tipo Agua y permite a Arceus adoptar ese tipo.",Tablas
+Tabla Trueno,"Tabla de piedra que potencia los movimientos de tipo Eléctrico. Debe llevarla un Pokémon.","Potencia los ataques de tipo Eléctrico y permite a Arceus adoptar ese tipo.",Tablas
+Tabla Pradal,"Tabla de piedra que potencia los movimientos de tipo Planta. Debe llevarla un Pokémon.","Potencia los ataques de tipo Planta y permite a Arceus adoptar ese tipo.",Tablas
+Tabla Helada,"Tabla de piedra que potencia los movimientos de tipo Hielo. Debe llevarla un Pokémon.","Potencia los ataques de tipo Hielo y permite a Arceus adoptar ese tipo.",Tablas
+Tabla Fuerte,"Tabla de piedra que potencia los movimientos de tipo Lucha. Debe llevarla un Pokémon.","Potencia los ataques de tipo Lucha y permite a Arceus adoptar ese tipo.",Tablas
+Tabla Tóxica,"Tabla de piedra que potencia los movimientos de tipo Veneno. Debe llevarla un Pokémon.","Potencia los ataques de tipo Veneno y permite a Arceus adoptar ese tipo.",Tablas
+Tabla Terrax,"Tabla de piedra que potencia los movimientos de tipo Tierra. Debe llevarla un Pokémon.","Potencia los ataques de tipo Tierra y permite a Arceus adoptar ese tipo.",Tablas
+Tabla Cielo,"Tabla de piedra que potencia los movimientos de tipo Volador. Debe llevarla un Pokémon.","Potencia los ataques de tipo Volador y permite a Arceus adoptar ese tipo.",Tablas
+Tabla Mental,"Tabla de piedra que potencia los movimientos de tipo Psíquico. Debe llevarla un Pokémon.","Potencia los ataques de tipo Psíquico y permite a Arceus adoptar ese tipo.",Tablas
+Tabla Bicho,"Tabla de piedra que potencia los movimientos de tipo Bicho. Debe llevarla un Pokémon.","Potencia los ataques de tipo Bicho y permite a Arceus adoptar ese tipo.",Tablas
+Tabla Pétrea,"Tabla de piedra que potencia los movimientos de tipo Roca. Debe llevarla un Pokémon.","Potencia los ataques de tipo Roca y permite a Arceus adoptar ese tipo.",Tablas
+Tabla Terror,"Tabla de piedra que potencia los movimientos de tipo Fantasma. Debe llevarla un Pokémon.","Potencia los ataques de tipo Fantasma y permite a Arceus adoptar ese tipo.",Tablas
+Tabla Draco,"Tabla de piedra que potencia los movimientos de tipo Dragón. Debe llevarla un Pokémon.","Potencia los ataques de tipo Dragón y permite a Arceus adoptar ese tipo.",Tablas
+Tabla Oscura,"Tabla de piedra que potencia los movimientos de tipo Siniestro. Debe llevarla un Pokémon.","Potencia los ataques de tipo Siniestro y permite a Arceus adoptar ese tipo.",Tablas
+Tabla Acero,"Tabla de piedra que potencia los movimientos de tipo Acero. Debe llevarla un Pokémon.","Potencia los ataques de tipo Acero y permite a Arceus adoptar ese tipo.",Tablas
+Incienso Raro,"Incienso de exótico aroma que potencia los movimientos de tipo Psíquico. Debe llevarlo un Pokémon.","Potencia un 20 % los movimientos de tipo Psíquico.",Potenciadores de tipo
+Incienso Roca,"Incienso de exótico aroma que potencia los movimientos de tipo Roca. Debe llevarlo un Pokémon.","Potencia un 20 % los movimientos de tipo Roca.",Potenciadores de tipo
+Incienso Lento,"Incienso de exótico aroma que hace que el Pokémon que lo lleve actúe más despacio.","Hace actuar al final dentro de la misma prioridad.",Objetos de penalización
+Incienso Acua,"Incienso de exótico aroma que potencia los movimientos de tipo Agua. Debe llevarlo un Pokémon.","Potencia un 20 % los movimientos de tipo Agua.",Potenciadores de tipo
+Incienso Floral,"Incienso de exótico aroma que potencia los movimientos de tipo Planta. Debe llevarlo un Pokémon.","Potencia un 20 % los movimientos de tipo Planta.",Potenciadores de tipo
+Incienso Duplo,"Si el Pokémon que lo lleva participa en un combate, se duplica el dinero ganado.","Duplica el premio en dinero si participa el portador.",Entrenamiento
+Incienso Puro,"Si lo lleva el primer Pokémon del equipo, se reduce la probabilidad de que se acerquen Pokémon salvajes.","Reduce la frecuencia de encuentros salvajes.",Entrenamiento
+Garra Afilada,"Garra afilada que aumenta la probabilidad de asestar un golpe crítico. Debe llevarla un Pokémon.","Aumenta la probabilidad de crítico y permite evolucionar a Sneasel.",Objetos equipables
+Colmillo Agudo,"Si lo lleva un Pokémon, puede amedrentar al objetivo al que inflige daño con un ataque.","Puede amedrentar al atacar y permite evolucionar a Gligar.",Objetos equipables
+Griseosfera,"Una esfera brillante que potencia los movimientos de tipo Dragón y Fantasma. Debe llevarla Giratina.","Potencia Fantasma y Dragón en Giratina y permite su Forma Origen en ciertas ediciones.",Objetos de especie
+HidroROM,"Cartucho que convierte Tecno Shock de Genesect en un movimiento de tipo Agua.","Convierte Tecno Shock de Genesect en un ataque de tipo Agua.",Objetos de especie
+FulgoROM,"Cartucho que convierte Tecno Shock de Genesect en un movimiento de tipo Eléctrico.","Convierte Tecno Shock de Genesect en un ataque de tipo Eléctrico.",Objetos de especie
+PiroROM,"Cartucho que convierte Tecno Shock de Genesect en un movimiento de tipo Fuego.","Convierte Tecno Shock de Genesect en un ataque de tipo Fuego.",Objetos de especie
+CrioROM,"Cartucho que convierte Tecno Shock de Genesect en un movimiento de tipo Hielo.","Convierte Tecno Shock de Genesect en un ataque de tipo Hielo.",Objetos de especie
+Mineral Evol,"Roca misteriosa. El Pokémon portador aumentará su Defensa y su Defensa Especial si aún puede evolucionar.","Multiplica por 1,5 ambas defensas si el portador aún puede evolucionar.",Objetos equipables
+Piedra Pómez,"Piedra muy ligera que reduce el peso del Pokémon que la lleve.","Reduce el peso del portador a la mitad.",Objetos equipables
+Casco Dentado,"Si el portador es alcanzado por un movimiento de contacto, el atacante también recibe daño.","Resta 1/6 de los PS máximos a quien haga contacto con el portador.",Objetos equipables
+Globo Helio,"El Pokémon que lo lleve flotará en el aire. Si recibe un ataque, estallará.","Da inmunidad a Tierra mientras flota y se rompe al recibir un ataque directo.",Objetos equipables
+Tarjeta Roja,"Misteriosa tarjeta que permite al Pokémon que la lleva expulsar a otro Pokémon que lo ataque.","Fuerza la retirada del atacante tras recibir un golpe y sobrevivir.",Objetos equipables
+Blanco,"El Pokémon que lo lleva es vulnerable frente a movimientos que normalmente no afectan a su tipo.","Permite que afecten al portador ataques normalmente anulados por su tipo.",Objetos equipables
+Banda Atadura,"Banda que potencia los movimientos que estrujan al rival. Debe llevarla un Pokémon.","Aumenta el daño residual de movimientos que atrapan.",Objetos equipables
+Tubérculo,"Tubérculo que aumenta el Ataque Especial del portador si lo alcanza un ataque de tipo Agua. Es de un solo uso.","Sube un nivel el Ataque Especial al recibir un ataque de Agua.",Objetos equipables
+Pila,"Pila que aumenta el Ataque del portador si lo alcanza un ataque de tipo Eléctrico. Es de un solo uso.","Sube un nivel el Ataque al recibir un ataque eléctrico.",Objetos equipables
+Botón Escape,"Si el portador es alcanzado por un ataque, saldrá del combate y será sustituido por otro Pokémon del equipo.","Cambia al portador por un compañero tras recibir un ataque y sobrevivir.",Objetos equipables
+Gema Fuego,"Joya de un solo uso que potencia un movimiento de tipo Fuego. Debe llevarla un Pokémon.","Se consume para potenciar un ataque de tipo Fuego.",Gemas
+Gema Agua,"Joya de un solo uso que potencia un movimiento de tipo Agua. Debe llevarla un Pokémon.","Se consume para potenciar un ataque de tipo Agua.",Gemas
+Gema Eléctrica,"Joya de un solo uso que potencia un movimiento de tipo Eléctrico. Debe llevarla un Pokémon.","Se consume para potenciar un ataque de tipo Eléctrico.",Gemas
+Gema Planta,"Joya de un solo uso que potencia un movimiento de tipo Planta. Debe llevarla un Pokémon.","Se consume para potenciar un ataque de tipo Planta.",Gemas
+Gema Hielo,"Joya de un solo uso que potencia un movimiento de tipo Hielo. Debe llevarla un Pokémon.","Se consume para potenciar un ataque de tipo Hielo.",Gemas
+Gema Lucha,"Joya de un solo uso que potencia un movimiento de tipo Lucha. Debe llevarla un Pokémon.","Se consume para potenciar un ataque de tipo Lucha.",Gemas
+Gema Veneno,"Joya de un solo uso que potencia un movimiento de tipo Veneno. Debe llevarla un Pokémon.","Se consume para potenciar un ataque de tipo Veneno.",Gemas
+Gema Tierra,"Joya de un solo uso que potencia un movimiento de tipo Tierra. Debe llevarla un Pokémon.","Se consume para potenciar un ataque de tipo Tierra.",Gemas
+Gema Voladora,"Joya de un solo uso que potencia un movimiento de tipo Volador. Debe llevarla un Pokémon.","Se consume para potenciar un ataque de tipo Volador.",Gemas
+Gema Psíquica,"Joya de un solo uso que potencia un movimiento de tipo Psíquico. Debe llevarla un Pokémon.","Se consume para potenciar un ataque de tipo Psíquico.",Gemas
+Gema Bicho,"Joya de un solo uso que potencia un movimiento de tipo Bicho. Debe llevarla un Pokémon.","Se consume para potenciar un ataque de tipo Bicho.",Gemas
+Gema Roca,"Joya de un solo uso que potencia un movimiento de tipo Roca. Debe llevarla un Pokémon.","Se consume para potenciar un ataque de tipo Roca.",Gemas
+Gema Fantasma,"Joya de un solo uso que potencia un movimiento de tipo Fantasma. Debe llevarla un Pokémon.","Se consume para potenciar un ataque de tipo Fantasma.",Gemas
+Gema Siniestra,"Joya de un solo uso que potencia un movimiento de tipo Siniestro. Debe llevarla un Pokémon.","Se consume para potenciar un ataque de tipo Siniestro.",Gemas
+Gema Acero,"Joya de un solo uso que potencia un movimiento de tipo Acero. Debe llevarla un Pokémon.","Se consume para potenciar un ataque de tipo Acero.",Gemas
+Gema Dragón,"Joya de un solo uso que potencia un movimiento de tipo Dragón. Debe llevarla un Pokémon.","Se consume para potenciar un ataque de tipo Dragón.",Gemas
+Gema Normal,"Joya de un solo uso que potencia un movimiento de tipo Normal. Debe llevarla un Pokémon.","Se consume para potenciar un ataque de tipo Normal.",Gemas
+Seguro Debilidad,"Cuando el Pokémon que lo lleva recibe un ataque frente al cual es débil, aumenta su Ataque y su Ataque Especial durante un tiempo.","Sube dos niveles ambos ataques al resistir un golpe supereficaz.",Objetos equipables
+Chaleco Asalto,"Chaleco que aumenta la Defensa Especial del Pokémon que lo lleva, pero le impide usar movimientos de estado.","Aumenta un 50 % la Defensa Especial e impide elegir movimientos de estado.",Objetos equipables
+Tabla Duende,"Tabla de piedra que potencia los movimientos de tipo Hada. Debe llevarla un Pokémon.","Potencia los movimientos de tipo Hada y permite a Arceus adoptar ese tipo.",Tablas
+Musgo Brillante,"Musgo brillante que aumenta la Defensa Especial del portador si lo alcanza un ataque de tipo Agua. Es de un solo uso.","Sube un nivel la Defensa Especial al recibir un ataque de Agua.",Objetos equipables
+Bola de Nieve,"Bola de nieve que aumenta el Ataque del portador si lo alcanza un ataque de tipo Hielo. Es de un solo uso.","Sube un nivel el Ataque al recibir un ataque de Hielo.",Objetos equipables
+Gafa Protectora,"Gafa que protege del daño producido por las tormentas de arena y de los efectos causados por polvos o esporas.","Protege de los movimientos de polvo y del daño por clima.",Objetos equipables
+Gengarita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Gengar en combate.","Permite la megaevolución a Mega-Gengar.",Megapiedras
+Gardevoirita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Gardevoir en combate.","Permite la megaevolución a Mega-Gardevoir.",Megapiedras
+Ampharosita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Ampharos en combate.","Permite la megaevolución a Mega-Ampharos.",Megapiedras
+Venusaurita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Venusaur en combate.","Permite la megaevolución a Mega-Venusaur.",Megapiedras
+Charizardita X,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Charizard en combate.","Permite la megaevolución a Mega-Charizard-X.",Megapiedras
+Blastoisita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Blastoise en combate.","Permite la megaevolución a Mega-Blastoise.",Megapiedras
+Mewtwoita X,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Mewtwo en combate.","Permite la megaevolución a Mega-Mewtwo-X.",Megapiedras
+Mewtwoita Y,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Mewtwo en combate.","Permite la megaevolución a Mega-Mewtwo-Y.",Megapiedras
+Blazikenita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Blaziken en combate.","Permite la megaevolución a Mega-Blaziken.",Megapiedras
+Medichamita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Medicham en combate.","Permite la megaevolución a Mega-Medicham.",Megapiedras
+Houndoomita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Houndoom en combate.","Permite la megaevolución a Mega-Houndoom.",Megapiedras
+Aggronita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Aggron en combate.","Permite la megaevolución a Mega-Aggron.",Megapiedras
+Banettita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Banette en combate.","Permite la megaevolución a Mega-Banette.",Megapiedras
+Tyranitarita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Tyranitar en combate.","Permite la megaevolución a Mega-Tyranitar.",Megapiedras
+Scizorita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Scizor en combate.","Permite la megaevolución a Mega-Scizor.",Megapiedras
+Pinsirita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Pinsir en combate.","Permite la megaevolución a Mega-Pinsir.",Megapiedras
+Aerodactylita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Aerodactyl en combate.","Permite la megaevolución a Mega-Aerodactyl.",Megapiedras
+Lucarita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Lucario en combate.","Permite la megaevolución a Mega-Lucario.",Megapiedras
+Abomasnowita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Abomasnow en combate.","Permite la megaevolución a Mega-Abomasnow.",Megapiedras
+Kangaskhanita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Kangaskhan en combate.","Permite la megaevolución a Mega-Kangaskhan.",Megapiedras
+Gyaradosita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Gyarados en combate.","Permite la megaevolución a Mega-Gyarados.",Megapiedras
+Absolita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Absol en combate.","Permite la megaevolución a Mega-Absol.",Megapiedras
+Charizardita Y,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Charizard en combate.","Permite la megaevolución a Mega-Charizard-Y.",Megapiedras
+Alakazamita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Alakazam en combate.","Permite la megaevolución a Mega-Alakazam.",Megapiedras
+Heracrossita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Heracross en combate.","Permite la megaevolución a Mega-Heracross.",Megapiedras
+Mawilita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Mawile en combate.","Permite la megaevolución a Mega-Mawile.",Megapiedras
+Manectricita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Manectric en combate.","Permite la megaevolución a Mega-Manectric.",Megapiedras
+Garchompita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Garchomp en combate.","Permite la megaevolución a Mega-Garchomp.",Megapiedras
+Baya Hibis,"Si la lleva un Pokémon, debilita un ataque supereficaz de tipo Hada que reciba.","Se consume para reducir a la mitad el daño de un ataque supereficaz de tipo Hada.",Bayas defensivas
+Baya Biglia,"Si la lleva un Pokémon, aumenta su Defensa tras recibir un ataque físico.","Sube un nivel la Defensa al recibir un ataque físico.",Bayas de reacción
+Baya Maranga,"Si la lleva un Pokémon, aumenta su Defensa Especial tras recibir un ataque especial.","Sube un nivel la Defensa Especial al recibir un ataque especial.",Bayas de reacción
+Gema Hada,"Joya de un solo uso que potencia un movimiento de tipo Hada. Debe llevarla un Pokémon.","Se consume para potenciar un ataque de tipo Hada.",Gemas
+Latiasita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Latias en combate.","Permite la megaevolución a Mega-Latias.",Megapiedras
+Latiosita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Latios en combate.","Permite la megaevolución a Mega-Latios.",Megapiedras
+Swampertita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Swampert en combate.","Permite la megaevolución a Mega-Swampert.",Megapiedras
+Sceptilita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Sceptile en combate.","Permite la megaevolución a Mega-Sceptile.",Megapiedras
+Sableynita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Sableye en combate.","Permite la megaevolución a Mega-Sableye.",Megapiedras
+Altarianita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Altaria en combate.","Permite la megaevolución a Mega-Altaria.",Megapiedras
+Galladita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Gallade en combate.","Permite la megaevolución a Mega-Gallade.",Megapiedras
+Audinita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Audino en combate.","Permite la megaevolución a Mega-Audino.",Megapiedras
+Metagrossita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Metagross en combate.","Permite la megaevolución a Mega-Metagross.",Megapiedras
+Sharpedonita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Sharpedo en combate.","Permite la megaevolución a Mega-Sharpedo.",Megapiedras
+Slowbronita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Slowbro en combate. No es compatible con los Slowbro de Galar.","Permite la megaevolución a Mega-Slowbro.",Megapiedras
+Steelixita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Steelix en combate.","Permite la megaevolución a Mega-Steelix.",Megapiedras
+Pidgeotita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Pidgeot en combate.","Permite la megaevolución a Mega-Pidgeot.",Megapiedras
+Glalita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Glalie en combate.","Permite la megaevolución a Mega-Glalie.",Megapiedras
+Diancita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Diancie en combate.","Permite la megaevolución a Mega-Diancie.",Megapiedras
+Cameruptita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Camerupt en combate.","Permite la megaevolución a Mega-Camerupt.",Megapiedras
+Lopunnita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Lopunny en combate.","Permite la megaevolución a Mega-Lopunny.",Megapiedras
+Salamencita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Salamence en combate.","Permite la megaevolución a Mega-Salamence.",Megapiedras
+Beedrillita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Beedrill en combate.","Permite la megaevolución a Mega-Beedrill.",Megapiedras
+Normastal Z,"Cristal que confiere el Poder Z a los movimientos de tipo Normal.","Permite ejecutar un movimiento Z de tipo Normal a partir de un movimiento compatible.",Cristales Z
+Pirostal Z,"Cristal que confiere el Poder Z a los movimientos de tipo Fuego.","Permite ejecutar un movimiento Z de tipo Fuego a partir de un movimiento compatible.",Cristales Z
+Hidrostal Z,"Cristal que confiere el Poder Z a los movimientos de tipo Agua.","Permite ejecutar un movimiento Z de tipo Agua a partir de un movimiento compatible.",Cristales Z
+Electrostal Z,"Cristal que confiere el Poder Z a los movimientos de tipo Eléctrico.","Permite ejecutar un movimiento Z de tipo Eléctrico a partir de un movimiento compatible.",Cristales Z
+Fitostal Z,"Cristal que confiere el Poder Z a los movimientos de tipo Planta.","Permite ejecutar un movimiento Z de tipo Planta a partir de un movimiento compatible.",Cristales Z
+Criostal Z,"Cristal que confiere el Poder Z a los movimientos de tipo Hielo.","Permite ejecutar un movimiento Z de tipo Hielo a partir de un movimiento compatible.",Cristales Z
+Lizastal Z,"Cristal que confiere el Poder Z a los movimientos de tipo Lucha.","Permite ejecutar un movimiento Z de tipo Lucha a partir de un movimiento compatible.",Cristales Z
+Toxistal Z,"Cristal que confiere el Poder Z a los movimientos de tipo Veneno.","Permite ejecutar un movimiento Z de tipo Veneno a partir de un movimiento compatible.",Cristales Z
+Geostal Z,"Cristal que confiere el Poder Z a los movimientos de tipo Tierra.","Permite ejecutar un movimiento Z de tipo Tierra a partir de un movimiento compatible.",Cristales Z
+Aerostal Z,"Cristal que confiere el Poder Z a los movimientos de tipo Volador.","Permite ejecutar un movimiento Z de tipo Volador a partir de un movimiento compatible.",Cristales Z
+Psicostal Z,"Cristal que confiere el Poder Z a los movimientos de tipo Psíquico.","Permite ejecutar un movimiento Z de tipo Psíquico a partir de un movimiento compatible.",Cristales Z
+Insectostal Z,"Cristal que confiere el Poder Z a los movimientos de tipo Bicho.","Permite ejecutar un movimiento Z de tipo Bicho a partir de un movimiento compatible.",Cristales Z
+Litostal Z,"Cristal que confiere el Poder Z a los movimientos de tipo Roca.","Permite ejecutar un movimiento Z de tipo Roca a partir de un movimiento compatible.",Cristales Z
+Espectrostal Z,"Cristal que confiere el Poder Z a los movimientos de tipo Fantasma.","Permite ejecutar un movimiento Z de tipo Fantasma a partir de un movimiento compatible.",Cristales Z
+Dracostal Z,"Cristal que confiere el Poder Z a los movimientos de tipo Dragón.","Permite ejecutar un movimiento Z de tipo Dragón a partir de un movimiento compatible.",Cristales Z
+Nictostal Z,"Cristal que confiere el Poder Z a los movimientos de tipo Siniestro.","Permite ejecutar un movimiento Z de tipo Siniestro a partir de un movimiento compatible.",Cristales Z
+Metalostal Z,"Cristal que confiere el Poder Z a los movimientos de tipo Acero.","Permite ejecutar un movimiento Z de tipo Acero a partir de un movimiento compatible.",Cristales Z
+Feeristal Z,"Cristal que confiere el Poder Z a los movimientos de tipo Hada.","Permite ejecutar un movimiento Z de tipo Hada a partir de un movimiento compatible.",Cristales Z
+Pikastal Z,"Cristal que confiere el Poder Z al movimiento Placaje Eléctrico de Pikachu.","Desbloquea un movimiento Z de Pikachu con el movimiento base adecuado.",Cristales Z
+Dueyestal Z,"Cristal que confiere el Poder Z al movimiento Puntada Sombría de Decidueye.","Desbloquea un movimiento Z de Decidueye con el movimiento base adecuado.",Cristales Z
+Incinostal Z,"Cristal que confiere el Poder Z al movimiento Lariat Oscuro de Incineroar.","Desbloquea un movimiento Z de Incineroar con el movimiento base adecuado.",Cristales Z
+Primastal Z,"Cristal que confiere el Poder Z al movimiento Aria Burbuja de Primarina.","Desbloquea un movimiento Z de Primarina con el movimiento base adecuado.",Cristales Z
+Tapistal Z,"Cristal que confiere el Poder Z al movimiento Furia Natural de los Tapu.","Desbloquea un movimiento Z de los guardianes de Alola con el movimiento base adecuado.",Cristales Z
+Marshastal Z,"Cristal que confiere el Poder Z al movimiento Robasombra de Marshadow.","Desbloquea un movimiento Z de Marshadow con el movimiento base adecuado.",Cristales Z
+Alo-Raistal Z,"Cristal que confiere el Poder Z al movimiento Rayo de los Raichu de Alola.","Desbloquea un movimiento Z de Raichu de Alola con el movimiento base adecuado.",Cristales Z
+Snorlastal Z,"Cristal que confiere el Poder Z al movimiento Gigaimpacto de Snorlax.","Desbloquea un movimiento Z de Snorlax con el movimiento base adecuado.",Cristales Z
+Eeveestal Z,"Cristal que confiere el Poder Z al movimiento Última Baza de Eevee.","Desbloquea un movimiento Z de Eevee con el movimiento base adecuado.",Cristales Z
+Mewstal Z,"Cristal que confiere el Poder Z al movimiento Psíquico de Mew.","Desbloquea un movimiento Z de Mew con el movimiento base adecuado.",Cristales Z
+Ash-Pikastal Z,"Cristal que confiere el Poder Z al movimiento Rayo de los Pikachu que llevan gorra.","Desbloquea un movimiento Z de Pikachu con gorra con el movimiento base adecuado.",Cristales Z
+Nerviosfera,"Aumenta la Velocidad del portador si se siente intimidado.","Aumenta la Velocidad al sufrir Intimidación. En Alola también fomenta llamadas de auxilio.",Objetos equipables
+Cubresuelos,"Al llevarlo, prolonga la duración de los campos creados por el Pokémon en el terreno de combate mediante movimientos o su habilidad.","Amplía a ocho turnos la duración de los campos creados por el portador.",Objetos equipables
+Paracontacto,"Protege al Pokémon de los efectos que le produciría el contacto directo en combate.","Evita que los ataques del portador activen efectos de contacto.",Objetos equipables
+Semilla Electro,"Si la lleva un Pokémon, la usa y aumenta su Defensa cuando el terreno está cubierto por un campo eléctrico.","Sube la Defensa al activarse el campo eléctrico.",Objetos equipables
+Semilla Psique,"Si la lleva un Pokémon, la usa y aumenta su Defensa Especial cuando el terreno está cubierto por un campo psíquico.","Sube la Defensa Especial al activarse el campo psíquico.",Objetos equipables
+Semilla Bruma,"Si la lleva un Pokémon, la usa y aumenta su Defensa Especial cuando el terreno está cubierto por un campo de niebla.","Sube la Defensa Especial al activarse el campo de niebla.",Objetos equipables
+Semilla Hierba,"Si la lleva un Pokémon, la usa y aumenta su Defensa cuando el terreno está cubierto por un campo de hierba.","Sube la Defensa al activarse el campo de hierba.",Objetos equipables
+Disco Lucha,"Disco de datos que contiene información relativa al tipo Lucha. Permite cambiar de tipo a cierto Pokémon.","Cambia el tipo de Silvally y de Multiataque a Lucha.",Discos de Silvally
+Disco Volador,"Disco de datos que contiene información relativa al tipo Volador. Permite cambiar de tipo a cierto Pokémon.","Cambia el tipo de Silvally y de Multiataque a Volador.",Discos de Silvally
+Disco Veneno,"Disco de datos que contiene información relativa al tipo Veneno. Permite cambiar de tipo a cierto Pokémon.","Cambia el tipo de Silvally y de Multiataque a Veneno.",Discos de Silvally
+Disco Tierra,"Disco de datos que contiene información relativa al tipo Tierra. Permite cambiar de tipo a cierto Pokémon.","Cambia el tipo de Silvally y de Multiataque a Tierra.",Discos de Silvally
+Disco Roca,"Disco de datos que contiene información relativa al tipo Roca. Permite cambiar de tipo a cierto Pokémon.","Cambia el tipo de Silvally y de Multiataque a Roca.",Discos de Silvally
+Disco Bicho,"Disco de datos que contiene información relativa al tipo Bicho. Permite cambiar de tipo a cierto Pokémon.","Cambia el tipo de Silvally y de Multiataque a Bicho.",Discos de Silvally
+Disco Fantasma,"Disco de datos que contiene información relativa al tipo Fantasma. Permite cambiar de tipo a cierto Pokémon.","Cambia el tipo de Silvally y de Multiataque a Fantasma.",Discos de Silvally
+Disco Acero,"Disco de datos que contiene información relativa al tipo Acero. Permite cambiar de tipo a cierto Pokémon.","Cambia el tipo de Silvally y de Multiataque a Acero.",Discos de Silvally
+Disco Fuego,"Disco de datos que contiene información relativa al tipo Fuego. Permite cambiar de tipo a cierto Pokémon.","Cambia el tipo de Silvally y de Multiataque a Fuego.",Discos de Silvally
+Disco Agua,"Disco de datos que contiene información relativa al tipo Agua. Permite cambiar de tipo a cierto Pokémon.","Cambia el tipo de Silvally y de Multiataque a Agua.",Discos de Silvally
+Disco Planta,"Disco de datos que contiene información relativa al tipo Planta. Permite cambiar de tipo a cierto Pokémon.","Cambia el tipo de Silvally y de Multiataque a Planta.",Discos de Silvally
+Disco Eléctrico,"Disco de datos que contiene información relativa al tipo Eléctrico. Permite cambiar de tipo a cierto Pokémon.","Cambia el tipo de Silvally y de Multiataque a Eléctrico.",Discos de Silvally
+Disco Psíquico,"Disco de datos que contiene información relativa al tipo Psíquico. Permite cambiar de tipo a cierto Pokémon.","Cambia el tipo de Silvally y de Multiataque a Psíquico.",Discos de Silvally
+Disco Hielo,"Disco de datos que contiene información relativa al tipo Hielo. Permite cambiar de tipo a cierto Pokémon.","Cambia el tipo de Silvally y de Multiataque a Hielo.",Discos de Silvally
+Disco Dragón,"Disco de datos que contiene información relativa al tipo Dragón. Permite cambiar de tipo a cierto Pokémon.","Cambia el tipo de Silvally y de Multiataque a Dragón.",Discos de Silvally
+Disco Siniestro,"Disco de datos que contiene información relativa al tipo Siniestro. Permite cambiar de tipo a cierto Pokémon.","Cambia el tipo de Silvally y de Multiataque a Siniestro.",Discos de Silvally
+Disco Hada,"Disco de datos que contiene información relativa al tipo Hada. Permite cambiar de tipo a cierto Pokémon.","Cambia el tipo de Silvally y de Multiataque a Hada.",Discos de Silvally
+Solgaleostal Z,"Cristal que confiere el Poder Z al movimiento Meteoimpacto de Solgaleo.","Desbloquea un movimiento Z de Solgaleo o Necrozma Melena Crepuscular con el movimiento base adecuado.",Cristales Z
+Lunalastal Z,"Cristal que confiere el Poder Z al movimiento Rayo Umbrío de Lunala.","Desbloquea un movimiento Z de Lunala o Necrozma Alas del Alba con el movimiento base adecuado.",Cristales Z
+Ultranecrostal Z,"Cristal que confiere el Poder Z al movimiento Géiser Fotónico de Necrozma.","Desbloquea un movimiento Z de Necrozma en su forma Ultra con el movimiento base adecuado.",Cristales Z
+Mimikyustal Z,"Cristal que confiere el Poder Z al movimiento Carantoña de Mimikyu.","Desbloquea un movimiento Z de Mimikyu con el movimiento base adecuado.",Cristales Z
+Lycanrostal Z,"Cristal que confiere el Poder Z al movimiento Roca Afilada de Lycanroc.","Desbloquea un movimiento Z de Lycanroc con el movimiento base adecuado.",Cristales Z
+Kommostal Z,"Cristal que confiere el Poder Z al movimiento Fragor Escamas de Kommo-o.","Desbloquea un movimiento Z de Kommo-o con el movimiento base adecuado.",Cristales Z
+Espada Oxidada,"Cuenta una antigua leyenda que un valiente héroe blandió esta espada para hacer frente a un cataclismo, pero ahora está oxidada y en un estado lamentable.","Permite a Zacian adoptar su forma Espada Suprema.",Objetos de especie
+Escudo Oxidado,"Cuenta una antigua leyenda que un valiente héroe asió este escudo para hacer frente a un cataclismo, pero ahora está oxidado y en un estado lamentable.","Permite a Zamazenta adoptar su forma Escudo Supremo.",Objetos de especie
+Espray Bucal,"Aumenta el Ataque Especial al emplear un movimiento que usa sonido.","Sube un nivel el Ataque Especial tras usar un movimiento de sonido.",Objetos equipables
+Mochila Escape,"Si el portador ve reducidas sus características, será sustituido por otro Pokémon del equipo.","Retira al portador si disminuye alguna de sus características.",Objetos equipables
+Botas Gruesas,"Anula los efectos de aquello que se coloca a los pies del Pokémon para obstaculizarlo, como las trampas.","Evita los efectos de las trampas al entrar en combate.",Objetos equipables
+Seguro Fallo,"Aumenta mucho la Velocidad cuando el Pokémon yerra el movimiento debido a la precisión.","Sube dos niveles la Velocidad si falla un movimiento por precisión.",Objetos equipables
+Servicio Raro,"Si lo lleva un Pokémon, reduce su Velocidad cuando se usa Espacio Raro.","Reduce un nivel la Velocidad al activarse Espacio Raro.",Objetos equipables
+Parasol Multiuso,"El portador se vuelve invulnerable a los efectos de la lluvia y del sol.","Protege al portador de los efectos del sol y la lluvia.",Objetos equipables
+Energía Potenciadora,"Tanque que contiene energía en su interior. Si lo lleva un Pokémon que posea cierta habilidad, potenciará su poder.","Activa Paleosíntesis o Carga Cuark sin depender del sol o del campo eléctrico.",Objetos equipables
+Escudo Habilidad,"Un escudo muy bonito de aspecto singular. Impide que otros Pokémon cambien la habilidad del Pokémon que lo lleva.","Protege la habilidad del portador frente a cambios o anulaciones externas.",Objetos equipables
+Amuleto Puro,"Un amuleto brillante y transparente. Impide que los movimientos o habilidades de otros Pokémon reduzcan las características del Pokémon que lo lleva.","Impide que otros Pokémon reduzcan las características del portador.",Objetos equipables
+Hierba Copia,"Si el rival aumenta sus características, permite al Pokémon que la lleva imitarlo y aumentar las suyas también, pero solo una vez.","Copia una vez las mejoras de características de un rival.",Objetos equipables
+Guante de Boxeo,"Guante protector que aumenta la potencia de los movimientos con los puños del Pokémon que lo lleve y evita que hagan contacto directo con el rival.","Potencia un 10 % los puñetazos y evita el contacto al usarlos.",Objetos equipables
+Capa Furtiva,"Capa con capucha que engaña al rival. Oculta a quien la lleve y lo protege de los efectos secundarios de los movimientos de sus rivales.","Bloquea los efectos secundarios de ataques recibidos.",Objetos equipables
+Dado Trucado,"Un dado que siempre cae favorablemente. Los movimientos de ataque múltiple de quien lo lleve golpearán más veces.","Favorece cuatro o cinco impactos en ataques que normalmente golpean entre dos y cinco veces.",Objetos equipables
+Pluma Feérica,"Pluma que brilla tenuemente cuando entra en contacto con la luz y que potencia los movimientos de tipo Hada. Debe llevarla un Pokémon.","Potencia un 20 % los ataques de Hada.",Objetos equipables
+Máscara Fuente,"Máscara de madera con cristales engarzados. Si la lleva Ogerpon, le permite adoptar el tipo Agua para luchar.","Da a Ogerpon el tipo secundario Agua y adapta el tipo de Garrote Liana.",Objetos equipables
+Máscara Horno,"Máscara de madera con cristales engarzados. Si la lleva Ogerpon, le permite adoptar el tipo Fuego para luchar.","Da a Ogerpon el tipo secundario Fuego y adapta el tipo de Garrote Liana.",Objetos equipables
+Máscara Cimiento,"Máscara de madera con cristales engarzados. Si la lleva Ogerpon, le permite adoptar el tipo Roca para luchar.","Da a Ogerpon el tipo secundario Roca y adapta el tipo de Garrote Liana.",Objetos equipables
+Clefablita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Clefable en combate.","Permite la megaevolución a Mega-Clefable.",Megapiedras
+Victreebelita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Victreebel en combate.","Permite la megaevolución a Mega-Victreebel.",Megapiedras
+Starmita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Starmie en combate.","Permite la megaevolución a Mega-Starmie.",Megapiedras
+Dragonitita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Dragonite en combate.","Permite la megaevolución a Mega-Dragonite.",Megapiedras
+Meganiumita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Meganium en combate.","Permite la megaevolución a Mega-Meganium.",Megapiedras
+Feraligatrita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Feraligatr en combate.","Permite la megaevolución a Mega-Feraligatr.",Megapiedras
+Skarmorita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Skarmory en combate.","Permite la megaevolución a Mega-Skarmory.",Megapiedras
+Froslassita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Froslass en combate.","Permite la megaevolución a Mega-Froslass.",Megapiedras
+Heatranita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Heatran en combate.","Permite la megaevolución a Mega-Heatran.",Megapiedras
+Darkrainita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Darkrai en combate.","Permite la megaevolución a Mega-Darkrai.",Megapiedras
+Emboarita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Emboar en combate.","Permite la megaevolución a Mega-Emboar.",Megapiedras
+Excadrillita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Excadrill en combate.","Permite la megaevolución a Mega-Excadrill.",Megapiedras
+Scolipedita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Scolipede en combate.","Permite la megaevolución a Mega-Scolipede.",Megapiedras
+Scraftita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Scrafty en combate.","Permite la megaevolución a Mega-Scrafty.",Megapiedras
+Eelektrossita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Eelektross en combate.","Permite la megaevolución a Mega-Eelektross.",Megapiedras
+Chandelurita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Chandelure en combate.","Permite la megaevolución a Mega-Chandelure.",Megapiedras
+Chesnaughtita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Chesnaught en combate.","Permite la megaevolución a Mega-Chesnaught.",Megapiedras
+Delphoxita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Delphox en combate.","Permite la megaevolución a Mega-Delphox.",Megapiedras
+Greninjanita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Greninja en combate.","Permite la megaevolución a Mega-Greninja.",Megapiedras
+Pyroarita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Pyroar en combate.","Permite la megaevolución a Mega-Pyroar.",Megapiedras
+Floettita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Floette en combate.","Permite la megaevolución a Mega-Floette.",Megapiedras
+Malamarita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Malamar en combate.","Permite la megaevolución a Mega-Malamar.",Megapiedras
+Barbaraclita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Barbaracle en combate.","Permite la megaevolución a Mega-Barbaracle.",Megapiedras
+Dragalgita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Dragalge en combate.","Permite la megaevolución a Mega-Dragalge.",Megapiedras
+Hawluchanita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Hawlucha en combate.","Permite la megaevolución a Mega-Hawlucha.",Megapiedras
+Zygardita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a la Forma Completa de Zygarde en combate.","Permite la megaevolución a Mega-Zygarde.",Megapiedras
+Drampanita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Drampa en combate.","Permite la megaevolución a Mega-Drampa.",Megapiedras
+Zeraoranita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Zeraora en combate.","Permite la megaevolución a Mega-Zeraora.",Megapiedras
+Falinksita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Falinks en combate.","Permite la megaevolución a Mega-Falinks.",Megapiedras
+Raichunita X,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Raichu en combate.","Permite la megaevolución a Mega-Raichu-X.",Megapiedras
+Raichunita Y,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Raichu en combate.","Permite la megaevolución a Mega-Raichu-Y.",Megapiedras
+Chimechita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Chimecho en combate.","Permite la megaevolución a Mega-Chimecho.",Megapiedras
+Absolita Z,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Absol en combate.","Permite la megaevolución a Mega-Absol-Z.",Megapiedras
+Staraptorita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Staraptor en combate.","Permite la megaevolución a Mega-Staraptor.",Megapiedras
+Garchompita Z,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Garchomp en combate.","Permite la megaevolución a Mega-Garchomp-Z.",Megapiedras
+Lucarita Z,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Lucario en combate.","Permite la megaevolución a Mega-Lucario-Z.",Megapiedras
+Golurkita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Golurk en combate.","Permite la megaevolución a Mega-Golurk.",Megapiedras
+Meowsticita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Meowstic en combate.","Permite la megaevolución a Mega-Meowstic.",Megapiedras
+Crabominablita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Crabominable en combate.","Permite la megaevolución a Mega-Crabominable.",Megapiedras
+Golisopodita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Golisopod en combate.","Permite la megaevolución a Mega-Golisopod.",Megapiedras
+Magearnita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Magearna en combate.","Permite la megaevolución a Mega-Magearna.",Megapiedras
+Scovillainita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Scovillain en combate.","Permite la megaevolución a Mega-Scovillain.",Megapiedras
+Baxcaliburita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Baxcalibur en combate.","Permite la megaevolución a Mega-Baxcalibur.",Megapiedras
+Tatsugirita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Tatsugiri en combate.","Permite la megaevolución a Mega-Tatsugiri.",Megapiedras
+Glimmoranita,"Una de las misteriosas Megapiedras. Permite megaevolucionar a Glimmora en combate.","Permite la megaevolución a Mega-Glimmora.",Megapiedras
