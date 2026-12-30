@@ -1,1 +1,1026 @@
 num_pokedex,nombre,especie,tipo1,tipo2,habilidad1,habilidad2,habilidad_oculta,generacion,hp,ataque,defensa,ataque_especial,defensa_especial,velocidad
+1,Bulbasaur,Pokémon Semilla,Planta,Veneno,Espesura,,Clorofila,1,45,49,49,65,65,45
+2,Ivysaur,Pokémon Semilla,Planta,Veneno,Espesura,,Clorofila,1,60,62,63,80,80,60
+3,Venusaur,Pokémon Semilla,Planta,Veneno,Espesura,,Clorofila,1,80,82,83,100,100,80
+4,Charmander,Pokémon Lagartija,Fuego,,Mar Llamas,,Poder Solar,1,39,52,43,60,50,65
+5,Charmeleon,Pokémon Llama,Fuego,,Mar Llamas,,Poder Solar,1,58,64,58,80,65,80
+6,Charizard,Pokémon Llama,Fuego,Volador,Mar Llamas,,Poder Solar,1,78,84,78,109,85,100
+7,Squirtle,Pokémon Tortuguita,Agua,,Torrente,,Cura Lluvia,1,44,48,65,50,64,43
+8,Wartortle,Pokémon Tortuga,Agua,,Torrente,,Cura Lluvia,1,59,63,80,65,80,58
+9,Blastoise,Pokémon Armazón,Agua,,Torrente,,Cura Lluvia,1,79,83,100,85,105,78
+10,Caterpie,Pokémon Gusano,Bicho,,Polvo Escudo,,Fuga,1,45,30,35,20,20,45
+11,Metapod,Pokémon Capullo,Bicho,,Mudar,,,1,50,20,55,25,25,30
+12,Butterfree,Pokémon Mariposa,Bicho,Volador,Ojo Compuesto,,Cromolente,1,60,45,50,90,80,70
+13,Weedle,Pokémon Oruga,Bicho,Veneno,Polvo Escudo,,Fuga,1,40,35,30,20,20,50
+14,Kakuna,Pokémon Capullo,Bicho,Veneno,Mudar,,,1,45,25,50,25,25,35
+15,Beedrill,Pokémon Abeja Veneno,Bicho,Veneno,Enjambre,,Francotirador,1,65,90,40,45,80,75
+16,Pidgey,Pokémon Pajarito,Normal,Volador,Vista Lince,Tumbos,Sacapecho,1,40,45,40,35,35,56
+17,Pidgeotto,Pokémon Pájaro,Normal,Volador,Vista Lince,Tumbos,Sacapecho,1,63,60,55,50,50,71
+18,Pidgeot,Pokémon Pájaro,Normal,Volador,Vista Lince,Tumbos,Sacapecho,1,83,80,75,70,70,101
+19,Rattata,Pokémon Ratón,Normal,,Fuga,Agallas,Entusiasmo,1,30,56,35,25,35,72
+20,Raticate,Pokémon Ratón,Normal,,Fuga,Agallas,Entusiasmo,1,55,81,60,50,70,97
+21,Spearow,Pokémon Pajarito,Normal,Volador,Vista Lince,,Francotirador,1,40,60,30,31,31,70
+22,Fearow,Pokémon Pico,Normal,Volador,Vista Lince,,Francotirador,1,65,90,65,61,61,100
+23,Ekans,Pokémon Serpiente,Veneno,,Intimidación,Mudar,Nerviosismo,1,35,60,44,40,54,55
+24,Arbok,Pokémon Cobra,Veneno,,Intimidación,Mudar,Nerviosismo,1,60,95,69,65,79,80
+25,Pikachu,Pokémon Ratón,Eléctrico,,Electricidad Estática,,Pararrayos,1,35,55,40,50,50,90
+26,Raichu,Pokémon Ratón,Eléctrico,,Electricidad Estática,,Pararrayos,1,60,90,55,90,80,110
+27,Sandshrew,Pokémon Ratón,Tierra,,Velo Arena,,Ímpetu Arena,1,50,75,85,20,30,40
+28,Sandslash,Pokémon Ratón,Tierra,,Velo Arena,,Ímpetu Arena,1,75,100,110,45,55,65
+29,Nidoran♀,Pokémon Pin Veneno,Veneno,,Punto Tóxico,Rivalidad,Entusiasmo,1,55,47,52,40,40,41
+30,Nidorina,Pokémon Pin Veneno,Veneno,,Punto Tóxico,Rivalidad,Entusiasmo,1,70,62,67,55,55,56
+31,Nidoqueen,Pokémon Taladro,Veneno,Tierra,Punto Tóxico,Rivalidad,Potencia Bruta,1,90,92,87,75,85,76
+32,Nidoran♂,Pokémon Pin Veneno,Veneno,,Punto Tóxico,Rivalidad,Entusiasmo,1,46,57,40,40,40,50
+33,Nidorino,Pokémon Pin Veneno,Veneno,,Punto Tóxico,Rivalidad,Entusiasmo,1,61,72,57,55,55,65
+34,Nidoking,Pokémon Taladro,Veneno,Tierra,Punto Tóxico,Rivalidad,Potencia Bruta,1,81,102,77,85,75,85
+35,Clefairy,Pokémon Hada,Hada,,Gran Encanto,Muro Mágico,Compiescolta,1,70,45,48,60,65,35
+36,Clefable,Pokémon Hada,Hada,,Gran Encanto,Muro Mágico,Ignorante,1,95,70,73,95,90,60
+37,Vulpix,Pokémon Zorro,Fuego,,Absorbe Fuego,,Sequía,1,38,41,40,50,65,65
+38,Ninetales,Pokémon Zorro,Fuego,,Absorbe Fuego,,Sequía,1,73,76,75,81,100,100
+39,Jigglypuff,Pokémon Globo,Normal,Hada,Gran Encanto,Tenacidad,Compiescolta,1,115,45,20,45,25,20
+40,Wigglytuff,Pokémon Globo,Normal,Hada,Gran Encanto,Tenacidad,Cacheo,1,140,70,45,85,50,45
+41,Zubat,Pokémon Murciélago,Veneno,Volador,Fuerza Mental,,Allanamiento,1,40,45,35,30,40,55
+42,Golbat,Pokémon Murciélago,Veneno,Volador,Fuerza Mental,,Allanamiento,1,75,80,70,65,75,90
+43,Oddish,Pokémon Hierbajo,Planta,Veneno,Clorofila,,Fuga,1,45,50,55,75,65,30
+44,Gloom,Pokémon Hierbajo,Planta,Veneno,Clorofila,,Hedor,1,60,65,70,85,75,40
+45,Vileplume,Pokémon Flor,Planta,Veneno,Clorofila,,Efecto Espora,1,75,80,85,110,90,50
+46,Paras,Pokémon Hongo,Bicho,Planta,Efecto Espora,Piel Seca,Humedad,1,35,70,55,45,55,25
+47,Parasect,Pokémon Hongo,Bicho,Planta,Efecto Espora,Piel Seca,Humedad,1,60,95,80,60,80,30
+48,Venonat,Pokémon Insecto,Bicho,Veneno,Ojo Compuesto,Cromolente,Fuga,1,60,55,50,40,55,45
+49,Venomoth,Pokémon Polilla Ven.,Bicho,Veneno,Polvo Escudo,Cromolente,Piel Milagro,1,70,65,60,90,75,90
+50,Diglett,Pokémon Topo,Tierra,,Velo Arena,Trampa Arena,Poder Arena,1,10,55,25,35,45,95
+51,Dugtrio,Pokémon Topo,Tierra,,Velo Arena,Trampa Arena,Poder Arena,1,35,100,50,50,70,120
+52,Meowth,Pokémon Gato Araña,Normal,,Recogida,Experto,Nerviosismo,1,40,45,35,40,40,90
+53,Persian,Pokémon Gato Fino,Normal,,Flexibilidad,Experto,Nerviosismo,1,65,70,60,65,65,115
+54,Psyduck,Pokémon Pato,Agua,,Humedad,Aclimatación,Nado Rápido,1,50,52,48,65,50,55
+55,Golduck,Pokémon Pato,Agua,,Humedad,Aclimatación,Nado Rápido,1,80,82,78,95,80,85
+56,Mankey,Pokémon Mono Cerdo,Lucha,,Espíritu Vital,Irascible,Competitivo,1,40,80,35,35,45,70
+57,Primeape,Pokémon Mono Cerdo,Lucha,,Espíritu Vital,Irascible,Competitivo,1,65,105,60,60,70,95
+58,Growlithe,Pokémon Perrito,Fuego,,Intimidación,Absorbe Fuego,Justiciero,1,55,70,45,70,50,60
+59,Arcanine,Pokémon Leyenda,Fuego,,Intimidación,Absorbe Fuego,Justiciero,1,90,110,80,100,80,95
+60,Poliwag,Pokémon Renacuajo,Agua,,Absorbe Agua,Humedad,Nado Rápido,1,40,50,40,40,40,90
+61,Poliwhirl,Pokémon Renacuajo,Agua,,Absorbe Agua,Humedad,Nado Rápido,1,65,65,65,50,50,90
+62,Poliwrath,Pokémon Renacuajo,Agua,Lucha,Absorbe Agua,Humedad,Nado Rápido,1,90,95,95,70,90,70
+63,Abra,Pokémon Psi,Psíquico,,Sincronía,Fuerza Mental,Muro Mágico,1,25,20,15,105,55,90
+64,Kadabra,Pokémon Psi,Psíquico,,Sincronía,Fuerza Mental,Muro Mágico,1,40,35,30,120,70,105
+65,Alakazam,Pokémon Psi,Psíquico,,Sincronía,Fuerza Mental,Muro Mágico,1,55,50,45,135,95,120
+66,Machop,Pokémon Superpoder,Lucha,,Agallas,Indefenso,Impasible,1,70,80,50,35,35,35
+67,Machoke,Pokémon Superpoder,Lucha,,Agallas,Indefenso,Impasible,1,80,100,70,50,60,45
+68,Machamp,Pokémon Superpoder,Lucha,,Agallas,Indefenso,Impasible,1,90,130,80,65,85,55
+69,Bellsprout,Pokémon Flor,Planta,Veneno,Clorofila,,Gula,1,50,75,35,70,30,40
+70,Weepinbell,Pokémon Matamoscas,Planta,Veneno,Clorofila,,Gula,1,65,90,50,85,45,55
+71,Victreebel,Pokémon Matamoscas,Planta,Veneno,Clorofila,,Gula,1,80,105,65,100,70,70
+72,Tentacool,Pokémon Medusa,Agua,Veneno,Cuerpo Puro,Lodo Líquido,Cura Lluvia,1,40,40,35,50,100,70
+73,Tentacruel,Pokémon Medusa,Agua,Veneno,Cuerpo Puro,Lodo Líquido,Cura Lluvia,1,80,70,65,80,120,100
+74,Geodude,Pokémon Roca,Roca,Tierra,Cabeza Roca,Robustez,Velo Arena,1,40,80,100,30,30,20
+75,Graveler,Pokémon Roca,Roca,Tierra,Cabeza Roca,Robustez,Velo Arena,1,55,95,115,45,45,35
+76,Golem,Pokémon Megatón,Roca,Tierra,Cabeza Roca,Robustez,Velo Arena,1,80,120,130,55,65,45
+77,Ponyta,Pokémon Caballo Fuego,Fuego,,Fuga,Absorbe Fuego,Cuerpo Llama,1,50,85,55,65,65,90
+78,Rapidash,Pokémon Caballo Fuego,Fuego,,Fuga,Absorbe Fuego,Cuerpo Llama,1,65,100,70,80,80,105
+79,Slowpoke,Pokémon Atontado,Agua,Psíquico,Despiste,Ritmo Propio,Regeneración,1,90,65,65,40,40,15
+80,Slowbro,Pokémon Ermitaño,Agua,Psíquico,Despiste,Ritmo Propio,Regeneración,1,95,75,110,100,80,30
+81,Magnemite,Pokémon Imán,Eléctrico,Acero,Imán,Robustez,Cálculo Final,1,25,35,70,95,55,45
+82,Magneton,Pokémon Imán,Eléctrico,Acero,Imán,Robustez,Cálculo Final,1,50,60,95,120,70,70
+83,Farfetch’d,Pokémon Pato Salvaje,Normal,Volador,Vista Lince,Fuerza Mental,Competitivo,1,52,90,55,58,62,60
+84,Doduo,Pokémon Ave Gemela,Normal,Volador,Fuga,Madrugar,Tumbos,1,35,85,45,35,35,75
+85,Dodrio,Pokémon Ave Triple,Normal,Volador,Fuga,Madrugar,Tumbos,1,60,110,70,60,60,110
+86,Seel,Pokémon León Marino,Agua,,Sebo,Hidratación,Gélido,1,65,45,55,45,70,45
+87,Dewgong,Pokémon León Marino,Agua,Hielo,Sebo,Hidratación,Gélido,1,90,70,80,70,95,70
+88,Grimer,Pokémon Lodo,Veneno,,Hedor,Viscosidad,Toque Tóxico,1,80,80,50,40,50,25
+89,Muk,Pokémon Lodo,Veneno,,Hedor,Viscosidad,Toque Tóxico,1,105,105,75,65,100,50
+90,Shellder,Pokémon Bivalvo,Agua,,Caparazón,Encadenado,Funda,1,30,65,100,45,25,40
+91,Cloyster,Pokémon Bivalvo,Agua,Hielo,Caparazón,Encadenado,Funda,1,50,95,180,85,45,70
+92,Gastly,Pokémon Gas,Fantasma,Veneno,Levitación,,,1,30,35,30,100,35,80
+93,Haunter,Pokémon Gas,Fantasma,Veneno,Levitación,,,1,45,50,45,115,55,95
+94,Gengar,Pokémon Sombra,Fantasma,Veneno,Cuerpo Maldito,,,1,60,65,60,130,75,110
+95,Onix,Pokémon Serpiente Roca,Roca,Tierra,Cabeza Roca,Robustez,Armadura Frágil,1,35,45,160,30,45,70
+96,Drowzee,Pokémon Hipnosis,Psíquico,,Insomnio,Alerta,Fuerza Mental,1,60,48,45,43,90,42
+97,Hypno,Pokémon Hipnosis,Psíquico,,Insomnio,Alerta,Fuerza Mental,1,85,73,70,73,115,67
+98,Krabby,Pokémon Cangrejo,Agua,,Corte Fuerte,Caparazón,Potencia Bruta,1,30,105,90,25,25,50
+99,Kingler,Pokémon Tenaza,Agua,,Corte Fuerte,Caparazón,Potencia Bruta,1,55,130,115,50,50,75
+100,Voltorb,Pokémon Bola,Eléctrico,,Insonorizar,Electricidad Estática,Detonación,1,40,30,50,55,55,100
+101,Electrode,Pokémon Bola,Eléctrico,,Insonorizar,Electricidad Estática,Detonación,1,60,50,70,80,80,150
+102,Exeggcute,Pokémon Huevo,Planta,Psíquico,Clorofila,,Cosecha,1,60,40,80,60,45,40
+103,Exeggutor,Pokémon Coco,Planta,Psíquico,Clorofila,,Cosecha,1,95,95,85,125,75,55
+104,Cubone,Pokémon Solitario,Tierra,,Cabeza Roca,Pararrayos,Armadura Batalla,1,50,50,95,40,50,35
+105,Marowak,Pokémon Apilahueso,Tierra,,Cabeza Roca,Pararrayos,Armadura Batalla,1,60,80,110,50,80,45
+106,Hitmonlee,Pokémon Patada,Lucha,,Flexibilidad,Audaz,Liviano,1,50,120,53,35,110,87
+107,Hitmonchan,Pokémon Puñetazo,Lucha,,Vista Lince,Puño Férreo,Fuerza Mental,1,50,105,79,35,110,76
+108,Lickitung,Pokémon Lametazo,Normal,,Ritmo Propio,Despiste,Aclimatación,1,90,55,75,60,75,30
+109,Koffing,Pokémon Gas Venenoso,Veneno,,Levitación,Gas Reactivo,Hedor,1,40,65,95,60,45,35
+110,Weezing,Pokémon Gas Venenoso,Veneno,,Levitación,Gas Reactivo,Hedor,1,65,90,120,85,70,60
+111,Rhyhorn,Pokémon Clavos,Tierra,Roca,Pararrayos,Cabeza Roca,Audaz,1,80,85,95,30,30,25
+112,Rhydon,Pokémon Taladro,Tierra,Roca,Pararrayos,Cabeza Roca,Audaz,1,105,130,120,45,45,40
+113,Chansey,Pokémon Huevo,Normal,,Cura Natural,Dicha,Alma Cura,1,250,5,5,35,105,50
+114,Tangela,Pokémon Enredadera,Planta,,Clorofila,Defensa Hoja,Regeneración,1,65,55,115,100,40,60
+115,Kangaskhan,Pokémon Maternal,Normal,,Madrugar,Intrépido,Fuerza Mental,1,105,95,80,40,80,90
+116,Horsea,Pokémon Dragón,Agua,,Nado Rápido,Francotirador,Humedad,1,30,40,70,70,25,60
+117,Seadra,Pokémon Dragón,Agua,,Punto Tóxico,Francotirador,Humedad,1,55,65,95,95,45,85
+118,Goldeen,Pokémon Pez Color,Agua,,Nado Rápido,Velo Agua,Pararrayos,1,45,67,60,35,50,63
+119,Seaking,Pokémon Pez Color,Agua,,Nado Rápido,Velo Agua,Pararrayos,1,80,92,65,65,80,68
+120,Staryu,Pokémon Estrella,Agua,,Iluminación,Cura Natural,Cálculo Final,1,30,45,55,70,55,85
+121,Starmie,Pokémon Misterioso,Agua,Psíquico,Iluminación,Cura Natural,Cálculo Final,1,60,75,85,100,85,115
+122,Mr. Mime,Pokémon Barrera,Psíquico,Hada,Insonorizar,Filtro,Experto,1,40,45,65,100,120,90
+123,Scyther,Pokémon Mantis,Bicho,Volador,Enjambre,Experto,Impasible,1,70,110,80,55,80,105
+124,Jynx,Pokémon Forma Humana,Hielo,Psíquico,Despiste,Alerta,Piel Seca,1,65,50,35,115,95,95
+125,Electabuzz,Pokémon Eléctrico,Eléctrico,,Electricidad Estática,,Espíritu Vital,1,65,83,57,95,85,105
+126,Magmar,Pokémon Escupefuego,Fuego,,Cuerpo Llama,,Espíritu Vital,1,65,95,57,100,85,93
+127,Pinsir,Pokémon Escarabajo,Bicho,,Corte Fuerte,Rompemoldes,Autoestima,1,65,125,100,55,70,85
+128,Tauros,Pokémon Toro Bravo,Normal,,Intimidación,Irascible,Potencia Bruta,1,75,100,95,40,70,110
+129,Magikarp,Pokémon Pez,Agua,,Nado Rápido,,Cobardía,1,20,10,55,15,20,80
+130,Gyarados,Pokémon Atrocidad,Agua,Volador,Intimidación,,Autoestima,1,95,125,79,60,100,81
+131,Lapras,Pokémon Transporte,Agua,Hielo,Absorbe Agua,Caparazón,Hidratación,1,130,85,80,85,95,60
+132,Ditto,Pokémon Transformación,Normal,,Flexibilidad,,Impostor,1,48,48,48,48,48,48
+133,Eevee,Pokémon Evolución,Normal,,Fuga,Adaptable,Anticipación,1,55,55,50,45,65,55
+134,Vaporeon,Pokémon Burbuja,Agua,,Absorbe Agua,,Hidratación,1,130,65,60,110,95,65
+135,Jolteon,Pokémon Relámpago,Eléctrico,,Absorbe Electricidad,,Pies Rápidos,1,65,65,60,110,95,130
+136,Flareon,Pokémon Llama,Fuego,,Absorbe Fuego,,Agallas,1,65,130,60,95,110,65
+137,Porygon,Pokémon Virtual,Normal,,Calco,Descarga,Cálculo Final,1,65,60,70,85,75,40
+138,Omanyte,Pokémon Espiral,Roca,Agua,Nado Rápido,Caparazón,Armadura Frágil,1,35,40,100,90,55,35
+139,Omastar,Pokémon Espiral,Roca,Agua,Nado Rápido,Caparazón,Armadura Frágil,1,70,60,125,115,70,55
+140,Kabuto,Pokémon Armazón,Roca,Agua,Nado Rápido,Armadura Batalla,Armadura Frágil,1,30,80,90,55,45,55
+141,Kabutops,Pokémon Armazón,Roca,Agua,Nado Rápido,Armadura Batalla,Armadura Frágil,1,60,115,105,65,70,80
+142,Aerodactyl,Pokémon Fósil,Roca,Volador,Cabeza Roca,Presión,Nerviosismo,1,80,105,65,60,75,130
+143,Snorlax,Pokémon Dormir,Normal,,Inmunidad,Sebo,Gula,1,160,110,65,65,110,30
+144,Articuno,Pokémon Congelar,Hielo,Volador,Presión,,Manto Níveo,1,90,85,100,95,125,85
+145,Zapdos,Pokémon Eléctrico,Eléctrico,Volador,Presión,,Electricidad Estática,1,90,90,85,125,90,100
+146,Moltres,Pokémon Llama,Fuego,Volador,Presión,,Cuerpo Llama,1,90,100,90,125,85,90
+147,Dratini,Pokémon Dragón,Dragón,,Mudar,,Escama Especial,1,41,64,45,50,50,50
+148,Dragonair,Pokémon Dragón,Dragón,,Mudar,,Escama Especial,1,61,84,65,70,70,70
+149,Dragonite,Pokémon Dragón,Dragón,Volador,Fuerza Mental,,Multiescamas,1,91,134,95,100,100,80
+150,Mewtwo,Pokémon Genético,Psíquico,,Presión,,Nerviosismo,1,106,110,90,154,90,130
+151,Mew,Pokémon Nueva Especie,Psíquico,,Sincronía,,,1,100,100,100,100,100,100
+152,Chikorita,Pokémon Hoja,Planta,,Espesura,,Defensa Hoja,2,45,49,65,49,65,45
+153,Bayleef,Pokémon Hoja,Planta,,Espesura,,Defensa Hoja,2,60,62,80,63,80,60
+154,Meganium,Pokémon Hierba,Planta,,Espesura,,Defensa Hoja,2,80,82,100,83,100,80
+155,Cyndaquil,Pokémon Ratón Fuego,Fuego,,Mar Llamas,,Absorbe Fuego,2,39,52,43,60,50,65
+156,Quilava,Pokémon Volcán,Fuego,,Mar Llamas,,Absorbe Fuego,2,58,64,58,80,65,80
+157,Typhlosion,Pokémon Volcán,Fuego,,Mar Llamas,,Absorbe Fuego,2,78,84,78,109,85,100
+158,Totodile,Pokémon Fauces,Agua,,Torrente,,Potencia Bruta,2,50,65,64,44,48,43
+159,Croconaw,Pokémon Fauces,Agua,,Torrente,,Potencia Bruta,2,65,80,80,59,63,58
+160,Feraligatr,Pokémon Fauces,Agua,,Torrente,,Potencia Bruta,2,85,105,100,79,83,78
+161,Sentret,Pokémon Explorador,Normal,,Fuga,Vista Lince,Cacheo,2,35,46,34,35,45,20
+162,Furret,Pokémon Alargado,Normal,,Fuga,Vista Lince,Cacheo,2,85,76,64,45,55,90
+163,Hoothoot,Pokémon Búho,Normal,Volador,Insomnio,Vista Lince,Cromolente,2,60,30,30,36,56,50
+164,Noctowl,Pokémon Búho,Normal,Volador,Insomnio,Vista Lince,Cromolente,2,100,50,50,86,96,70
+165,Ledyba,Pokémon 5 Estrellas,Bicho,Volador,Enjambre,Madrugar,Cobardía,2,40,20,30,40,80,55
+166,Ledian,Pokémon 5 Estrellas,Bicho,Volador,Enjambre,Madrugar,Puño Férreo,2,55,35,50,55,110,85
+167,Spinarak,Pokémon Escupesoga,Bicho,Veneno,Enjambre,Insomnio,Francotirador,2,40,60,40,40,40,30
+168,Ariados,Pokémon Pata Larga,Bicho,Veneno,Enjambre,Insomnio,Francotirador,2,70,90,70,60,70,40
+169,Crobat,Pokémon Murciélago,Veneno,Volador,Fuerza Mental,,Allanamiento,2,85,90,80,70,80,130
+170,Chinchou,Pokémon Rape,Agua,Eléctrico,Absorbe Electricidad,Iluminación,Absorbe Agua,2,75,38,38,56,56,67
+171,Lanturn,Pokémon Luz,Agua,Eléctrico,Absorbe Electricidad,Iluminación,Absorbe Agua,2,125,58,58,76,76,67
+172,Pichu,Pokémon Ratoncito,Eléctrico,,Electricidad Estática,,Pararrayos,2,20,40,15,35,35,60
+173,Cleffa,Pokémon Estrella,Hada,,Gran Encanto,Muro Mágico,Compiescolta,2,50,25,28,45,55,15
+174,Igglybuff,Pokémon Globo,Normal,Hada,Gran Encanto,Tenacidad,Compiescolta,2,90,30,15,40,20,15
+175,Togepi,Pokémon Bolaclavos,Hada,,Entusiasmo,Dicha,Afortunado,2,35,20,65,40,65,20
+176,Togetic,Pokémon Felicidad,Hada,Volador,Entusiasmo,Dicha,Afortunado,2,55,40,85,80,105,40
+177,Natu,Pokémon Pajarito,Psíquico,Volador,Sincronía,Madrugar,Espejo Mágico,2,40,50,45,70,45,70
+178,Xatu,Pokémon Místico,Psíquico,Volador,Sincronía,Madrugar,Espejo Mágico,2,65,75,70,95,70,95
+179,Mareep,Pokémon Lana,Eléctrico,,Electricidad Estática,,Más,2,55,40,40,65,45,35
+180,Flaaffy,Pokémon Lana,Eléctrico,,Electricidad Estática,,Más,2,70,55,55,80,60,45
+181,Ampharos,Pokémon Luz,Eléctrico,,Electricidad Estática,,Más,2,90,75,85,115,90,55
+182,Bellossom,Pokémon Flor,Planta,,Clorofila,,Alma Cura,2,75,80,95,90,100,50
+183,Marill,Pokémon Ratón Agua,Agua,Hada,Sebo,Potencia,Herbívoro,2,70,20,50,20,50,40
+184,Azumarill,Pokémon Conejo Agua,Agua,Hada,Sebo,Potencia,Herbívoro,2,100,50,80,60,80,50
+185,Sudowoodo,Pokémon Imitación,Roca,,Robustez,Cabeza Roca,Cobardía,2,70,100,115,30,65,30
+186,Politoed,Pokémon Rana,Agua,,Absorbe Agua,Humedad,Llovizna,2,90,75,75,90,100,70
+187,Hoppip,Pokémon Algadón,Planta,Volador,Clorofila,Defensa Hoja,Allanamiento,2,35,35,40,35,55,50
+188,Skiploom,Pokémon Algadón,Planta,Volador,Clorofila,Defensa Hoja,Allanamiento,2,55,45,50,45,65,80
+189,Jumpluff,Pokémon Algadón,Planta,Volador,Clorofila,Defensa Hoja,Allanamiento,2,75,55,70,55,95,110
+190,Aipom,Pokémon Cola Larga,Normal,,Fuga,Recogida,Encadenado,2,55,70,55,40,55,85
+191,Sunkern,Pokémon Semilla,Planta,,Clorofila,Poder Solar,Madrugar,2,30,30,30,30,30,30
+192,Sunflora,Pokémon Sol,Planta,,Clorofila,Poder Solar,Madrugar,2,75,75,55,105,85,30
+193,Yanma,Pokémon Ala Clara,Bicho,Volador,Impulso,Ojo Compuesto,Cacheo,2,65,65,45,75,45,95
+194,Wooper,Pokémon Pez Agua,Agua,Tierra,Humedad,Absorbe Agua,Ignorante,2,55,45,45,25,25,15
+195,Quagsire,Pokémon Pez Agua,Agua,Tierra,Humedad,Absorbe Agua,Ignorante,2,95,85,85,65,65,35
+196,Espeon,Pokémon Sol,Psíquico,,Sincronía,,Espejo Mágico,2,65,65,60,130,95,110
+197,Umbreon,Pokémon Luz Lunar,Siniestro,,Sincronía,,Fuerza Mental,2,95,65,110,60,130,65
+198,Murkrow,Pokémon Oscuridad,Siniestro,Volador,Insomnio,Afortunado,Bromista,2,60,85,42,85,42,91
+199,Slowking,Pokémon Regio,Agua,Psíquico,Despiste,Ritmo Propio,Regeneración,2,95,75,80,100,110,30
+200,Misdreavus,Pokémon Chirrido,Fantasma,,Levitación,,,2,60,60,60,85,85,85
+201,Unown,Pokémon Símbolo,Psíquico,,Levitación,,,2,48,72,48,72,48,48
+202,Wobbuffet,Pokémon Paciente,Psíquico,,Sombra Trampa,,Telepatía,2,190,33,58,33,58,33
+203,Girafarig,Pokémon Gran Cuello,Normal,Psíquico,Fuerza Mental,Madrugar,Herbívoro,2,70,80,65,90,65,85
+204,Pineco,Pokémon Larva,Bicho,,Robustez,,Funda,2,50,65,90,35,35,15
+205,Forretress,Pokémon Larva,Bicho,Acero,Robustez,,Funda,2,75,90,140,60,60,40
+206,Dunsparce,Pokémon Serpiente Tierra,Normal,,Dicha,Fuga,Cobardía,2,100,70,70,65,65,45
+207,Gligar,Pokémon Escorpiala,Tierra,Volador,Corte Fuerte,Velo Arena,Inmunidad,2,65,75,105,35,65,85
+208,Steelix,Pokémon Serpiente Férrea,Acero,Tierra,Cabeza Roca,Robustez,Potencia Bruta,2,75,85,200,55,65,30
+209,Snubbull,Pokémon Hada,Hada,,Intimidación,Fuga,Cobardía,2,60,80,50,40,40,30
+210,Granbull,Pokémon Hada,Hada,,Intimidación,Pies Rápidos,Cobardía,2,90,120,75,60,60,45
+211,Qwilfish,Pokémon Globo,Agua,Veneno,Punto Tóxico,Nado Rápido,Intimidación,2,65,95,85,55,55,85
+212,Scizor,Pokémon Tenaza,Bicho,Acero,Enjambre,Experto,Metal Liviano,2,70,130,100,55,80,65
+213,Shuckle,Pokémon Moho,Bicho,Roca,Robustez,Gula,Respondón,2,20,10,230,10,230,5
+214,Heracross,Pokémon Cuerno,Bicho,Lucha,Enjambre,Agallas,Autoestima,2,80,125,75,40,95,85
+215,Sneasel,Pokémon Garra Filo,Siniestro,Hielo,Fuerza Mental,Vista Lince,Hurto,2,55,95,55,35,75,115
+216,Teddiursa,Pokémon Osito,Normal,,Recogida,Pies Rápidos,Recogemiel,2,60,80,50,50,50,40
+217,Ursaring,Pokémon Hibernante,Normal,,Agallas,Pies Rápidos,Nerviosismo,2,90,130,75,75,75,55
+218,Slugma,Pokémon Lava,Fuego,,Escudo Magma,Cuerpo Llama,Armadura Frágil,2,40,40,40,70,40,20
+219,Magcargo,Pokémon Lava,Fuego,Roca,Escudo Magma,Cuerpo Llama,Armadura Frágil,2,60,50,120,90,80,30
+220,Swinub,Pokémon Cerdo,Hielo,Tierra,Despiste,Manto Níveo,Sebo,2,50,50,40,30,30,50
+221,Piloswine,Pokémon Puerco,Hielo,Tierra,Despiste,Manto Níveo,Sebo,2,100,100,80,60,60,50
+222,Corsola,Pokémon Coral,Agua,Roca,Entusiasmo,Cura Natural,Regeneración,2,65,55,95,65,95,35
+223,Remoraid,Pokémon Reactor,Agua,,Entusiasmo,Francotirador,Veleta,2,35,65,35,65,35,65
+224,Octillery,Pokémon Reactor,Agua,,Ventosas,Francotirador,Veleta,2,75,105,75,105,75,45
+225,Delibird,Pokémon Reparto,Hielo,Volador,Espíritu Vital,Entusiasmo,Insomnio,2,45,55,45,65,45,75
+226,Mantine,Pokémon Milano,Agua,Volador,Nado Rápido,Absorbe Agua,Velo Agua,2,85,40,70,80,140,70
+227,Skarmory,Pokémon Coraza Ave,Acero,Volador,Vista Lince,Robustez,Armadura Frágil,2,65,80,140,40,70,70
+228,Houndour,Pokémon Siniestro,Siniestro,Fuego,Madrugar,Absorbe Fuego,Nerviosismo,2,45,60,30,80,50,65
+229,Houndoom,Pokémon Siniestro,Siniestro,Fuego,Madrugar,Absorbe Fuego,Nerviosismo,2,75,90,50,110,80,95
+230,Kingdra,Pokémon Dragón,Agua,Dragón,Nado Rápido,Francotirador,Humedad,2,75,95,95,95,95,85
+231,Phanpy,Pokémon Narizotas,Tierra,,Recogida,,Velo Arena,2,90,60,60,40,40,40
+232,Donphan,Pokémon Coraza,Tierra,,Robustez,,Velo Arena,2,90,120,120,60,60,50
+233,Porygon2,Pokémon Virtual,Normal,,Calco,Descarga,Cálculo Final,2,85,80,90,105,95,60
+234,Stantler,Pokémon Gran Cuerno,Normal,,Intimidación,Cacheo,Herbívoro,2,73,95,62,85,65,85
+235,Smeargle,Pokémon Pintor,Normal,,Ritmo Propio,Experto,Veleta,2,55,20,35,20,45,75
+236,Tyrogue,Pokémon Peleón,Lucha,,Agallas,Impasible,Espíritu Vital,2,35,35,35,35,35,35
+237,Hitmontop,Pokémon Boca Abajo,Lucha,,Intimidación,Experto,Impasible,2,50,95,95,35,110,70
+238,Smoochum,Pokémon Beso,Hielo,Psíquico,Despiste,Alerta,Hidratación,2,45,30,15,85,65,65
+239,Elekid,Pokémon Eléctrico,Eléctrico,,Electricidad Estática,,Espíritu Vital,2,45,63,37,65,55,95
+240,Magby,Pokémon Ascuas,Fuego,,Cuerpo Llama,,Espíritu Vital,2,45,75,37,70,55,83
+241,Miltank,Pokémon Lechera,Normal,,Sebo,Intrépido,Herbívoro,2,95,80,105,40,70,100
+242,Blissey,Pokémon Felicidad,Normal,,Cura Natural,Dicha,Alma Cura,2,255,10,10,75,135,55
+243,Raikou,Pokémon Trueno,Eléctrico,,Presión,,Fuerza Mental,2,90,85,75,115,100,115
+244,Entei,Pokémon Volcán,Fuego,,Presión,,Fuerza Mental,2,115,115,85,90,75,100
+245,Suicune,Pokémon Aurora,Agua,,Presión,,Fuerza Mental,2,100,75,115,90,115,85
+246,Larvitar,Pokémon Piel Roca,Roca,Tierra,Agallas,,Velo Arena,2,50,64,50,45,50,41
+247,Pupitar,Pokémon Caparazón,Roca,Tierra,Mudar,,,2,70,84,70,65,70,51
+248,Tyranitar,Pokémon Coraza,Roca,Siniestro,Chorro Arena,,Nerviosismo,2,100,134,110,95,100,61
+249,Lugia,Pokémon Buceo,Psíquico,Volador,Presión,,Multiescamas,2,106,90,130,90,154,110
+250,Ho-Oh,Pokémon Arcoíris,Fuego,Volador,Presión,,Regeneración,2,106,130,90,110,154,90
+251,Celebi,Pokémon Viajetiempo,Psíquico,Planta,Cura Natural,,,2,100,100,100,100,100,100
+252,Treecko,Pokémon Geco Bosque,Planta,,Espesura,,Liviano,3,40,45,35,65,55,70
+253,Grovyle,Pokémon Geco Bosque,Planta,,Espesura,,Liviano,3,50,65,45,85,65,95
+254,Sceptile,Pokémon Monte,Planta,,Espesura,,Liviano,3,70,85,65,105,85,120
+255,Torchic,Pokémon Polluelo,Fuego,,Mar Llamas,,Impulso,3,45,60,40,70,50,45
+256,Combusken,Pokémon Ave Corral,Fuego,Lucha,Mar Llamas,,Impulso,3,60,85,60,85,60,55
+257,Blaziken,Pokémon Llameante,Fuego,Lucha,Mar Llamas,,Impulso,3,80,120,70,110,70,80
+258,Mudkip,Pokémon Pez Lodo,Agua,,Torrente,,Humedad,3,50,70,50,50,50,40
+259,Marshtomp,Pokémon Pez Lodo,Agua,Tierra,Torrente,,Humedad,3,70,85,70,60,70,50
+260,Swampert,Pokémon Pez Lodo,Agua,Tierra,Torrente,,Humedad,3,100,110,90,85,90,60
+261,Poochyena,Pokémon Mordisco,Siniestro,,Fuga,Pies Rápidos,Cobardía,3,35,55,35,30,30,35
+262,Mightyena,Pokémon Mordisco,Siniestro,,Intimidación,Pies Rápidos,Autoestima,3,70,90,70,60,60,70
+263,Zigzagoon,Pokémon Mapachito,Normal,,Recogida,Gula,Pies Rápidos,3,38,30,41,30,41,60
+264,Linoone,Pokémon Lanzado,Normal,,Recogida,Gula,Pies Rápidos,3,78,70,61,50,61,100
+265,Wurmple,Pokémon Gusano,Bicho,,Polvo Escudo,,Fuga,3,45,45,35,20,30,20
+266,Silcoon,Pokémon Capullo,Bicho,,Mudar,,,3,50,35,55,25,25,15
+267,Beautifly,Pokémon Mariposa,Bicho,Volador,Enjambre,,Rivalidad,3,60,70,50,100,50,65
+268,Cascoon,Pokémon Capullo,Bicho,,Mudar,,,3,50,35,55,25,25,15
+269,Dustox,Pokémon Polilla Ven.,Bicho,Veneno,Polvo Escudo,,Ojo Compuesto,3,60,50,70,50,90,65
+270,Lotad,Pokémon Lenteja Agua,Agua,Planta,Nado Rápido,Cura Lluvia,Ritmo Propio,3,40,30,30,40,50,30
+271,Lombre,Pokémon Alegre,Agua,Planta,Nado Rápido,Cura Lluvia,Ritmo Propio,3,60,50,50,60,70,50
+272,Ludicolo,Pokémon Optimista,Agua,Planta,Nado Rápido,Cura Lluvia,Ritmo Propio,3,80,70,70,90,100,70
+273,Seedot,Pokémon Bellota,Planta,,Clorofila,Madrugar,Hurto,3,40,40,50,30,30,30
+274,Nuzleaf,Pokémon Astuto,Planta,Siniestro,Clorofila,Madrugar,Hurto,3,70,70,40,60,40,60
+275,Shiftry,Pokémon Malvado,Planta,Siniestro,Clorofila,Surcavientos,Hurto,3,90,100,60,90,60,80
+276,Taillow,Pokémon Pequebuche,Normal,Volador,Agallas,,Intrépido,3,40,55,30,30,30,85
+277,Swellow,Pokémon Buche,Normal,Volador,Agallas,,Intrépido,3,60,85,60,75,50,125
+278,Wingull,Pokémon Gaviota,Agua,Volador,Vista Lince,Hidratación,Cura Lluvia,3,40,30,30,55,30,85
+279,Pelipper,Pokémon Ave Agua,Agua,Volador,Vista Lince,Llovizna,Cura Lluvia,3,60,50,100,95,70,65
+280,Ralts,Pokémon Sensible,Psíquico,Hada,Sincronía,Calco,Telepatía,3,28,25,25,45,35,40
+281,Kirlia,Pokémon Sensorio,Psíquico,Hada,Sincronía,Calco,Telepatía,3,38,35,35,65,55,50
+282,Gardevoir,Pokémon Envolvente,Psíquico,Hada,Sincronía,Calco,Telepatía,3,68,65,65,125,115,80
+283,Surskit,Pokémon Zapatero,Bicho,Agua,Nado Rápido,,Cura Lluvia,3,40,30,32,50,52,65
+284,Masquerain,Pokémon Globocular,Bicho,Volador,Intimidación,,Nerviosismo,3,70,60,62,100,82,80
+285,Shroomish,Pokémon Hongo,Planta,,Efecto Espora,Antídoto,Pies Rápidos,3,60,40,60,40,60,35
+286,Breloom,Pokémon Hongo,Planta,Lucha,Efecto Espora,Antídoto,Experto,3,60,130,80,60,60,70
+287,Slakoth,Pokémon Gandul,Normal,,Ausente,,,3,60,60,60,35,35,30
+288,Vigoroth,Pokémon Mono Feroz,Normal,,Espíritu Vital,,,3,80,80,80,55,55,90
+289,Slaking,Pokémon Holgazán,Normal,,Ausente,,,3,150,160,100,95,65,100
+290,Nincada,Pokémon Aprendiz,Bicho,Tierra,Ojo Compuesto,,Fuga,3,31,45,90,30,30,40
+291,Ninjask,Pokémon Ninja,Bicho,Volador,Impulso,,Allanamiento,3,61,90,45,50,50,160
+292,Shedinja,Pokémon Muda,Bicho,Fantasma,Superguarda,,,3,1,90,45,30,30,40
+293,Whismur,Pokémon Susurro,Normal,,Insonorizar,,Cobardía,3,64,51,23,51,23,28
+294,Loudred,Pokémon Chillón,Normal,,Insonorizar,,Intrépido,3,84,71,43,71,43,48
+295,Exploud,Pokémon Escandaloso,Normal,,Insonorizar,,Intrépido,3,104,91,63,91,73,68
+296,Makuhita,Pokémon Valiente,Lucha,,Sebo,Agallas,Potencia Bruta,3,72,60,30,20,30,25
+297,Hariyama,Pokémon Empuje,Lucha,,Sebo,Agallas,Potencia Bruta,3,144,120,60,40,60,50
+298,Azurill,Pokémon A Topos,Normal,Hada,Sebo,Potencia,Herbívoro,3,50,20,40,20,40,20
+299,Nosepass,Pokémon Brújula,Roca,,Robustez,Imán,Poder Arena,3,30,45,135,45,90,30
+300,Skitty,Pokémon Gatito,Normal,,Gran Encanto,Normalidad,Piel Milagro,3,50,45,45,35,35,50
+301,Delcatty,Pokémon Cursi,Normal,,Gran Encanto,Normalidad,Piel Milagro,3,70,65,65,55,55,90
+302,Sableye,Pokémon Oscuridad,Siniestro,Fantasma,Vista Lince,Rezagado,Bromista,3,50,75,75,65,65,50
+303,Mawile,Pokémon Tramposo,Acero,Hada,Corte Fuerte,Intimidación,Potencia Bruta,3,50,85,85,55,55,50
+304,Aron,Pokémon Coraza Férrea,Acero,Roca,Robustez,Cabeza Roca,Metal Pesado,3,50,70,100,40,40,30
+305,Lairon,Pokémon Coraza Férrea,Acero,Roca,Robustez,Cabeza Roca,Metal Pesado,3,60,90,140,50,50,40
+306,Aggron,Pokémon Coraza Férrea,Acero,Roca,Robustez,Cabeza Roca,Metal Pesado,3,70,110,180,60,60,50
+307,Meditite,Pokémon Meditador,Lucha,Psíquico,Energía Pura,,Telepatía,3,30,40,55,40,55,60
+308,Medicham,Pokémon Meditador,Lucha,Psíquico,Energía Pura,,Telepatía,3,60,60,75,60,75,80
+309,Electrike,Pokémon Calambre,Eléctrico,,Electricidad Estática,Pararrayos,Menos,3,40,45,40,65,40,65
+310,Manectric,Pokémon Descarga,Eléctrico,,Electricidad Estática,Pararrayos,Menos,3,70,75,60,105,60,105
+311,Plusle,Pokémon Ánimo,Eléctrico,,Más,,Pararrayos,3,60,50,40,85,75,95
+312,Minun,Pokémon Ánimo,Eléctrico,,Menos,,Absorbe Electricidad,3,60,40,50,75,85,95
+313,Volbeat,Pokémon Luciérnaga,Bicho,,Iluminación,Enjambre,Bromista,3,65,73,75,47,85,85
+314,Illumise,Pokémon Luciérnaga,Bicho,,Despiste,Cromolente,Bromista,3,65,47,75,73,85,85
+315,Roselia,Pokémon Espina,Planta,Veneno,Cura Natural,Punto Tóxico,Defensa Hoja,3,50,60,45,100,80,65
+316,Gulpin,Pokémon Estómago,Veneno,,Lodo Líquido,Viscosidad,Gula,3,70,43,53,43,53,40
+317,Swalot,Pokémon Bolsa Veneno,Veneno,,Lodo Líquido,Viscosidad,Gula,3,100,73,83,73,83,55
+318,Carvanha,Pokémon Feroz,Agua,Siniestro,Piel Tosca,,Impulso,3,45,90,20,65,20,65
+319,Sharpedo,Pokémon Voraz,Agua,Siniestro,Piel Tosca,,Impulso,3,70,120,40,95,40,95
+320,Wailmer,Pokémon Ballenabola,Agua,,Velo Agua,Despiste,Presión,3,130,70,35,70,35,60
+321,Wailord,Pokémon Ballenaflot,Agua,,Velo Agua,Despiste,Presión,3,170,90,45,90,45,60
+322,Numel,Pokémon Torpe,Fuego,Tierra,Despiste,Simple,Ritmo Propio,3,60,60,40,65,45,35
+323,Camerupt,Pokémon Erupción,Fuego,Tierra,Escudo Magma,Roca Sólida,Irascible,3,70,100,70,105,75,40
+324,Torkoal,Pokémon Carbón,Fuego,,Humo Blanco,Sequía,Caparazón,3,70,85,140,85,70,20
+325,Spoink,Pokémon Saltarín,Psíquico,,Sebo,Ritmo Propio,Gula,3,60,25,35,70,80,60
+326,Grumpig,Pokémon Manipulador,Psíquico,,Sebo,Ritmo Propio,Gula,3,80,45,65,90,110,80
+327,Spinda,Pokémon Panda Topos,Normal,,Ritmo Propio,Tumbos,Respondón,3,60,60,60,60,60,60
+328,Trapinch,Pokémon Hormiga León,Tierra,,Corte Fuerte,Trampa Arena,Potencia Bruta,3,45,100,45,45,45,10
+329,Vibrava,Pokémon Vibrante,Tierra,Dragón,Levitación,,,3,50,70,50,50,50,70
+330,Flygon,Pokémon Místico,Tierra,Dragón,Levitación,,,3,80,100,80,80,80,100
+331,Cacnea,Pokémon Cactus,Planta,,Velo Arena,,Absorbe Agua,3,50,85,40,85,40,35
+332,Cacturne,Pokémon Espantajo,Planta,Siniestro,Velo Arena,,Absorbe Agua,3,70,115,60,115,60,55
+333,Swablu,Pokémon Ave Algodón,Normal,Volador,Cura Natural,,Aclimatación,3,45,40,60,40,75,50
+334,Altaria,Pokémon Cantor,Dragón,Volador,Cura Natural,,Aclimatación,3,75,70,90,70,105,80
+335,Zangoose,Pokémon Gato Hurón,Normal,,Inmunidad,,Ímpetu Tóxico,3,73,115,60,60,60,90
+336,Seviper,Pokémon Colmillos,Veneno,,Mudar,,Allanamiento,3,73,100,60,100,60,65
+337,Lunatone,Pokémon Meteorito,Roca,Psíquico,Levitación,,,3,90,55,65,95,85,70
+338,Solrock,Pokémon Meteorito,Roca,Psíquico,Levitación,,,3,90,95,85,55,65,70
+339,Barboach,Pokémon Bigotudo,Agua,Tierra,Despiste,Anticipación,Hidratación,3,50,48,43,46,41,60
+340,Whiscash,Pokémon Bigotudo,Agua,Tierra,Despiste,Anticipación,Hidratación,3,110,78,73,76,71,60
+341,Corphish,Pokémon Rufián,Agua,,Corte Fuerte,Caparazón,Adaptable,3,43,80,65,50,35,35
+342,Crawdaunt,Pokémon Granuja,Agua,Siniestro,Corte Fuerte,Caparazón,Adaptable,3,63,120,85,90,55,55
+343,Baltoy,Pokémon Muñeca Barro,Tierra,Psíquico,Levitación,,,3,40,40,55,40,70,55
+344,Claydol,Pokémon Muñeca Barro,Tierra,Psíquico,Levitación,,,3,60,70,105,70,120,75
+345,Lileep,Pokémon Lirio de Mar,Roca,Planta,Ventosas,,Colector,3,66,41,77,61,87,23
+346,Cradily,Pokémon Percebe,Roca,Planta,Ventosas,,Colector,3,86,81,97,81,107,43
+347,Anorith,Pokémon Camarón,Roca,Bicho,Armadura Batalla,,Nado Rápido,3,45,95,50,40,50,75
+348,Armaldo,Pokémon Armadura,Roca,Bicho,Armadura Batalla,,Nado Rápido,3,75,125,100,70,80,45
+349,Feebas,Pokémon Pez,Agua,,Nado Rápido,Despiste,Adaptable,3,20,15,20,10,55,80
+350,Milotic,Pokémon Tierno,Agua,,Escama Especial,Tenacidad,Gran Encanto,3,95,60,79,100,125,81
+351,Castform,Pokémon Clima,Normal,,Predicción,,,3,70,70,70,70,70,70
+352,Kecleon,Pokémon Camaleónico,Normal,,Cambio Color,,Mutatipo,3,60,90,70,60,120,40
+353,Shuppet,Pokémon Títere,Fantasma,,Insomnio,Cacheo,Cuerpo Maldito,3,44,75,35,63,33,45
+354,Banette,Pokémon Marioneta,Fantasma,,Insomnio,Cacheo,Cuerpo Maldito,3,64,115,65,83,63,65
+355,Duskull,Pokémon Réquiem,Fantasma,,Levitación,,Cacheo,3,20,40,90,30,90,25
+356,Dusclops,Pokémon Atrayente,Fantasma,,Presión,,Cacheo,3,40,70,130,60,130,25
+357,Tropius,Pokémon Fruto,Planta,Volador,Clorofila,Poder Solar,Cosecha,3,99,68,83,72,87,51
+358,Chimecho,Pokémon Sonido Aire,Psíquico,,Levitación,,,3,75,50,80,95,90,65
+359,Absol,Pokémon Catástrofe,Siniestro,,Presión,Afortunado,Justiciero,3,65,130,60,75,60,75
+360,Wynaut,Pokémon Radiante,Psíquico,,Sombra Trampa,,Telepatía,3,95,23,48,23,48,23
+361,Snorunt,Pokémon Gorro Nieve,Hielo,,Fuerza Mental,Gélido,Veleta,3,50,50,50,50,50,50
+362,Glalie,Pokémon Cara,Hielo,,Fuerza Mental,Gélido,Veleta,3,80,80,80,80,80,80
+363,Spheal,Pokémon Aplauso,Hielo,Agua,Sebo,Gélido,Despiste,3,70,40,50,55,50,25
+364,Sealeo,Pokémon Rodabola,Hielo,Agua,Sebo,Gélido,Despiste,3,90,60,70,75,70,45
+365,Walrein,Pokémon Rompehielo,Hielo,Agua,Sebo,Gélido,Despiste,3,110,80,90,95,90,65
+366,Clamperl,Pokémon Bivalvo,Agua,,Caparazón,,Cobardía,3,35,64,85,74,55,32
+367,Huntail,Pokémon Abisal,Agua,,Nado Rápido,,Velo Agua,3,55,104,105,94,75,52
+368,Gorebyss,Pokémon Mar del Sur,Agua,,Nado Rápido,,Hidratación,3,55,84,105,114,75,52
+369,Relicanth,Pokémon Longevo,Agua,Roca,Nado Rápido,Cabeza Roca,Robustez,3,100,90,130,45,65,55
+370,Luvdisc,Pokémon Cita,Agua,,Nado Rápido,,Hidratación,3,43,30,55,40,65,97
+371,Bagon,Pokémon Cabeza Roca,Dragón,,Cabeza Roca,,Potencia Bruta,3,45,75,60,40,30,50
+372,Shelgon,Pokémon Resistencia,Dragón,,Cabeza Roca,,Funda,3,65,95,100,60,50,50
+373,Salamence,Pokémon Dragón,Dragón,Volador,Intimidación,,Autoestima,3,95,135,80,110,80,100
+374,Beldum,Pokémon Bola Hierro,Acero,Psíquico,Cuerpo Puro,,Metal Liviano,3,40,55,80,35,60,30
+375,Metang,Pokémon Garra Hierro,Acero,Psíquico,Cuerpo Puro,,Metal Liviano,3,60,75,100,55,80,50
+376,Metagross,Pokémon Pata Hierro,Acero,Psíquico,Cuerpo Puro,,Metal Liviano,3,80,135,130,95,90,70
+377,Regirock,Pokémon Pico Roca,Roca,,Cuerpo Puro,,Robustez,3,80,100,200,50,100,50
+378,Regice,Pokémon Iceberg,Hielo,,Cuerpo Puro,,Gélido,3,80,50,100,100,200,50
+379,Registeel,Pokémon Hierro,Acero,,Cuerpo Puro,,Metal Liviano,3,80,75,150,75,150,50
+380,Latias,Pokémon Eón,Dragón,Psíquico,Levitación,,,3,80,80,90,110,130,110
+381,Latios,Pokémon Eón,Dragón,Psíquico,Levitación,,,3,80,90,80,130,110,110
+382,Kyogre,Pokémon Cuenca Mar,Agua,,Llovizna,,,3,100,100,90,150,140,90
+383,Groudon,Pokémon Continente,Tierra,,Sequía,,,3,100,150,140,100,90,90
+384,Rayquaza,Pokémon Cielo,Dragón,Volador,Bucle Aire,,,3,105,150,90,150,90,95
+385,Jirachi,Pokémon Deseo,Acero,Psíquico,Dicha,,,3,100,100,100,100,100,100
+386,Deoxys,Pokémon ADN,Psíquico,,Presión,,,3,50,150,50,150,50,150
+387,Turtwig,Pokémon Hojita,Planta,,Espesura,,Caparazón,4,55,68,64,45,55,31
+388,Grotle,Pokémon Arboleda,Planta,,Espesura,,Caparazón,4,75,89,85,55,65,36
+389,Torterra,Pokémon Continente,Planta,Tierra,Espesura,,Caparazón,4,95,109,105,75,85,56
+390,Chimchar,Pokémon Chimpancé,Fuego,,Mar Llamas,,Puño Férreo,4,44,58,44,58,44,61
+391,Monferno,Pokémon Juguetón,Fuego,Lucha,Mar Llamas,,Puño Férreo,4,64,78,52,78,52,81
+392,Infernape,Pokémon Llama,Fuego,Lucha,Mar Llamas,,Puño Férreo,4,76,104,71,104,71,108
+393,Piplup,Pokémon Pingüino,Agua,,Torrente,,Tenacidad,4,53,51,53,61,56,40
+394,Prinplup,Pokémon Pingüino,Agua,,Torrente,,Tenacidad,4,64,66,68,81,76,50
+395,Empoleon,Pokémon Emperador,Agua,Acero,Torrente,,Tenacidad,4,84,86,88,111,101,60
+396,Starly,Pokémon Estornino,Normal,Volador,Vista Lince,,Audaz,4,40,55,30,30,30,60
+397,Staravia,Pokémon Estornino,Normal,Volador,Intimidación,,Audaz,4,55,75,50,40,40,80
+398,Staraptor,Pokémon Depredador,Normal,Volador,Intimidación,,Audaz,4,85,120,70,50,60,100
+399,Bidoof,Pokémon Gran Ratón,Normal,,Simple,Ignorante,Veleta,4,59,45,40,35,40,31
+400,Bibarel,Pokémon Castor,Normal,Agua,Simple,Ignorante,Veleta,4,79,85,60,55,60,71
+401,Kricketot,Pokémon Grillo,Bicho,,Mudar,,Fuga,4,37,25,41,25,41,25
+402,Kricketune,Pokémon Grillo,Bicho,,Enjambre,,Experto,4,77,85,51,55,51,65
+403,Shinx,Pokémon Flash,Eléctrico,,Rivalidad,Intimidación,Agallas,4,45,65,34,40,34,45
+404,Luxio,Pokémon Chispa,Eléctrico,,Rivalidad,Intimidación,Agallas,4,60,85,49,60,49,60
+405,Luxray,Pokémon Chispa Ojos,Eléctrico,,Rivalidad,Intimidación,Agallas,4,80,120,79,95,79,70
+406,Budew,Pokémon Brote,Planta,Veneno,Cura Natural,Punto Tóxico,Defensa Hoja,4,40,30,35,50,70,55
+407,Roserade,Pokémon Ramillete,Planta,Veneno,Cura Natural,Punto Tóxico,Experto,4,60,70,65,125,105,90
+408,Cranidos,Pokémon Cabezazo,Roca,,Rompemoldes,,Potencia Bruta,4,67,125,40,30,30,58
+409,Rampardos,Pokémon Cabezazo,Roca,,Rompemoldes,,Potencia Bruta,4,97,165,60,65,50,58
+410,Shieldon,Pokémon Escudo,Roca,Acero,Robustez,,Insonorizar,4,30,42,118,42,88,30
+411,Bastiodon,Pokémon Escudo,Roca,Acero,Robustez,,Insonorizar,4,60,52,168,47,138,30
+412,Burmy,Pokémon Larva,Bicho,,Mudar,,Funda,4,40,29,45,29,45,36
+413,Wormadam,Pokémon Larva,Bicho,Planta,Anticipación,,Funda,4,60,59,85,79,105,36
+414,Mothim,Pokémon Polilla,Bicho,Volador,Enjambre,,Cromolente,4,70,94,50,94,50,66
+415,Combee,Pokémon Abejita,Bicho,Volador,Recogemiel,,Entusiasmo,4,30,30,42,30,42,70
+416,Vespiquen,Pokémon Colmena,Bicho,Volador,Presión,,Nerviosismo,4,70,80,102,80,102,40
+417,Pachirisu,Pokémon Ardillalec,Eléctrico,,Fuga,Recogida,Absorbe Electricidad,4,60,45,70,45,90,95
+418,Buizel,Pokémon Nutria Mar.,Agua,,Nado Rápido,,Velo Agua,4,55,65,35,60,30,85
+419,Floatzel,Pokémon Nutria Mar.,Agua,,Nado Rápido,,Velo Agua,4,85,105,55,85,50,115
+420,Cherubi,Pokémon Cereza,Planta,,Clorofila,,,4,45,35,45,62,53,35
+421,Cherrim,Pokémon Floración,Planta,,Don Floral,,,4,70,60,70,87,78,85
+422,Shellos,Pokémon Babosa Marina,Agua,,Viscosidad,Colector,Poder Arena,4,76,48,48,57,62,34
+423,Gastrodon,Pokémon Babosa Marina,Agua,Tierra,Viscosidad,Colector,Poder Arena,4,111,83,68,92,82,39
+424,Ambipom,Pokémon Cola Larga,Normal,,Experto,Recogida,Encadenado,4,75,100,66,60,66,115
+425,Drifloon,Pokémon Globo,Fantasma,Volador,Detonación,Liviano,Ímpetu Ardiente,4,90,50,34,60,44,70
+426,Drifblim,Pokémon Dirigible,Fantasma,Volador,Detonación,Liviano,Ímpetu Ardiente,4,150,80,44,90,54,80
+427,Buneary,Pokémon Conejo,Normal,,Fuga,Zoquete,Flexibilidad,4,55,66,44,44,56,85
+428,Lopunny,Pokémon Conejo,Normal,,Gran Encanto,Zoquete,Flexibilidad,4,65,76,84,54,96,105
+429,Mismagius,Pokémon Mágico,Fantasma,,Levitación,,,4,60,60,60,105,105,105
+430,Honchkrow,Pokémon Gran Jefe,Siniestro,Volador,Insomnio,Afortunado,Autoestima,4,100,125,52,105,52,71
+431,Glameow,Pokémon Gastuto,Normal,,Flexibilidad,Ritmo Propio,Vista Lince,4,49,55,42,42,37,85
+432,Purugly,Pokémon Tigre Gato,Normal,,Sebo,Ritmo Propio,Competitivo,4,71,82,64,64,59,112
+433,Chingling,Pokémon Campana,Psíquico,,Levitación,,,4,45,30,50,65,50,45
+434,Stunky,Pokémon Mofeta,Veneno,Siniestro,Hedor,Detonación,Vista Lince,4,63,63,47,41,41,74
+435,Skuntank,Pokémon Mofeta,Veneno,Siniestro,Hedor,Detonación,Vista Lince,4,103,93,67,71,61,84
+436,Bronzor,Pokémon Bronce,Acero,Psíquico,Levitación,Ignífugo,Metal Pesado,4,57,24,86,24,86,23
+437,Bronzong,Pokémon Campana Bronce,Acero,Psíquico,Levitación,Ignífugo,Metal Pesado,4,67,89,116,79,116,33
+438,Bonsly,Pokémon Bonsái,Roca,,Robustez,Cabeza Roca,Cobardía,4,50,80,95,10,45,10
+439,Mime Jr.,Pokémon Mimo,Psíquico,Hada,Insonorizar,Filtro,Experto,4,20,25,45,70,90,60
+440,Happiny,Pokémon Casita,Normal,,Cura Natural,Dicha,Compiescolta,4,100,5,5,15,65,30
+441,Chatot,Pokémon Corchea,Normal,Volador,Vista Lince,Tumbos,Sacapecho,4,76,65,45,92,42,91
+442,Spiritomb,Pokémon Prohibido,Fantasma,Siniestro,Presión,,Allanamiento,4,50,92,108,92,108,35
+443,Gible,Pokémon Terrascualo,Dragón,Tierra,Velo Arena,,Piel Tosca,4,58,70,45,40,45,42
+444,Gabite,Pokémon Cueva,Dragón,Tierra,Velo Arena,,Piel Tosca,4,68,90,65,50,55,82
+445,Garchomp,Pokémon Mach,Dragón,Tierra,Velo Arena,,Piel Tosca,4,108,130,95,80,85,102
+446,Munchlax,Pokémon Comilón,Normal,,Recogida,Sebo,Gula,4,135,85,40,40,85,5
+447,Riolu,Pokémon Emanación,Lucha,,Impasible,Fuerza Mental,Bromista,4,40,70,40,35,40,60
+448,Lucario,Pokémon Aura,Lucha,Acero,Impasible,Fuerza Mental,Justiciero,4,70,110,70,115,70,90
+449,Hippopotas,Pokémon Hipo,Tierra,,Chorro Arena,,Poder Arena,4,68,72,78,38,42,32
+450,Hippowdon,Pokémon Peso Pesado,Tierra,,Chorro Arena,,Poder Arena,4,108,112,118,68,72,47
+451,Skorupi,Pokémon Escorpión,Veneno,Bicho,Armadura Batalla,Francotirador,Vista Lince,4,40,50,90,30,55,65
+452,Drapion,Pokémon Escorpiogro,Veneno,Siniestro,Armadura Batalla,Francotirador,Vista Lince,4,70,90,110,60,75,95
+453,Croagunk,Pokémon Boca Tóxica,Veneno,Lucha,Anticipación,Piel Seca,Toque Tóxico,4,48,61,40,61,40,50
+454,Toxicroak,Pokémon Boca Tóxica,Veneno,Lucha,Anticipación,Piel Seca,Toque Tóxico,4,83,106,65,86,65,85
+455,Carnivine,Pokémon Caza Bichos,Planta,,Levitación,,,4,74,100,72,90,72,46
+456,Finneon,Pokémon Pez Ala,Agua,,Nado Rápido,Colector,Velo Agua,4,49,49,56,49,61,66
+457,Lumineon,Pokémon Neón,Agua,,Nado Rápido,Colector,Velo Agua,4,69,69,76,69,86,91
+458,Mantyke,Pokémon Milano,Agua,Volador,Nado Rápido,Absorbe Agua,Velo Agua,4,45,20,50,60,120,50
+459,Snover,Pokémon Árbol Nieve,Planta,Hielo,Nevada,,Insonorizar,4,60,62,50,62,60,40
+460,Abomasnow,Pokémon Árbol Nieve,Planta,Hielo,Nevada,,Insonorizar,4,90,92,75,92,85,60
+461,Weavile,Pokémon Garra Filo,Siniestro,Hielo,Presión,,Hurto,4,70,120,65,45,85,125
+462,Magnezone,Pokémon Magnético,Eléctrico,Acero,Imán,Robustez,Cálculo Final,4,70,70,115,130,90,60
+463,Lickilicky,Pokémon Lametazo,Normal,,Ritmo Propio,Despiste,Aclimatación,4,110,85,95,80,95,50
+464,Rhyperior,Pokémon Taladro,Tierra,Roca,Pararrayos,Roca Sólida,Audaz,4,115,140,130,55,55,40
+465,Tangrowth,Pokémon Enredadera,Planta,,Clorofila,Defensa Hoja,Regeneración,4,100,100,125,110,50,50
+466,Electivire,Pokémon Rayo,Eléctrico,,Electromotor,,Espíritu Vital,4,75,123,67,95,85,95
+467,Magmortar,Pokémon Explosión,Fuego,,Cuerpo Llama,,Espíritu Vital,4,75,95,67,125,95,83
+468,Togekiss,Pokémon Festejo,Hada,Volador,Entusiasmo,Dicha,Afortunado,4,85,50,95,120,115,80
+469,Yanmega,Pokémon Libélula,Bicho,Volador,Impulso,Cromolente,Cacheo,4,86,76,86,116,56,95
+470,Leafeon,Pokémon Verdor,Planta,,Defensa Hoja,,Clorofila,4,65,110,130,60,65,95
+471,Glaceon,Pokémon Nieve Fresca,Hielo,,Manto Níveo,,Gélido,4,65,60,110,130,95,65
+472,Gliscor,Pokémon Colmicorpio,Tierra,Volador,Corte Fuerte,Velo Arena,Antídoto,4,75,95,125,45,75,95
+473,Mamoswine,Pokémon Doscolmillos,Hielo,Tierra,Despiste,Manto Níveo,Sebo,4,110,130,80,70,60,80
+474,Porygon-Z,Pokémon Virtual,Normal,,Adaptable,Descarga,Cálculo Final,4,85,80,70,135,75,90
+475,Gallade,Pokémon Cuchilla,Psíquico,Lucha,Impasible,Cortante,Justiciero,4,68,125,65,65,115,80
+476,Probopass,Pokémon Brújula,Roca,Acero,Robustez,Imán,Poder Arena,4,60,55,145,75,150,40
+477,Dusknoir,Pokémon Grilletes,Fantasma,,Presión,,Cacheo,4,45,100,135,65,135,45
+478,Froslass,Pokémon Tierra Fría,Hielo,Fantasma,Manto Níveo,,Cuerpo Maldito,4,70,80,70,80,70,110
+479,Rotom,Pokémon Plasma,Eléctrico,Fantasma,Levitación,,,4,50,50,77,95,77,91
+480,Uxie,Pokémon Sabiduría,Psíquico,,Levitación,,,4,75,75,130,75,130,95
+481,Mesprit,Pokémon Sensorio,Psíquico,,Levitación,,,4,80,105,105,105,105,80
+482,Azelf,Pokémon Voluntad,Psíquico,,Levitación,,,4,75,125,70,125,70,115
+483,Dialga,Pokémon Temporal,Acero,Dragón,Presión,,Telepatía,4,100,120,120,150,100,90
+484,Palkia,Pokémon Espacial,Agua,Dragón,Presión,,Telepatía,4,90,120,100,150,120,100
+485,Heatran,Pokémon Domo Lava,Fuego,Acero,Absorbe Fuego,,Cuerpo Llama,4,91,90,106,130,106,77
+486,Regigigas,Pokémon Colosal,Normal,,Inicio Lento,,,4,110,160,110,80,110,100
+487,Giratina,Pokémon Renegado,Fantasma,Dragón,Presión,,Telepatía,4,150,100,120,100,120,90
+488,Cresselia,Pokémon Lunar,Psíquico,,Levitación,,,4,120,70,110,75,120,85
+489,Phione,Pokémon Marino,Agua,,Hidratación,,,4,80,80,80,80,80,80
+490,Manaphy,Pokémon Náutico,Agua,,Hidratación,,,4,100,100,100,100,100,100
+491,Darkrai,Pokémon Oscuridad,Siniestro,,Mal Sueño,,,4,70,90,90,135,90,125
+492,Shaymin,Pokémon Gratitud,Planta,,Cura Natural,,,4,100,100,100,100,100,100
+493,Arceus,Pokémon Alfa,Normal,,Multitipo,,,4,120,120,120,120,120,120
+494,Victini,Pokémon Victoria,Psíquico,Fuego,Tinovictoria,,,5,100,100,100,100,100,100
+495,Snivy,Pokémon Serp. Hierba,Planta,,Espesura,,Respondón,5,45,45,55,45,55,63
+496,Servine,Pokémon Serp. Hierba,Planta,,Espesura,,Respondón,5,60,60,75,60,75,83
+497,Serperior,Pokémon Realeza,Planta,,Espesura,,Respondón,5,75,75,95,75,95,113
+498,Tepig,Pokémon Cerdo Fuego,Fuego,,Mar Llamas,,Sebo,5,65,63,45,45,45,45
+499,Pignite,Pokémon Cerdo Fuego,Fuego,Lucha,Mar Llamas,,Sebo,5,90,93,55,70,55,55
+500,Emboar,Pokémon Cerdo Ígneo,Fuego,Lucha,Mar Llamas,,Audaz,5,110,123,65,100,65,65
+501,Oshawott,Pokémon Nutria,Agua,,Torrente,,Caparazón,5,55,55,45,63,45,45
+502,Dewott,Pokémon Superación,Agua,,Torrente,,Caparazón,5,75,75,60,83,60,60
+503,Samurott,Pokémon Majestuoso,Agua,,Torrente,,Caparazón,5,95,100,85,108,70,70
+504,Patrat,Pokémon Explorador,Normal,,Fuga,Vista Lince,Cálculo Final,5,45,55,39,35,39,42
+505,Watchog,Pokémon Alerta,Normal,,Iluminación,Vista Lince,Cálculo Final,5,60,85,69,60,69,77
+506,Lillipup,Pokémon Perrito,Normal,,Espíritu Vital,Recogida,Fuga,5,45,60,45,25,45,55
+507,Herdier,Pokémon Leal,Normal,,Intimidación,Ímpetu Arena,Intrépido,5,65,80,65,35,65,60
+508,Stoutland,Pokémon Magnánimo,Normal,,Intimidación,Ímpetu Arena,Intrépido,5,85,110,90,45,90,80
+509,Purrloin,Pokémon Malicioso,Siniestro,,Flexibilidad,Liviano,Bromista,5,41,50,37,50,37,66
+510,Liepard,Pokémon Calculador,Siniestro,,Flexibilidad,Liviano,Bromista,5,64,88,50,88,50,106
+511,Pansage,Pokémon Mono Hierba,Planta,,Gula,,Espesura,5,50,53,48,53,48,64
+512,Simisage,Pokémon Mono Pincho,Planta,,Gula,,Espesura,5,75,98,63,98,63,101
+513,Pansear,Pokémon Ardiente,Fuego,,Gula,,Mar Llamas,5,50,53,48,53,48,64
+514,Simisear,Pokémon Lumbre,Fuego,,Gula,,Mar Llamas,5,75,98,63,98,63,101
+515,Panpour,Pokémon Salpicadura,Agua,,Gula,,Torrente,5,50,53,48,53,48,64
+516,Simipour,Pokémon Drenaje,Agua,,Gula,,Torrente,5,75,98,63,98,63,101
+517,Munna,Pokémon Comesueños,Psíquico,,Alerta,Sincronía,Telepatía,5,76,25,45,67,55,24
+518,Musharna,Pokémon Duermevela,Psíquico,,Alerta,Sincronía,Telepatía,5,116,55,85,107,95,29
+519,Pidove,Pokémon Pichón,Normal,Volador,Sacapecho,Afortunado,Rivalidad,5,50,55,50,36,30,43
+520,Tranquill,Pokémon Torcaz,Normal,Volador,Sacapecho,Afortunado,Rivalidad,5,62,77,62,50,42,65
+521,Unfezant,Pokémon Altanero,Normal,Volador,Sacapecho,Afortunado,Rivalidad,5,80,115,80,65,55,93
+522,Blitzle,Pokémon Electrizado,Eléctrico,,Pararrayos,Electromotor,Herbívoro,5,45,60,32,50,32,76
+523,Zebstrika,Pokémon Rayo,Eléctrico,,Pararrayos,Electromotor,Herbívoro,5,75,100,63,80,63,116
+524,Roggenrola,Pokémon Manto,Roca,,Robustez,Armadura Frágil,Poder Arena,5,55,75,85,25,25,15
+525,Boldore,Pokémon Mineral,Roca,,Robustez,Armadura Frágil,Poder Arena,5,70,105,105,50,40,20
+526,Gigalith,Pokémon Presurizado,Roca,,Robustez,Chorro Arena,Poder Arena,5,85,135,130,60,80,25
+527,Woobat,Pokémon Murciélago,Psíquico,Volador,Ignorante,Zoquete,Simple,5,65,45,43,55,43,72
+528,Swoobat,Pokémon Galante,Psíquico,Volador,Ignorante,Zoquete,Simple,5,67,57,55,77,55,114
+529,Drilbur,Pokémon Topo,Tierra,,Ímpetu Arena,Poder Arena,Rompemoldes,5,60,85,40,30,45,68
+530,Excadrill,Pokémon Subterráneo,Tierra,Acero,Ímpetu Arena,Poder Arena,Rompemoldes,5,110,135,60,50,65,88
+531,Audino,Pokémon Escucha,Normal,,Alma Cura,Regeneración,Zoquete,5,103,60,86,60,86,50
+532,Timburr,Pokémon Musculoso,Lucha,,Agallas,Potencia Bruta,Puño Férreo,5,75,80,55,25,35,35
+533,Gurdurr,Pokémon Musculoso,Lucha,,Agallas,Potencia Bruta,Puño Férreo,5,85,105,85,40,50,40
+534,Conkeldurr,Pokémon Musculoso,Lucha,,Agallas,Potencia Bruta,Puño Férreo,5,105,140,95,55,65,45
+535,Tympole,Pokémon Renacuajo,Agua,,Nado Rápido,Hidratación,Absorbe Agua,5,50,50,40,50,40,64
+536,Palpitoad,Pokémon Vibrante,Agua,Tierra,Nado Rápido,Hidratación,Absorbe Agua,5,75,65,55,65,55,69
+537,Seismitoad,Pokémon Vibrante,Agua,Tierra,Nado Rápido,Toque Tóxico,Absorbe Agua,5,105,95,75,85,75,74
+538,Throh,Pokémon Judo,Lucha,,Agallas,Fuerza Mental,Rompemoldes,5,120,100,85,30,85,45
+539,Sawk,Pokémon Kárate,Lucha,,Robustez,Fuerza Mental,Rompemoldes,5,75,125,75,30,75,85
+540,Sewaddle,Pokémon Sastre,Bicho,Planta,Enjambre,Clorofila,Funda,5,45,53,70,40,60,42
+541,Swadloon,Pokémon Arropado,Bicho,Planta,Defensa Hoja,Clorofila,Funda,5,55,63,90,50,80,42
+542,Leavanny,Pokémon Cuidador,Bicho,Planta,Enjambre,Clorofila,Funda,5,75,103,80,70,80,92
+543,Venipede,Pokémon Ciempiés,Bicho,Veneno,Punto Tóxico,Enjambre,Impulso,5,30,45,59,30,39,57
+544,Whirlipede,Pokémon Pupaciempiés,Bicho,Veneno,Punto Tóxico,Enjambre,Impulso,5,40,55,99,40,79,47
+545,Scolipede,Pokémon Megaciempiés,Bicho,Veneno,Punto Tóxico,Enjambre,Impulso,5,60,100,89,55,69,112
+546,Cottonee,Pokémon Bolalgodón,Planta,Hada,Bromista,Allanamiento,Clorofila,5,40,27,60,37,50,66
+547,Whimsicott,Pokémon Vuelalviento,Planta,Hada,Bromista,Allanamiento,Clorofila,5,60,67,85,77,75,116
+548,Petilil,Pokémon Bulbo,Planta,,Clorofila,Ritmo Propio,Defensa Hoja,5,45,35,50,70,50,30
+549,Lilligant,Pokémon Adornofloral,Planta,,Clorofila,Ritmo Propio,Defensa Hoja,5,70,60,75,110,75,90
+550,Basculin,Pokémon Violento,Agua,,Audaz,Adaptable,Rompemoldes,5,70,92,65,80,55,98
+551,Sandile,Pokémon Desierdrilo,Tierra,Siniestro,Intimidación,Autoestima,Irascible,5,50,72,35,35,35,65
+552,Krokorok,Pokémon Desierdrilo,Tierra,Siniestro,Intimidación,Autoestima,Irascible,5,60,82,45,45,45,74
+553,Krookodile,Pokémon Amenazador,Tierra,Siniestro,Intimidación,Autoestima,Irascible,5,95,117,80,65,70,92
+554,Darumaka,Pokémon Daruma,Fuego,,Entusiasmo,,Fuerza Mental,5,70,90,45,15,45,50
+555,Darmanitan,Pokémon Candente,Fuego,,Potencia Bruta,,Modo Daruma,5,105,140,55,30,55,95
+556,Maractus,Pokémon Cactus,Planta,,Absorbe Agua,Clorofila,Colector,5,75,86,67,106,67,60
+557,Dwebble,Pokémon Casapiedra,Bicho,Roca,Robustez,Caparazón,Armadura Frágil,5,50,65,85,35,35,55
+558,Crustle,Pokémon Casarroca,Bicho,Roca,Robustez,Caparazón,Armadura Frágil,5,70,105,125,65,75,45
+559,Scraggy,Pokémon Mudapiel,Siniestro,Lucha,Mudar,Autoestima,Intimidación,5,50,75,70,35,70,48
+560,Scrafty,Pokémon Gamberro,Siniestro,Lucha,Mudar,Autoestima,Intimidación,5,65,90,115,45,115,58
+561,Sigilyph,Pokémon Pseudopájaro,Psíquico,Volador,Piel Milagro,Muro Mágico,Cromolente,5,72,58,80,103,80,97
+562,Yamask,Pokémon Espíritu,Fantasma,,Momia,,,5,38,30,85,55,65,30
+563,Cofagrigus,Pokémon Sepultura,Fantasma,,Momia,,,5,58,50,145,95,105,30
+564,Tirtouga,Pokémon Pretortuga,Agua,Roca,Roca Sólida,Robustez,Nado Rápido,5,54,78,103,53,45,22
+565,Carracosta,Pokémon Pretortuga,Agua,Roca,Roca Sólida,Robustez,Nado Rápido,5,74,108,133,83,65,32
+566,Archen,Pokémon Protopájaro,Roca,Volador,Flaqueza,,,5,55,112,45,74,45,70
+567,Archeops,Pokémon Protopájaro,Roca,Volador,Flaqueza,,,5,75,140,65,112,65,110
+568,Trubbish,Pokémon Bolsa Basura,Veneno,,Hedor,Viscosidad,Detonación,5,50,50,62,40,62,65
+569,Garbodor,Pokémon Vertedero,Veneno,,Hedor,Armadura Frágil,Detonación,5,80,95,82,60,82,75
+570,Zorua,Pokémon Zorro Pillo,Siniestro,,Ilusión,,,5,40,65,40,80,40,65
+571,Zoroark,Pokémon Disfrazorro,Siniestro,,Ilusión,,,5,60,105,60,120,60,105
+572,Minccino,Pokémon Chinchilla,Normal,,Gran Encanto,Experto,Encadenado,5,55,50,40,40,40,75
+573,Cinccino,Pokémon Estola,Normal,,Gran Encanto,Experto,Encadenado,5,75,95,60,65,60,115
+574,Gothita,Pokémon Inquisitivo,Psíquico,,Cacheo,Tenacidad,Sombra Trampa,5,45,30,50,55,65,45
+575,Gothorita,Pokémon Manipulador,Psíquico,,Cacheo,Tenacidad,Sombra Trampa,5,60,45,70,75,85,55
+576,Gothitelle,Pokémon Astro,Psíquico,,Cacheo,Tenacidad,Sombra Trampa,5,70,55,95,95,110,65
+577,Solosis,Pokémon Célula,Psíquico,,Funda,Muro Mágico,Regeneración,5,45,30,40,105,50,20
+578,Duosion,Pokémon Mitosis,Psíquico,,Funda,Muro Mágico,Regeneración,5,65,40,50,125,60,30
+579,Reuniclus,Pokémon Ampliación,Psíquico,,Funda,Muro Mágico,Regeneración,5,110,65,75,125,85,30
+580,Ducklett,Pokémon Ave Agua,Agua,Volador,Vista Lince,Sacapecho,Hidratación,5,62,44,50,44,50,55
+581,Swanna,Pokémon Cisne,Agua,Volador,Vista Lince,Sacapecho,Hidratación,5,75,87,63,87,63,98
+582,Vanillite,Pokémon Nieve Fresca,Hielo,,Gélido,Manto Níveo,Armadura Frágil,5,36,50,50,65,60,44
+583,Vanillish,Pokémon Nieve Helada,Hielo,,Gélido,Manto Níveo,Armadura Frágil,5,51,65,65,80,75,59
+584,Vanilluxe,Pokémon Nieve Gélida,Hielo,,Gélido,Nevada,Armadura Frágil,5,71,95,85,110,95,79
+585,Deerling,Pokémon Estacional,Normal,Planta,Clorofila,Herbívoro,Dicha,5,60,60,50,40,50,75
+586,Sawsbuck,Pokémon Estacional,Normal,Planta,Clorofila,Herbívoro,Dicha,5,80,100,70,60,70,95
+587,Emolga,Pokémon Vuelardilla,Eléctrico,Volador,Electricidad Estática,,Electromotor,5,55,75,60,75,60,103
+588,Karrablast,Pokémon Bocado,Bicho,,Enjambre,Mudar,Indefenso,5,50,75,45,40,45,60
+589,Escavalier,Pokémon Soldado,Bicho,Acero,Enjambre,Caparazón,Funda,5,70,135,105,60,105,20
+590,Foongus,Pokémon Hongo,Planta,Veneno,Efecto Espora,,Regeneración,5,69,55,45,55,55,15
+591,Amoonguss,Pokémon Hongo,Planta,Veneno,Efecto Espora,,Regeneración,5,114,85,70,85,80,30
+592,Frillish,Pokémon Ingrávido,Agua,Fantasma,Absorbe Agua,Cuerpo Maldito,Humedad,5,55,40,50,65,85,40
+593,Jellicent,Pokémon Ingrávido,Agua,Fantasma,Absorbe Agua,Cuerpo Maldito,Humedad,5,100,60,70,85,105,60
+594,Alomomola,Pokémon Socorrista,Agua,,Alma Cura,Hidratación,Regeneración,5,165,75,80,40,45,65
+595,Joltik,Pokémon Lapa,Bicho,Eléctrico,Ojo Compuesto,Nerviosismo,Enjambre,5,50,47,50,57,50,65
+596,Galvantula,Pokémon Electroaraña,Bicho,Eléctrico,Ojo Compuesto,Nerviosismo,Enjambre,5,70,77,60,97,60,108
+597,Ferroseed,Pokémon Fruto Espina,Planta,Acero,Punta Acero,,,5,44,50,91,24,86,10
+598,Ferrothorn,Pokémon Bola Espina,Planta,Acero,Punta Acero,,Anticipación,5,74,94,131,54,116,20
+599,Klink,Pokémon Engranaje,Acero,,Más,Menos,Cuerpo Puro,5,40,55,70,45,60,30
+600,Klang,Pokémon Engranaje,Acero,,Más,Menos,Cuerpo Puro,5,60,80,95,70,85,50
+601,Klinklang,Pokémon Engranaje,Acero,,Más,Menos,Cuerpo Puro,5,60,100,115,70,85,90
+602,Tynamo,Pokémon Electropez,Eléctrico,,Levitación,,,5,35,55,40,45,40,60
+603,Eelektrik,Pokémon Electropez,Eléctrico,,Levitación,,,5,65,85,70,75,70,40
+604,Eelektross,Pokémon Electropez,Eléctrico,,Levitación,,,5,85,115,80,105,80,50
+605,Elgyem,Pokémon Cerebro,Psíquico,,Telepatía,Sincronía,Cálculo Final,5,55,55,55,85,55,30
+606,Beheeyem,Pokémon Cerebro,Psíquico,,Telepatía,Sincronía,Cálculo Final,5,75,75,75,125,95,40
+607,Litwick,Pokémon Vela,Fantasma,Fuego,Absorbe Fuego,Cuerpo Llama,Allanamiento,5,50,30,55,65,55,20
+608,Lampent,Pokémon Farolillo,Fantasma,Fuego,Absorbe Fuego,Cuerpo Llama,Allanamiento,5,60,40,60,95,60,55
+609,Chandelure,Pokémon Señuelo,Fantasma,Fuego,Absorbe Fuego,Cuerpo Llama,Allanamiento,5,60,55,90,145,90,80
+610,Axew,Pokémon Colmillo,Dragón,,Rivalidad,Rompemoldes,Nerviosismo,5,46,87,60,30,40,57
+611,Fraxure,Pokémon Boca Hacha,Dragón,,Rivalidad,Rompemoldes,Nerviosismo,5,66,117,70,40,50,67
+612,Haxorus,Pokémon Boca Hacha,Dragón,,Rivalidad,Rompemoldes,Nerviosismo,5,76,147,90,60,70,97
+613,Cubchoo,Pokémon Congelación,Hielo,,Manto Níveo,Quitanieves,Cobardía,5,55,70,40,60,40,40
+614,Beartic,Pokémon Glaciación,Hielo,,Manto Níveo,Quitanieves,Nado Rápido,5,95,130,80,70,80,50
+615,Cryogonal,Pokémon Cristal,Hielo,,Levitación,,,5,80,50,50,95,135,105
+616,Shelmet,Pokémon Caracol,Bicho,,Hidratación,Caparazón,Funda,5,50,40,85,40,65,25
+617,Accelgor,Pokémon Sincaparazón,Bicho,,Hidratación,Viscosidad,Liviano,5,80,70,40,100,60,145
+618,Stunfisk,Pokémon Trampa,Tierra,Eléctrico,Electricidad Estática,Flexibilidad,Velo Arena,5,109,66,84,81,99,32
+619,Mienfoo,Pokémon Arte Marcial,Lucha,,Fuerza Mental,Regeneración,Audaz,5,45,85,50,55,50,65
+620,Mienshao,Pokémon Arte Marcial,Lucha,,Fuerza Mental,Regeneración,Audaz,5,65,125,60,95,60,105
+621,Druddigon,Pokémon Cueva,Dragón,,Piel Tosca,Potencia Bruta,Rompemoldes,5,77,120,90,60,90,48
+622,Golett,Pokémon Autómata,Tierra,Fantasma,Puño Férreo,Zoquete,Indefenso,5,59,74,50,35,50,35
+623,Golurk,Pokémon Autómata,Tierra,Fantasma,Puño Férreo,Zoquete,Indefenso,5,89,124,80,55,80,55
+624,Pawniard,Pokémon Tajo,Siniestro,Acero,Competitivo,Fuerza Mental,Presión,5,45,85,70,40,40,60
+625,Bisharp,Pokémon Filo,Siniestro,Acero,Competitivo,Fuerza Mental,Presión,5,65,125,100,60,70,70
+626,Bouffalant,Pokémon Torocabezazo,Normal,,Audaz,Herbívoro,Insonorizar,5,95,110,95,40,95,55
+627,Rufflet,Pokémon Aguilucho,Normal,Volador,Vista Lince,Potencia Bruta,Entusiasmo,5,70,83,50,37,50,60
+628,Braviary,Pokémon Aguerrido,Normal,Volador,Vista Lince,Potencia Bruta,Competitivo,5,100,123,75,57,75,80
+629,Vullaby,Pokémon Pañal,Siniestro,Volador,Sacapecho,Funda,Armadura Frágil,5,70,55,75,45,65,60
+630,Mandibuzz,Pokémon Buitre Hueso,Siniestro,Volador,Sacapecho,Funda,Armadura Frágil,5,110,65,105,55,95,80
+631,Heatmor,Pokémon Hormiguero,Fuego,,Gula,Absorbe Fuego,Humo Blanco,5,85,97,66,105,66,65
+632,Durant,Pokémon Hormigacero,Bicho,Acero,Enjambre,Entusiasmo,Ausente,5,58,109,112,48,48,109
+633,Deino,Pokémon Tosco,Siniestro,Dragón,Entusiasmo,,,5,52,65,50,45,50,38
+634,Zweilous,Pokémon Violento,Siniestro,Dragón,Entusiasmo,,,5,72,85,70,65,70,58
+635,Hydreigon,Pokémon Voraz,Siniestro,Dragón,Levitación,,,5,92,105,90,125,90,98
+636,Larvesta,Pokémon Antorcha,Bicho,Fuego,Cuerpo Llama,,Enjambre,5,55,85,55,50,55,60
+637,Volcarona,Pokémon Sol,Bicho,Fuego,Cuerpo Llama,,Enjambre,5,85,60,65,135,105,100
+638,Cobalion,Pokémon Tesón Acero,Acero,Lucha,Justiciero,,,5,91,90,129,90,72,108
+639,Terrakion,Pokémon Gruta,Roca,Lucha,Justiciero,,,5,91,129,90,72,90,108
+640,Virizion,Pokémon Prado,Planta,Lucha,Justiciero,,,5,91,90,72,90,129,108
+641,Tornadus,Pokémon Torbellino,Volador,,Bromista,,Competitivo,5,79,115,70,125,80,111
+642,Thundurus,Pokémon Centella,Eléctrico,Volador,Bromista,,Competitivo,5,79,115,70,125,80,111
+643,Reshiram,Pokémon Blanco Veraz,Dragón,Fuego,Turbollama,,,5,100,120,100,150,120,90
+644,Zekrom,Pokémon Negro Puro,Dragón,Eléctrico,Terravoltaje,,,5,100,150,120,120,100,90
+645,Landorus,Pokémon Fertilidad,Tierra,Volador,Poder Arena,,Potencia Bruta,5,89,125,90,115,80,101
+646,Kyurem,Pokémon Frontera,Dragón,Hielo,Presión,,,5,125,130,90,130,90,95
+647,Keldeo,Pokémon Potro,Agua,Lucha,Justiciero,,,5,91,72,90,129,90,108
+648,Meloetta,Pokémon Melodía,Normal,Psíquico,Dicha,,,5,100,77,77,128,128,90
+649,Genesect,Pokémon Paleozoico,Bicho,Acero,Descarga,,,5,71,120,95,120,95,99
+650,Chespin,Pokémon Erizo,Planta,,Espesura,,Antibalas,6,56,61,65,48,45,38
+651,Quilladin,Pokémon Corazaespín,Planta,,Espesura,,Antibalas,6,61,78,95,56,58,57
+652,Chesnaught,Pokémon Corazaespín,Planta,Lucha,Espesura,,Antibalas,6,88,107,122,74,75,64
+653,Fennekin,Pokémon Zorro,Fuego,,Mar Llamas,,Prestidigitador,6,40,45,40,62,60,60
+654,Braixen,Pokémon Zorro,Fuego,,Mar Llamas,,Prestidigitador,6,59,59,58,90,70,73
+655,Delphox,Pokémon Zorro,Fuego,Psíquico,Mar Llamas,,Prestidigitador,6,75,69,72,114,100,104
+656,Froakie,Pokémon Burburrana,Agua,,Torrente,,Mutatipo,6,41,56,40,62,44,71
+657,Frogadier,Pokémon Burburrana,Agua,,Torrente,,Mutatipo,6,54,63,52,83,56,97
+658,Greninja,Pokémon Ninja,Agua,Siniestro,Torrente,,Mutatipo,6,72,95,67,103,71,122
+659,Bunnelby,Pokémon Excavador,Normal,,Recogida,Carrillo,Potencia,6,38,36,38,32,36,57
+660,Diggersby,Pokémon Excavador,Normal,Tierra,Recogida,Carrillo,Potencia,6,85,56,77,50,77,78
+661,Fletchling,Pokémon Petirrojo,Normal,Volador,Sacapecho,,Alas Vendaval,6,45,50,43,40,38,62
+662,Fletchinder,Pokémon Lumbre,Fuego,Volador,Cuerpo Llama,,Alas Vendaval,6,62,73,55,56,52,84
+663,Talonflame,Pokémon Flamígero,Fuego,Volador,Cuerpo Llama,,Alas Vendaval,6,78,81,71,74,69,126
+664,Scatterbug,Pokémon Tiraescamas,Bicho,,Polvo Escudo,Ojo Compuesto,Compiescolta,6,38,35,40,27,25,35
+665,Spewpa,Pokémon Tiraescamas,Bicho,,Mudar,,Compiescolta,6,45,22,60,27,30,29
+666,Vivillon,Pokémon Escamaposa,Bicho,Volador,Polvo Escudo,Ojo Compuesto,Compiescolta,6,80,52,50,90,50,89
+667,Litleo,Pokémon Leoncito,Fuego,Normal,Rivalidad,Nerviosismo,Autoestima,6,62,50,58,73,54,72
+668,Pyroar,Pokémon Regio,Fuego,Normal,Rivalidad,Nerviosismo,Autoestima,6,86,68,72,109,66,106
+669,Flabébé,Pokémon Monoflor,Hada,,Velo Flor,,Simbiosis,6,44,38,39,61,79,42
+670,Floette,Pokémon Monoflor,Hada,,Velo Flor,,Simbiosis,6,54,45,47,75,98,52
+671,Florges,Pokémon Jardín,Hada,,Velo Flor,,Simbiosis,6,78,65,68,112,154,75
+672,Skiddo,Pokémon Montura,Planta,,Herbívoro,,Manto Frondoso,6,66,65,48,62,57,52
+673,Gogoat,Pokémon Montura,Planta,,Herbívoro,,Manto Frondoso,6,123,100,62,97,81,68
+674,Pancham,Pokémon Juguetón,Lucha,,Puño Férreo,Rompemoldes,Intrépido,6,67,82,62,46,48,43
+675,Pangoro,Pokémon Rostro Fiero,Lucha,Siniestro,Puño Férreo,Rompemoldes,Intrépido,6,95,124,78,69,71,58
+676,Furfrou,Pokémon Caniche,Normal,,Pelaje Recio,,,6,75,80,60,65,90,102
+677,Espurr,Pokémon Moderación,Psíquico,,Vista Lince,Allanamiento,Ritmo Propio,6,62,48,54,63,60,68
+678,Meowstic,Pokémon Autocontrol,Psíquico,,Vista Lince,Allanamiento,Bromista,6,74,48,76,83,81,104
+679,Honedge,Pokémon Tizona,Acero,Fantasma,Indefenso,,,6,45,80,100,35,37,28
+680,Doublade,Pokémon Tizona,Acero,Fantasma,Indefenso,,,6,59,110,150,45,49,35
+681,Aegislash,Pokémon Espada Real,Acero,Fantasma,Cambio Táctico,,,6,60,50,140,50,140,60
+682,Spritzee,Pokémon Aroma,Hada,,Alma Cura,,Velo Aroma,6,78,52,60,63,65,23
+683,Aromatisse,Pokémon Fragancia,Hada,,Alma Cura,,Velo Aroma,6,101,72,72,99,89,29
+684,Swirlix,Pokémon Chuchería,Hada,,Velo Dulce,,Liviano,6,62,48,66,59,57,49
+685,Slurpuff,Pokémon Nata,Hada,,Velo Dulce,,Liviano,6,82,80,86,85,75,72
+686,Inkay,Pokémon Rotación,Siniestro,Psíquico,Respondón,Ventosas,Allanamiento,6,53,54,53,37,46,45
+687,Malamar,Pokémon Revolución,Siniestro,Psíquico,Respondón,Ventosas,Allanamiento,6,86,92,88,68,75,73
+688,Binacle,Pokémon Dos Manos,Roca,Agua,Garra Dura,Francotirador,Hurto,6,42,52,67,39,56,50
+689,Barbaracle,Pokémon Combinación,Roca,Agua,Garra Dura,Francotirador,Hurto,6,72,105,115,54,86,68
+690,Skrelp,Pokémon Pseudoalga,Veneno,Agua,Punto Tóxico,Toque Tóxico,Adaptable,6,50,60,60,60,60,30
+691,Dragalge,Pokémon Pseudoalga,Veneno,Dragón,Punto Tóxico,Toque Tóxico,Adaptable,6,65,75,90,97,123,44
+692,Clauncher,Pokémon Proyectagua,Agua,,Megadisparador,,,6,50,53,62,58,63,44
+693,Clawitzer,Pokémon Lanzachorro,Agua,,Megadisparador,,,6,71,73,88,120,89,59
+694,Helioptile,Pokémon Generador,Eléctrico,Normal,Piel Seca,Velo Arena,Poder Solar,6,44,38,33,61,43,70
+695,Heliolisk,Pokémon Generador,Eléctrico,Normal,Piel Seca,Velo Arena,Poder Solar,6,62,55,52,109,94,109
+696,Tyrunt,Pokémon Heredero,Roca,Dragón,Mandíbula Fuerte,,Robustez,6,58,89,77,45,45,48
+697,Tyrantrum,Pokémon Tirano,Roca,Dragón,Mandíbula Fuerte,,Cabeza Roca,6,82,121,119,69,59,71
+698,Amaura,Pokémon Tundra,Roca,Hielo,Piel Helada,,Nevada,6,77,59,50,67,63,46
+699,Aurorus,Pokémon Tundra,Roca,Hielo,Piel Helada,,Nevada,6,123,77,72,99,92,58
+700,Sylveon,Pokémon Vínculo,Hada,,Gran Encanto,,Piel Feérica,6,95,65,65,110,130,60
+701,Hawlucha,Pokémon Lucha Libre,Lucha,Volador,Flexibilidad,Liviano,Rompemoldes,6,78,92,75,74,63,118
+702,Dedenne,Pokémon Antenas,Eléctrico,Hada,Carrillo,Recogida,Más,6,67,58,57,81,67,101
+703,Carbink,Pokémon Joya,Roca,Hada,Cuerpo Puro,,Robustez,6,50,50,150,50,150,50
+704,Goomy,Pokémon Molusco,Dragón,,Herbívoro,Hidratación,Baba,6,45,50,35,55,75,40
+705,Sliggoo,Pokémon Molusco,Dragón,,Herbívoro,Hidratación,Baba,6,68,75,53,83,113,60
+706,Goodra,Pokémon Dragón,Dragón,,Herbívoro,Hidratación,Baba,6,90,100,70,110,150,80
+707,Klefki,Pokémon Llavero,Acero,Hada,Bromista,,Prestidigitador,6,57,80,91,80,87,75
+708,Phantump,Pokémon Tocón,Fantasma,Planta,Cura Natural,Cacheo,Cosecha,6,43,70,48,50,60,38
+709,Trevenant,Pokémon Árbol Viejo,Fantasma,Planta,Cura Natural,Cacheo,Cosecha,6,85,110,76,65,82,56
+710,Pumpkaboo,Pokémon Calabaza,Fantasma,Planta,Recogida,Cacheo,Insomnio,6,49,66,70,44,55,51
+711,Gourgeist,Pokémon Calabaza,Fantasma,Planta,Recogida,Cacheo,Insomnio,6,65,90,122,58,75,84
+712,Bergmite,Pokémon Témpano,Hielo,,Ritmo Propio,Gélido,Robustez,6,55,69,85,32,35,28
+713,Avalugg,Pokémon Iceberg,Hielo,,Ritmo Propio,Gélido,Robustez,6,95,117,184,44,46,28
+714,Noibat,Pokémon Onda Sónica,Volador,Dragón,Cacheo,Allanamiento,Telepatía,6,40,30,35,45,40,55
+715,Noivern,Pokémon Onda Sónica,Volador,Dragón,Cacheo,Allanamiento,Telepatía,6,85,70,80,97,80,123
+716,Xerneas,Pokémon Creación,Hada,,Aura Feérica,,,6,126,131,95,131,98,99
+717,Yveltal,Pokémon Destrucción,Siniestro,Volador,Aura Oscura,,,6,126,131,95,131,98,99
+718,Zygarde,Pokémon Equilibrio,Dragón,Tierra,Rompeaura,,,6,108,100,121,81,95,95
+719,Diancie,Pokémon Joya,Roca,Hada,Cuerpo Puro,,,6,50,100,150,100,150,50
+720,Hoopa,Pokémon Travesura,Psíquico,Fantasma,Prestidigitador,,,6,80,110,60,150,130,70
+721,Volcanion,Pokémon Vapor,Fuego,Agua,Absorbe Agua,,,6,80,110,120,130,90,70
+722,Rowlet,Pokémon Pluma Hoja,Planta,Volador,Espesura,,Remoto,7,68,55,55,50,50,42
+723,Dartrix,Pokémon Pluma Filo,Planta,Volador,Espesura,,Remoto,7,78,75,75,70,70,52
+724,Decidueye,Pokémon Pluma Flecha,Planta,Fantasma,Espesura,,Remoto,7,78,107,75,100,100,70
+725,Litten,Pokémon Gato Fuego,Fuego,,Mar Llamas,,Intimidación,7,45,65,40,60,40,70
+726,Torracat,Pokémon Gato Fuego,Fuego,,Mar Llamas,,Intimidación,7,65,85,50,80,50,90
+727,Incineroar,Pokémon Rudo,Fuego,Siniestro,Mar Llamas,,Intimidación,7,95,115,90,80,90,60
+728,Popplio,Pokémon León Marino,Agua,,Torrente,,Voz Fluida,7,50,54,54,66,56,40
+729,Brionne,Pokémon Fama,Agua,,Torrente,,Voz Fluida,7,60,69,69,91,81,50
+730,Primarina,Pokémon Solista,Agua,Hada,Torrente,,Voz Fluida,7,80,74,74,126,116,60
+731,Pikipek,Pokémon Carpintero,Normal,Volador,Vista Lince,Encadenado,Recogida,7,35,75,30,30,30,65
+732,Trumbeak,Pokémon Trompeta,Normal,Volador,Vista Lince,Encadenado,Recogida,7,55,85,50,40,50,75
+733,Toucannon,Pokémon Cañón,Normal,Volador,Vista Lince,Encadenado,Potencia Bruta,7,80,120,75,75,75,60
+734,Yungoos,Pokémon Patrulla,Normal,,Vigilante,Mandíbula Fuerte,Adaptable,7,48,70,30,30,30,45
+735,Gumshoos,Pokémon Vigilante,Normal,,Vigilante,Mandíbula Fuerte,Adaptable,7,88,110,60,55,60,45
+736,Grubbin,Pokémon Pupa,Bicho,,Enjambre,,,7,47,62,45,55,45,46
+737,Charjabug,Pokémon Batería,Bicho,Eléctrico,Batería,,,7,57,82,95,55,75,36
+738,Vikavolt,Pokémon Escarabajo,Bicho,Eléctrico,Levitación,,,7,77,70,90,145,75,43
+739,Crabrawler,Pokémon Púgil,Lucha,,Corte Fuerte,Puño Férreo,Irascible,7,47,82,57,42,47,63
+740,Crabominable,Pokémon Cangrejopelo,Lucha,Hielo,Corte Fuerte,Puño Férreo,Irascible,7,97,132,77,62,67,43
+741,Oricorio,Pokémon Danza,Fuego,Volador,Pareja de Baile,,,7,75,70,70,98,70,93
+742,Cutiefly,Pokémon Mosca Abeja,Bicho,Hada,Recogemiel,Polvo Escudo,Velo Dulce,7,40,45,40,55,40,84
+743,Ribombee,Pokémon Mosca Abeja,Bicho,Hada,Recogemiel,Polvo Escudo,Velo Dulce,7,60,55,60,95,70,124
+744,Rockruff,Pokémon Perrito,Roca,,Vista Lince,Espíritu Vital,Impasible,7,45,65,40,30,40,60
+745,Lycanroc,Pokémon Lobo,Roca,,Vista Lince,Ímpetu Arena,Impasible,7,75,115,65,55,65,112
+746,Wishiwashi,Pokémon Pececillo,Agua,,Banco,,,7,45,20,20,25,25,40
+747,Mareanie,Pokémon Estrellatroz,Veneno,Agua,Ensañamiento,Flexibilidad,Regeneración,7,50,53,62,43,52,45
+748,Toxapex,Pokémon Estrellatroz,Veneno,Agua,Ensañamiento,Flexibilidad,Regeneración,7,50,63,152,53,142,35
+749,Mudbray,Pokémon Asno,Tierra,,Ritmo Propio,Firmeza,Fuerza Mental,7,70,100,70,45,55,45
+750,Mudsdale,Pokémon Caballo Tiro,Tierra,,Ritmo Propio,Firmeza,Fuerza Mental,7,100,125,100,55,85,35
+751,Dewpider,Pokémon Pompa,Agua,Bicho,Pompa,,Absorbe Agua,7,38,40,52,40,72,27
+752,Araquanid,Pokémon Pompa,Agua,Bicho,Pompa,,Absorbe Agua,7,68,70,92,50,132,42
+753,Fomantis,Pokémon Filo Hoja,Planta,,Defensa Hoja,,Respondón,7,40,55,35,50,35,35
+754,Lurantis,Pokémon Filo Flor,Planta,,Defensa Hoja,,Respondón,7,70,105,90,80,90,45
+755,Morelull,Pokémon Luminiscente,Planta,Hada,Iluminación,Efecto Espora,Cura Lluvia,7,40,35,55,65,75,15
+756,Shiinotic,Pokémon Luminiscente,Planta,Hada,Iluminación,Efecto Espora,Cura Lluvia,7,60,45,80,90,100,30
+757,Salandit,Pokémon Lagartoxina,Veneno,Fuego,Corrosión,,Despiste,7,48,44,40,71,40,77
+758,Salazzle,Pokémon Lagartoxina,Veneno,Fuego,Corrosión,,Despiste,7,68,64,60,111,60,117
+759,Stufful,Pokémon Rabieta,Normal,Lucha,Peluche,Zoquete,Gran Encanto,7,70,75,50,45,50,50
+760,Bewear,Pokémon Brazo Fuerte,Normal,Lucha,Peluche,Zoquete,Nerviosismo,7,120,125,80,55,60,60
+761,Bounsweet,Pokémon Fruto,Planta,,Defensa Hoja,Despiste,Velo Dulce,7,42,30,38,30,38,32
+762,Steenee,Pokémon Fruto,Planta,,Defensa Hoja,Despiste,Velo Dulce,7,52,40,48,40,48,62
+763,Tsareena,Pokémon Fruto,Planta,,Defensa Hoja,Regia Presencia,Velo Dulce,7,72,120,98,50,98,72
+764,Comfey,Pokémon Recogeflores,Hada,,Velo Flor,Primer Auxilio,Cura Natural,7,51,52,90,82,110,100
+765,Oranguru,Pokémon Sabio,Normal,Psíquico,Fuerza Mental,Telepatía,Simbiosis,7,90,60,80,90,110,60
+766,Passimian,Pokémon Cooperación,Lucha,,Receptor,,Competitivo,7,100,120,90,40,60,80
+767,Wimpod,Pokémon Huidizo,Bicho,Agua,Huida,,,7,25,35,40,20,30,80
+768,Golisopod,Pokémon Blindaje,Bicho,Agua,Retirada,,,7,75,125,140,60,90,40
+769,Sandygast,Pokémon Montearena,Fantasma,Tierra,Hidrorrefuerzo,,Velo Arena,7,55,55,80,70,45,15
+770,Palossand,Pokémon Castiarena,Fantasma,Tierra,Hidrorrefuerzo,,Velo Arena,7,85,75,110,100,75,35
+771,Pyukumuku,Pokémon Pepino Mar,Agua,,Revés,,Ignorante,7,55,60,130,30,130,5
+772,Código Cero,Pokémon Multigénico,Normal,,Armadura Batalla,,,7,95,95,95,95,95,59
+773,Silvally,Pokémon Multigénico,Normal,,Sistema Alfa,,,7,95,95,95,95,95,95
+774,Minior,Pokémon Meteoro,Roca,Volador,Escudo Limitado,,,7,60,60,100,60,100,60
+775,Komala,Pokémon Duermevela,Normal,,Letargo Perenne,,,7,65,115,65,75,95,65
+776,Turtonator,Pokémon Tortugabomba,Fuego,Dragón,Caparazón,,,7,60,78,135,91,85,36
+777,Togedemaru,Pokémon Bolita,Eléctrico,Acero,Punta Acero,Pararrayos,Robustez,7,65,98,63,40,73,96
+778,Mimikyu,Pokémon Disfraz,Fantasma,Hada,Disfraz,,,7,55,90,80,50,105,96
+779,Bruxish,Pokémon Rechinante,Agua,Psíquico,Cuerpo Vívido,Mandíbula Fuerte,Piel Milagro,7,68,105,70,70,70,92
+780,Drampa,Pokémon Sosiego,Normal,Dragón,Cólera,Herbívoro,Aclimatación,7,78,60,85,135,91,36
+781,Dhelmise,Pokémon Alga Ancla,Fantasma,Planta,Acero Templado,,,7,70,131,100,86,90,40
+782,Jangmo-o,Pokémon Escamas,Dragón,,Antibalas,Insonorizar,Funda,7,45,55,65,45,45,45
+783,Hakamo-o,Pokémon Escamas,Dragón,Lucha,Antibalas,Insonorizar,Funda,7,55,75,90,65,70,65
+784,Kommo-o,Pokémon Escamas,Dragón,Lucha,Antibalas,Insonorizar,Funda,7,75,110,125,100,105,85
+785,Tapu Koko,Pokémon Dios Nativo,Eléctrico,Hada,Electrogénesis,,Telepatía,7,70,115,85,95,75,130
+786,Tapu Lele,Pokémon Dios Nativo,Psíquico,Hada,Psicogénesis,,Telepatía,7,70,85,75,130,115,95
+787,Tapu Bulu,Pokémon Dios Nativo,Planta,Hada,Herbogénesis,,Telepatía,7,70,130,115,85,95,75
+788,Tapu Fini,Pokémon Dios Nativo,Agua,Hada,Nebulogénesis,,Telepatía,7,70,75,115,95,130,85
+789,Cosmog,Pokémon Nebulosa,Psíquico,,Ignorante,,,7,43,29,31,29,31,37
+790,Cosmoem,Pokémon Protostrella,Psíquico,,Robustez,,,7,43,29,131,29,131,37
+791,Solgaleo,Pokémon Corona Solar,Psíquico,Acero,Guardia Metálica,,,7,137,137,107,113,89,97
+792,Lunala,Pokémon Corona Lunar,Psíquico,Fantasma,Guardia Espectro,,,7,137,113,89,137,107,97
+793,Nihilego,Pokémon Parásito,Roca,Veneno,Ultraimpulso,,,7,109,53,47,127,131,103
+794,Buzzwole,Pokémon Hinchado,Bicho,Lucha,Ultraimpulso,,,7,107,139,139,53,53,79
+795,Pheromosa,Pokémon Elegancia,Bicho,Lucha,Ultraimpulso,,,7,71,137,37,137,37,151
+796,Xurkitree,Pokémon Luminaria,Eléctrico,,Ultraimpulso,,,7,83,89,71,173,71,83
+797,Celesteela,Pokémon Lanzamiento,Acero,Volador,Ultraimpulso,,,7,97,101,103,107,101,61
+798,Kartana,Pokémon Desenvaine,Planta,Acero,Ultraimpulso,,,7,59,181,131,59,31,109
+799,Guzzlord,Pokémon Tragaldabas,Siniestro,Dragón,Ultraimpulso,,,7,223,101,53,97,53,43
+800,Necrozma,Pokémon Prisma,Psíquico,,Armadura Prisma,,,7,97,107,101,127,89,79
+801,Magearna,Pokémon Artificial,Acero,Hada,Coránima,,,7,80,95,115,130,115,65
+802,Marshadow,Pokémon Morasombra,Lucha,Fantasma,Experto,,,7,90,125,80,90,90,125
+803,Poipole,Pokémon Pin Veneno,Veneno,,Ultraimpulso,,,7,67,73,67,73,67,73
+804,Naganadel,Pokémon Pin Veneno,Veneno,Dragón,Ultraimpulso,,,7,73,73,73,127,73,121
+805,Stakataka,Pokémon Muro,Roca,Acero,Ultraimpulso,,,7,61,131,211,53,101,13
+806,Blacephalon,Pokémon Pirotecnia,Fuego,Fantasma,Ultraimpulso,,,7,53,127,53,151,79,107
+807,Zeraora,Pokémon Fulgor,Eléctrico,,Absorbe Electricidad,,,7,88,112,75,102,80,143
+808,Meltan,Pokémon Tuerca,Acero,,Imán,,,7,46,65,65,55,35,34
+809,Melmetal,Pokémon Tuerca,Acero,,Puño Férreo,,,7,135,143,143,80,65,34
+810,Grookey,Pokémon Chimpancé,Planta,,Espesura,,Herbogénesis,8,50,65,50,40,40,65
+811,Thwackey,Pokémon Ritmo,Planta,,Espesura,,Herbogénesis,8,70,85,70,55,60,80
+812,Rillaboom,Pokémon Percusión,Planta,,Espesura,,Herbogénesis,8,100,125,90,60,70,85
+813,Scorbunny,Pokémon Conejo,Fuego,,Mar Llamas,,Líbero,8,50,71,40,40,40,69
+814,Raboot,Pokémon Conejo,Fuego,,Mar Llamas,,Líbero,8,65,86,60,55,60,94
+815,Cinderace,Pokémon Delantero,Fuego,,Mar Llamas,,Líbero,8,80,116,75,65,75,119
+816,Sobble,Pokémon Acuartija,Agua,,Torrente,,Francotirador,8,50,40,40,70,40,70
+817,Drizzile,Pokémon Acuartija,Agua,,Torrente,,Francotirador,8,65,60,55,95,55,90
+818,Inteleon,Pokémon Agente,Agua,,Torrente,,Francotirador,8,70,85,65,125,65,120
+819,Skwovet,Pokémon Abazón,Normal,,Carrillo,,Gula,8,70,55,55,35,35,25
+820,Greedent,Pokémon Avaricia,Normal,,Carrillo,,Gula,8,120,95,95,55,75,20
+821,Rookidee,Pokémon Pajarito,Volador,,Vista Lince,Nerviosismo,Sacapecho,8,38,47,35,33,35,57
+822,Corvisquire,Pokémon Cuervo,Volador,,Vista Lince,Nerviosismo,Sacapecho,8,68,67,55,43,55,77
+823,Corviknight,Pokémon Cuervo,Volador,Acero,Presión,Nerviosismo,Coraza Reflejo,8,98,87,105,53,85,67
+824,Blipbug,Pokémon Pupa,Bicho,,Enjambre,Ojo Compuesto,Telepatía,8,25,20,20,25,45,45
+825,Dottler,Pokémon Radomo,Bicho,Psíquico,Enjambre,Ojo Compuesto,Telepatía,8,50,35,80,50,90,30
+826,Orbeetle,Pokémon Siete Puntos,Bicho,Psíquico,Enjambre,Cacheo,Telepatía,8,60,45,110,80,120,90
+827,Nickit,Pokémon Zorro,Siniestro,,Fuga,Liviano,Vigilante,8,40,28,28,47,52,50
+828,Thievul,Pokémon Zorro,Siniestro,,Fuga,Liviano,Vigilante,8,70,58,58,87,92,90
+829,Gossifleur,Pokémon Adornofloral,Planta,,Pelusa,Regeneración,Efecto Espora,8,40,40,60,40,60,10
+830,Eldegoss,Pokémon Adornalgodón,Planta,,Pelusa,Regeneración,Efecto Espora,8,60,50,90,80,120,60
+831,Wooloo,Pokémon Oveja,Normal,,Peluche,Fuga,Antibalas,8,42,40,55,40,45,48
+832,Dubwool,Pokémon Oveja,Normal,,Peluche,Impasible,Antibalas,8,72,80,100,60,90,88
+833,Chewtle,Pokémon Mordedura,Agua,,Mandíbula Fuerte,Caparazón,Nado Rápido,8,50,64,50,38,38,44
+834,Drednaw,Pokémon Mordisco,Agua,Roca,Mandíbula Fuerte,Caparazón,Nado Rápido,8,90,115,90,48,68,74
+835,Yamper,Pokémon Perrito,Eléctrico,,Recogebolas,,Cobardía,8,59,45,50,40,50,26
+836,Boltund,Pokémon Perro,Eléctrico,,Mandíbula Fuerte,,Tenacidad,8,69,90,60,90,60,121
+837,Rolycoly,Pokémon Carbón,Roca,,Combustible,Ignífugo,Absorbe Fuego,8,30,40,50,40,50,30
+838,Carkol,Pokémon Carbón,Roca,Fuego,Combustible,Cuerpo Llama,Absorbe Fuego,8,80,60,90,60,70,50
+839,Coalossal,Pokémon Carbón,Roca,Fuego,Combustible,Cuerpo Llama,Absorbe Fuego,8,110,80,120,80,90,30
+840,Applin,Pokémon Manzanido,Planta,Dragón,Maduración,Gula,Antibalas,8,40,40,80,40,40,20
+841,Flapple,Pokémon Manzanala,Planta,Dragón,Maduración,Gula,Entusiasmo,8,70,110,80,95,60,70
+842,Appletun,Pokémon Manzanéctar,Planta,Dragón,Maduración,Gula,Sebo,8,110,85,80,100,80,30
+843,Silicobra,Pokémon Serp. Arena,Tierra,,Expulsarena,Mudar,Velo Arena,8,52,57,75,35,50,46
+844,Sandaconda,Pokémon Serp. Arena,Tierra,,Expulsarena,Mudar,Velo Arena,8,72,107,125,65,70,71
+845,Cramorant,Pokémon Tragón,Volador,Agua,Tragamisil,,,8,70,85,55,85,95,85
+846,Arrokuda,Pokémon Arremetida,Agua,,Nado Rápido,,Hélice Caudal,8,41,63,40,40,30,66
+847,Barraskewda,Pokémon Ensarta,Agua,,Nado Rápido,,Hélice Caudal,8,61,123,60,60,50,136
+848,Toxel,Pokémon Retoño,Eléctrico,Veneno,Cobardía,Electricidad Estática,Zoquete,8,40,38,35,54,35,40
+849,Toxtricity,Pokémon Punki,Eléctrico,Veneno,Punk Rock,Más,Experto,8,75,98,70,114,70,75
+850,Sizzlipede,Pokémon Radiador,Fuego,Bicho,Absorbe Fuego,Humo Blanco,Cuerpo Llama,8,50,65,45,50,50,45
+851,Centiskorch,Pokémon Radiador,Fuego,Bicho,Absorbe Fuego,Humo Blanco,Cuerpo Llama,8,100,115,65,90,90,65
+852,Clobbopus,Pokémon Malcriado,Lucha,,Flexibilidad,,Experto,8,50,68,60,50,50,32
+853,Grapploct,Pokémon Jiu-Jitsu,Lucha,,Flexibilidad,,Experto,8,80,118,90,70,80,42
+854,Sinistea,Pokémon Té,Fantasma,,Armadura Frágil,,Cuerpo Maldito,8,40,45,45,74,54,50
+855,Polteageist,Pokémon Té,Fantasma,,Armadura Frágil,,Cuerpo Maldito,8,60,65,65,134,114,70
+856,Hatenna,Pokémon Calma,Psíquico,,Alma Cura,Anticipación,Espejo Mágico,8,42,30,45,56,53,39
+857,Hattrem,Pokémon Serenidad,Psíquico,,Alma Cura,Anticipación,Espejo Mágico,8,57,40,65,86,73,49
+858,Hatterene,Pokémon Silencio,Psíquico,Hada,Alma Cura,Anticipación,Espejo Mágico,8,57,90,95,136,103,29
+859,Impidimp,Pokémon Astuto,Siniestro,Hada,Bromista,Cacheo,Hurto,8,45,45,30,55,40,50
+860,Morgrem,Pokémon Malicioso,Siniestro,Hada,Bromista,Cacheo,Hurto,8,65,60,45,75,55,70
+861,Grimmsnarl,Pokémon Voluminoso,Siniestro,Hada,Bromista,Cacheo,Hurto,8,95,120,65,95,75,60
+862,Obstagoon,Pokémon Bloqueador,Siniestro,Normal,Audaz,Agallas,Competitivo,8,93,90,101,60,81,95
+863,Perrserker,Pokémon Vikingo,Acero,,Armadura Batalla,Garra Dura,Alma Acerada,8,70,110,100,50,60,50
+864,Cursola,Pokémon Coral,Fantasma,,Armadura Frágil,,Cuerpo Mortal,8,60,95,50,145,130,30
+865,Sirfetch’d,Pokémon Pato Salvaje,Lucha,,Impasible,,Intrépido,8,62,135,95,68,82,65
+866,Mr. Rime,Pokémon Cómico,Hielo,Psíquico,Tumbos,Antibarrera,Gélido,8,80,85,75,110,100,70
+867,Runerigus,Pokémon Resquemor,Tierra,Fantasma,Alma Errante,,,8,58,95,145,50,105,30
+868,Milcery,Pokémon Nata,Hada,,Velo Dulce,,Velo Aroma,8,45,40,40,50,61,34
+869,Alcremie,Pokémon Nata,Hada,,Velo Dulce,,Velo Aroma,8,65,60,75,110,121,64
+870,Falinks,Pokémon Formación,Lucha,,Armadura Batalla,,Competitivo,8,65,100,100,70,60,75
+871,Pincurchin,Pokémon Erizo de Mar,Eléctrico,,Pararrayos,,Electrogénesis,8,48,101,95,91,85,15
+872,Snom,Pokémon Gusano,Hielo,Bicho,Polvo Escudo,,Escama de Hielo,8,30,25,35,45,30,20
+873,Frosmoth,Pokémon Polillahielo,Hielo,Bicho,Polvo Escudo,,Escama de Hielo,8,70,65,60,125,90,65
+874,Stonjourner,Pokémon Megalito,Roca,,Fuente Energía,,,8,100,125,135,20,20,70
+875,Eiscue,Pokémon Pingüino,Hielo,,Cara de Hielo,,,8,75,80,110,65,90,50
+876,Indeedee,Pokémon Sensorio,Psíquico,Normal,Fuerza Mental,Sincronía,Psicogénesis,8,60,65,55,105,95,95
+877,Morpeko,Pokémon Dos Caras,Eléctrico,Siniestro,Mutapetito,,,8,58,95,58,70,58,97
+878,Cufant,Pokémon Broncefante,Acero,,Potencia Bruta,,Metal Pesado,8,72,80,49,40,49,40
+879,Copperajah,Pokémon Broncefante,Acero,,Potencia Bruta,,Metal Pesado,8,122,130,69,80,69,30
+880,Dracozolt,Pokémon Fósil,Eléctrico,Dragón,Absorbe Electricidad,Entusiasmo,Ímpetu Arena,8,90,100,90,80,70,75
+881,Arctozolt,Pokémon Fósil,Eléctrico,Hielo,Absorbe Electricidad,Electricidad Estática,Quitanieves,8,90,100,90,90,80,55
+882,Dracovish,Pokémon Fósil,Agua,Dragón,Absorbe Agua,Mandíbula Fuerte,Ímpetu Arena,8,90,90,100,70,80,75
+883,Arctovish,Pokémon Fósil,Agua,Hielo,Absorbe Agua,Gélido,Quitanieves,8,90,90,100,80,90,55
+884,Duraludon,Pokémon Aleación,Acero,Dragón,Metal Liviano,Metal Pesado,Acérrimo,8,70,95,115,120,50,85
+885,Dreepy,Pokémon Resentido,Dragón,Fantasma,Cuerpo Puro,Allanamiento,Cuerpo Maldito,8,28,60,30,40,30,82
+886,Drakloak,Pokémon Cuidador,Dragón,Fantasma,Cuerpo Puro,Allanamiento,Cuerpo Maldito,8,68,80,50,60,50,102
+887,Dragapult,Pokémon Furtivo,Dragón,Fantasma,Cuerpo Puro,Allanamiento,Cuerpo Maldito,8,88,120,75,100,75,142
+888,Zacian,Pokémon Guerrero,Hada,,Espada Indómita,,,8,92,120,115,80,115,138
+889,Zamazenta,Pokémon Guerrero,Lucha,,Escudo Recio,,,8,92,120,115,80,115,138
+890,Eternatus,Pokémon Gigantesco,Veneno,Dragón,Presión,,,8,140,85,95,145,95,130
+891,Kubfu,Pokémon Kung-fu,Lucha,,Fuerza Mental,,,8,60,90,60,53,50,72
+892,Urshifu,Pokémon Kung-fu,Lucha,Siniestro,Puño Invisible,,,8,100,130,100,63,60,97
+893,Zarude,Pokémon Simiestro,Siniestro,Planta,Defensa Hoja,,,8,105,120,105,70,95,105
+894,Regieleki,Pokémon Electrón,Eléctrico,,Transistor,,,8,80,100,50,100,50,200
+895,Regidrago,Pokémon Dragosfera,Dragón,,Mandíbula Dragón,,,8,200,100,50,100,50,80
+896,Glastrier,Pokémon Corcel Feroz,Hielo,,Relincho Blanco,,,8,100,145,130,65,110,30
+897,Spectrier,Pokémon Corcel Veloz,Fantasma,,Relincho Negro,,,8,100,65,60,145,80,130
+898,Calyrex,Pokémon Rey,Psíquico,Planta,Nerviosismo,,,8,100,80,80,80,80,80
+899,Wyrdeer,Pokémon Gran Cuerno,Normal,Psíquico,Intimidación,Cacheo,Herbívoro,8,103,105,72,105,75,65
+900,Kleavor,Pokémon Hacha,Bicho,Roca,Enjambre,Potencia Bruta,Cortante,8,70,135,95,45,70,85
+901,Ursaluna,Pokémon Turba,Tierra,Normal,Agallas,Antibalas,Nerviosismo,8,130,140,105,45,80,50
+902,Basculegion,Pokémon Gran Pez,Agua,Fantasma,Nado Rápido,Adaptable,Rompemoldes,8,120,112,65,80,75,78
+903,Sneasler,Pokémon Escalada,Lucha,Veneno,Presión,Liviano,Toque Tóxico,8,80,130,60,40,80,120
+904,Overqwil,Pokémon Espinoso,Siniestro,Veneno,Punto Tóxico,Nado Rápido,Intimidación,8,85,115,95,65,65,85
+905,Enamorus,Pokémon Amorodio,Hada,Volador,Gran Encanto,,Respondón,8,74,115,70,135,80,106
+906,Sprigatito,Pokémon Gato Planta,Planta,,Espesura,,Mutatipo,9,40,61,54,45,45,65
+907,Floragato,Pokémon Gato Planta,Planta,,Espesura,,Mutatipo,9,61,80,63,60,63,83
+908,Meowscarada,Pokémon Mago,Planta,Siniestro,Espesura,,Mutatipo,9,76,110,70,81,70,123
+909,Fuecoco,Pokémon Fuegodrilo,Fuego,,Mar Llamas,,Ignorante,9,67,45,59,63,40,36
+910,Crocalor,Pokémon Fuegodrilo,Fuego,,Mar Llamas,,Ignorante,9,81,55,78,90,58,49
+911,Skeledirge,Pokémon Cantante,Fuego,Fantasma,Mar Llamas,,Ignorante,9,104,75,100,110,75,66
+912,Quaxly,Pokémon Patito,Agua,,Torrente,,Autoestima,9,55,65,45,50,45,50
+913,Quaxwell,Pokémon Disciplinado,Agua,,Torrente,,Autoestima,9,70,85,65,65,60,65
+914,Quaquaval,Pokémon Bailarín,Agua,Lucha,Torrente,,Autoestima,9,85,120,80,85,75,85
+915,Lechonk,Pokémon Gorrino,Normal,,Velo Aroma,Gula,Sebo,9,54,45,40,35,45,35
+916,Oinkologne,Pokémon Gorrino,Normal,,Olor Persistente,Gula,Sebo,9,110,100,75,59,80,65
+917,Tarountula,Pokémon Ovillo,Bicho,,Insomnio,,Vigilante,9,35,41,45,29,40,20
+918,Spidops,Pokémon Trampa,Bicho,,Insomnio,,Vigilante,9,60,79,92,52,86,35
+919,Nymble,Pokémon Saltamontes,Bicho,,Enjambre,,Cromolente,9,33,46,40,21,25,45
+920,Lokix,Pokémon Saltamontes,Bicho,Siniestro,Enjambre,,Cromolente,9,71,102,78,52,55,92
+921,Pawmi,Pokémon Ratón,Eléctrico,,Electricidad Estática,Cura Natural,Puño Férreo,9,45,50,20,40,25,60
+922,Pawmo,Pokémon Ratón,Eléctrico,Lucha,Absorbe Electricidad,Cura Natural,Puño Férreo,9,60,75,40,50,40,85
+923,Pawmot,Pokémon Palmada,Eléctrico,Lucha,Absorbe Electricidad,Cura Natural,Puño Férreo,9,70,115,70,70,60,105
+924,Tandemaus,Pokémon Pareja,Normal,,Fuga,Recogida,Ritmo Propio,9,50,50,45,40,45,75
+925,Maushold,Pokémon Familia,Normal,,Compiescolta,Carrillo,Experto,9,74,75,70,65,75,111
+926,Fidough,Pokémon Perrito,Hada,,Ritmo Propio,,Zoquete,9,37,55,70,30,55,65
+927,Dachsbun,Pokémon Perro,Hada,,Cuerpo Horneado,,Velo Aroma,9,57,80,115,50,80,95
+928,Smoliv,Pokémon Aceituna,Planta,Normal,Madrugar,,Cosecha,9,41,35,45,58,51,30
+929,Dolliv,Pokémon Aceituna,Planta,Normal,Madrugar,,Cosecha,9,52,53,60,78,78,33
+930,Arboliva,Pokémon Aceituna,Planta,Normal,Disemillar,,Cosecha,9,78,69,90,125,109,39
+931,Squawkabilly,Pokémon Loro,Normal,Volador,Intimidación,Entusiasmo,Agallas,9,82,96,51,45,51,92
+932,Nacli,Pokémon Halita,Roca,,Sal Purificadora,Robustez,Cuerpo Puro,9,55,55,75,35,35,25
+933,Naclstack,Pokémon Halita,Roca,,Sal Purificadora,Robustez,Cuerpo Puro,9,60,60,100,35,65,35
+934,Garganacl,Pokémon Halita,Roca,,Sal Purificadora,Robustez,Cuerpo Puro,9,100,100,130,45,90,35
+935,Charcadet,Pokémon Piroescudero,Fuego,,Absorbe Fuego,,Cuerpo Llama,9,40,50,40,50,40,35
+936,Armarouge,Pokémon Piroguerrero,Fuego,Psíquico,Absorbe Fuego,,Armadura Frágil,9,85,60,100,125,80,75
+937,Ceruledge,Pokémon Piroespada,Fuego,Fantasma,Absorbe Fuego,,Armadura Frágil,9,75,125,80,60,100,85
+938,Tadbulb,Pokémon Electrocuajo,Eléctrico,,Ritmo Propio,Electricidad Estática,Humedad,9,61,31,41,59,35,45
+939,Bellibolt,Pokémon Electrorrana,Eléctrico,,Dinamo,Electricidad Estática,Humedad,9,109,64,91,103,83,45
+940,Wattrel,Pokémon Paíño,Eléctrico,Volador,Energía Eólica,Absorbe Electricidad,Tenacidad,9,40,40,35,55,40,70
+941,Kilowattrel,Pokémon Fregata,Eléctrico,Volador,Energía Eólica,Absorbe Electricidad,Tenacidad,9,70,70,60,105,60,125
+942,Maschiff,Pokémon Bisoño,Siniestro,,Intimidación,Fuga,Vigilante,9,60,78,60,40,51,51
+943,Mabosstiff,Pokémon Jefazo,Siniestro,,Intimidación,Perro Guardián,Vigilante,9,80,120,90,60,70,85
+944,Shroodle,Pokémon Ratón Veneno,Veneno,Normal,Liviano,Hurto,Bromista,9,40,65,35,40,35,75
+945,Grafaiai,Pokémon Mono Veneno,Veneno,Normal,Liviano,Toque Tóxico,Bromista,9,63,95,65,80,72,110
+946,Bramblin,Pokémon Estepicursor,Planta,Fantasma,Surcavientos,,Allanamiento,9,40,65,30,45,35,60
+947,Brambleghast,Pokémon Estepicursor,Planta,Fantasma,Surcavientos,,Allanamiento,9,55,115,70,80,70,90
+948,Toedscool,Pokémon Auricularia,Tierra,Planta,Poder Fúngico,,,9,40,40,35,50,100,70
+949,Toedscruel,Pokémon Auricularia,Tierra,Planta,Poder Fúngico,,,9,80,70,65,80,120,100
+950,Klawf,Pokémon Emboscada,Roca,,Coraza Ira,Caparazón,Regeneración,9,70,100,115,35,55,75
+951,Capsakid,Pokémon Habanero,Planta,,Clorofila,Insomnio,Zoquete,9,50,62,40,62,40,50
+952,Scovillain,Pokémon Habanero,Planta,Fuego,Clorofila,Insomnio,Veleta,9,65,108,65,108,65,75
+953,Rellor,Pokémon Pelotero,Bicho,,Ojo Compuesto,,Mudar,9,41,50,60,31,58,30
+954,Rabsca,Pokémon Pelotero,Bicho,Psíquico,Sincronía,,Telepatía,9,75,50,85,115,100,45
+955,Flittle,Pokémon Volantes,Psíquico,,Anticipación,Cacheo,Impulso,9,30,35,30,55,30,75
+956,Espathra,Pokémon Avestruz,Psíquico,,Oportunista,Cacheo,Impulso,9,95,60,60,101,60,105
+957,Tinkatink,Pokémon Forja,Hada,Acero,Rompemoldes,Ritmo Propio,Hurto,9,50,45,45,35,64,58
+958,Tinkatuff,Pokémon Martillo,Hada,Acero,Rompemoldes,Ritmo Propio,Hurto,9,65,55,55,45,82,78
+959,Tinkaton,Pokémon Martillo,Hada,Acero,Rompemoldes,Ritmo Propio,Hurto,9,85,75,77,70,105,94
+960,Wiglett,Pokémon Cóngrido,Agua,,Baba,Cobardía,Velo Arena,9,10,55,25,35,25,95
+961,Wugtrio,Pokémon Cóngrido,Agua,,Baba,Cobardía,Velo Arena,9,35,100,50,50,70,120
+962,Bombirdier,Pokémon Arrojador,Volador,Siniestro,Sacapecho,Vista Lince,Transportarrocas,9,70,103,85,60,85,82
+963,Finizen,Pokémon Delfín,Agua,,Velo Agua,,,9,70,45,40,45,40,75
+964,Palafin,Pokémon Delfín,Agua,,Cambio Heroico,,,9,100,70,72,53,62,100
+965,Varoom,Pokémon Monocilindro,Acero,Veneno,Funda,,Inicio Lento,9,45,70,63,30,45,47
+966,Revavroom,Pokémon Policilindro,Acero,Veneno,Funda,,Filtro,9,80,119,90,54,67,90
+967,Cyclizar,Pokémon Montura,Dragón,Normal,Mudar,,Regeneración,9,70,95,65,85,65,121
+968,Orthworm,Pokémon Lombriz,Acero,,Geofagia,,Velo Arena,9,70,85,145,60,55,65
+969,Glimmet,Pokémon Mineral,Roca,Veneno,Capa Tóxica,,Corrosión,9,48,35,42,105,60,60
+970,Glimmora,Pokémon Mineral,Roca,Veneno,Capa Tóxica,,Corrosión,9,83,55,90,130,81,86
+971,Greavard,Pokémon Can Fantasma,Fantasma,,Recogida,,Peluche,9,50,61,60,30,55,34
+972,Houndstone,Pokémon Can Fantasma,Fantasma,,Ímpetu Arena,,Peluche,9,72,101,100,50,97,68
+973,Flamigo,Pokémon Sincronizado,Volador,Lucha,Intrépido,Tumbos,Unísono,9,82,115,74,75,64,90
+974,Cetoddle,Pokémon Geoballena,Hielo,,Sebo,Manto Níveo,Potencia Bruta,9,108,68,45,30,40,43
+975,Cetitan,Pokémon Geoballena,Hielo,,Sebo,Quitanieves,Potencia Bruta,9,170,113,65,45,55,73
+976,Veluza,Pokémon Sueltalastre,Agua,Psíquico,Rompemoldes,,Cortante,9,90,102,73,78,65,70
+977,Dondozo,Pokémon Gran Siluro,Agua,,Ignorante,Despiste,Velo Agua,9,150,100,115,65,65,35
+978,Tatsugiri,Pokémon Mimetismo,Dragón,Agua,Comandar,,Colector,9,68,50,60,120,95,82
+979,Annihilape,Pokémon Mono Furia,Lucha,Fantasma,Espíritu Vital,Fuerza Mental,Competitivo,9,110,115,80,50,90,90
+980,Clodsire,Pokémon Pez Púas,Veneno,Tierra,Punto Tóxico,Absorbe Agua,Ignorante,9,130,75,60,45,100,20
+981,Farigiraf,Pokémon Gran Cuello,Normal,Psíquico,Rumia,Cola Armadura,Herbívoro,9,120,90,70,110,70,60
+982,Dudunsparce,Pokémon Serpiente Tierra,Normal,,Dicha,Fuga,Cobardía,9,125,100,80,85,75,55
+983,Kingambit,Pokémon Gran Espada,Siniestro,Acero,Competitivo,General Supremo,Presión,9,100,135,120,60,85,50
+984,Colmilargo,Pokémon Paradoja,Tierra,Lucha,Paleosíntesis,,,9,115,131,131,53,53,87
+985,Colagrito,Pokémon Paradoja,Hada,Psíquico,Paleosíntesis,,,9,115,65,99,65,115,111
+986,Furioseta,Pokémon Paradoja,Planta,Siniestro,Paleosíntesis,,,9,111,127,99,79,99,55
+987,Melenaleteo,Pokémon Paradoja,Fantasma,Hada,Paleosíntesis,,,9,55,55,55,135,135,135
+988,Reptalada,Pokémon Paradoja,Bicho,Lucha,Paleosíntesis,,,9,85,135,79,85,105,81
+989,Pelarena,Pokémon Paradoja,Eléctrico,Tierra,Paleosíntesis,,,9,85,81,97,121,85,101
+990,Ferrodada,Pokémon Paradoja,Tierra,Acero,Carga Cuark,,,9,90,112,120,72,70,106
+991,Ferrosaco,Pokémon Paradoja,Hielo,Agua,Carga Cuark,,,9,56,80,114,124,60,136
+992,Ferropalmas,Pokémon Paradoja,Lucha,Eléctrico,Carga Cuark,,,9,154,140,108,50,68,50
+993,Ferrocuello,Pokémon Paradoja,Siniestro,Volador,Carga Cuark,,,9,94,80,86,122,80,108
+994,Ferropolilla,Pokémon Paradoja,Fuego,Veneno,Carga Cuark,,,9,80,70,60,140,110,110
+995,Ferropúas,Pokémon Paradoja,Roca,Eléctrico,Carga Cuark,,,9,100,134,110,70,84,72
+996,Frigibax,Pokémon Aleta Hielo,Dragón,Hielo,Termoconversión,,Gélido,9,65,75,45,35,45,55
+997,Arctibax,Pokémon Aleta Hielo,Dragón,Hielo,Termoconversión,,Gélido,9,90,95,66,45,65,62
+998,Baxcalibur,Pokémon Dragón Hielo,Dragón,Hielo,Termoconversión,,Gélido,9,115,145,92,75,86,87
+999,Gimmighoul,Pokémon Cofre,Fantasma,,Cobardía,,,9,45,30,70,75,70,10
+1000,Gholdengo,Pokémon Tesoro,Acero,Fantasma,Cuerpo Áureo,,,9,87,60,95,133,91,84
+1001,Wo-Chien,Pokémon Debacle,Siniestro,Planta,Tablilla Debacle,,,9,85,85,100,95,135,70
+1002,Chien-Pao,Pokémon Debacle,Siniestro,Hielo,Espada Debacle,,,9,80,120,80,90,65,135
+1003,Ting-Lu,Pokémon Debacle,Siniestro,Tierra,Caldero Debacle,,,9,155,110,125,55,80,45
+1004,Chi-Yu,Pokémon Debacle,Siniestro,Fuego,Abalorio Debacle,,,9,55,80,80,135,120,100
+1005,Bramaluna,Pokémon Paradoja,Dragón,Siniestro,Paleosíntesis,,,9,105,139,71,55,101,119
+1006,Ferropaladín,Pokémon Paradoja,Hada,Lucha,Carga Cuark,,,9,74,130,90,120,60,116
+1007,Koraidon,Pokémon Paradoja,Lucha,Dragón,Latido Oricalco,,,9,100,135,115,85,100,135
+1008,Miraidon,Pokémon Paradoja,Eléctrico,Dragón,Motor Hadrónico,,,9,100,85,100,135,115,135
+1009,Ondulagua,Pokémon Paradoja,Agua,Dragón,Paleosíntesis,,,9,99,83,91,125,83,109
+1010,Ferroverdor,Pokémon Paradoja,Planta,Psíquico,Carga Cuark,,,9,90,130,88,70,108,104
+1011,Dipplin,Pokémon Manzamelo,Planta,Dragón,Néctar Dulce,Gula,Viscosidad,9,80,80,110,95,80,40
+1012,Poltchageist,Pokémon Matcha,Planta,Fantasma,Hospitalidad,,Ignífugo,9,40,45,45,74,54,50
+1013,Sinistcha,Pokémon Matcha,Planta,Fantasma,Hospitalidad,,Ignífugo,9,71,60,106,121,80,70
+1014,Okidogi,Pokémon Esbirro,Veneno,Lucha,Cadena Tóxica,,Perro Guardián,9,88,128,115,58,86,80
+1015,Munkidori,Pokémon Esbirro,Veneno,Psíquico,Cadena Tóxica,,Cacheo,9,88,75,66,130,90,106
+1016,Fezandipiti,Pokémon Esbirro,Veneno,Hada,Cadena Tóxica,,Experto,9,88,91,82,70,125,99
+1017,Ogerpon,Pokémon Máscara,Planta,,Competitivo,,,9,80,120,84,60,96,110
+1018,Archaludon,Pokémon Aleación,Acero,Dragón,Firmeza,Robustez,Acérrimo,9,90,105,130,125,65,85
+1019,Hydrapple,Pokémon Manzanhidra,Planta,Dragón,Néctar Dulce,Regeneración,Viscosidad,9,106,80,110,120,80,44
+1020,Flamariete,Pokémon Paradoja,Fuego,Dragón,Paleosíntesis,,,9,105,115,121,65,93,91
+1021,Electrofuria,Pokémon Paradoja,Eléctrico,Dragón,Paleosíntesis,,,9,125,73,91,137,89,75
+1022,Ferromole,Pokémon Paradoja,Roca,Psíquico,Carga Cuark,,,9,90,120,80,68,108,124
+1023,Ferrotesta,Pokémon Paradoja,Acero,Psíquico,Carga Cuark,,,9,90,72,100,122,108,98
+1024,Terapagos,Pokémon Teracristal,Normal,,Teracambio,,,9,90,65,85,65,85,60
+1025,Pecharunt,Pokémon Controlador,Veneno,Fantasma,Títere Tóxico,,,9,88,88,160,88,88,88

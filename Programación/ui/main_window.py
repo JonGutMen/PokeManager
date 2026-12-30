@@ -5,8 +5,8 @@ from pathlib import Path
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QPalette
 from PySide6.QtWidgets import (
-    QComboBox, QFileDialog, QFrame, QHBoxLayout, QLabel, QMainWindow, QMessageBox,
-    QPushButton, QStackedWidget, QVBoxLayout, QWidget,
+    QComboBox, QDialog, QFileDialog, QFrame, QHBoxLayout, QLabel, QMainWindow, QMessageBox,
+    QPlainTextEdit, QPushButton, QStackedWidget, QVBoxLayout, QWidget,
 )
 
 from controllers import (
@@ -15,7 +15,7 @@ from controllers import (
 )
 from database.connection import SessionLocal
 from services import (
-    ContextoSesion, ServicioEstadisticas, ServicioRegistroActividad,
+    ContextoSesion, PortapapelesEquipo, ServicioEstadisticas, ServicioRegistroActividad,
 )
 from ui.components import GlobalSearch, SidebarButton
 from ui.dialogs import (
@@ -25,6 +25,9 @@ from ui.pages.catalog_page import CatalogPage
 from ui.pages.dashboard_page import DashboardPage
 from ui.pages.statistics_page import StatisticsPage
 from ui.pokemon_config_dialog import PokemonConfigDialog, SelectPokemonDialog
+from ui.filtcomp_dialogs import (
+    ComparePokemonDialog, FilterPokemonDialog, FilteredPokemonResultsDialog, PasteTeamDialog,
+)
 
 
 class MainWindow(QMainWindow):
@@ -37,13 +40,16 @@ class MainWindow(QMainWindow):
         self.session_context = ContextoSesion("Usuario")
         self.activity_service = ServicioRegistroActividad(activity_path)
         self.stats_service = ServicioEstadisticas(self.activity_service)
+        self.portapapeles_equipo = PortapapelesEquipo()
 
         controller_options = {
             "session_context": self.session_context,
             "activity_service": self.activity_service,
         }
         self.entrenador_controller = EntrenadorController(session_factory, **controller_options)
-        self.equipo_controller = EquipoController(session_factory, **controller_options)
+        self.equipo_controller = EquipoController(
+            session_factory, portapapeles_service=self.portapapeles_equipo, **controller_options
+        )
         self.pokemon_controller = PokemonController(session_factory, **controller_options)
         self.catalogo_controller = CatalogoController(session_factory, **controller_options)
         self.estadisticas_controller = EstadisticasController(
@@ -218,6 +224,8 @@ class MainWindow(QMainWindow):
             "Aún no hay entrenadores", "Crea el primer entrenador para comenzar a organizar equipos.", "♟",
         )
         self.trainers_page.add_record_action("Eliminar seleccionado", "delete_trainer")
+        self.trainers_page.add_record_action("Pegar equipo copiado", "paste_team")
+        self.trainers_page.set_record_action_available("paste_team", False)
         self.trainers_page.record_action_requested.connect(self._trainer_record_action)
 
         self.teams_page = self._add_catalog_page(
@@ -229,6 +237,8 @@ class MainWindow(QMainWindow):
         self.teams_page.add_record_action("Añadir Pokémon", "add_pokemon")
         self.teams_page.add_record_action("Retirar Pokémon", "remove_pokemon")
         self.teams_page.add_record_action("Configurar Pokémon", "configure_pokemon")
+        self.teams_page.add_record_action("Copiar equipo", "copy_team")
+        self.teams_page.add_record_action("Duplicar equipo", "duplicate_team")
         self.teams_page.record_action_requested.connect(self._team_record_action)
 
         self.pokedex_page = self._add_catalog_page(
@@ -236,23 +246,33 @@ class MainWindow(QMainWindow):
             ["N.º Pokédex", "Nombre", "Tipo 1", "Tipo 2", "Generación", "HP", "Ataque", "Defensa", "At. Esp.", "Def. Esp.", "Velocidad"],
             "Importar catálogo", "La Pokédex está vacía", "Importa el catálogo local para mostrar las especies disponibles.", "⌕",
         )
-        self.pokedex_page.set_info("Las especies se consultan directamente desde SQLite.")
+        self.pokedex_page.set_info("Las especies se consultan directamente desde SQLite. Filtra ejemplares de equipos o compara estadísticas base.")
+        self.pokedex_page.add_global_action("Filtrar Pokémon", "filter_pokemon")
+        self.pokedex_page.add_global_action("Comparar Pokémon", "compare_pokemon")
 
         self.objects_page = self._add_catalog_page(
-            "objects", "Objetos", "Administra el catálogo de objetos equipables.",
-            ["ID", "Nombre", "Categoría", "Descripción"], "＋  Nuevo objeto",
+            "objects", "Objetos", "Administra el catálogo de objetos equipables. Haz doble clic en una fila para ver la descripción completa.",
+            ["ID", "Nombre", "Categoría", "Descripción", "Efecto"], "＋  Nuevo objeto",
             "No hay objetos cargados", "Los objetos importados o creados aparecerán aquí.", "✧",
         )
+        self.objects_page.configure_columns({0: 60, 1: 170, 2: 125, 3: 330, 4: 330})
         self.objects_page.add_record_action("Eliminar objeto", "delete_object")
         self.objects_page.record_action_requested.connect(self._catalog_record_action)
+        self.objects_page.record_double_clicked.connect(
+            lambda record_id: self._show_catalog_details("objects", record_id)
+        )
 
         self.moves_page = self._add_catalog_page(
-            "moves", "Movimientos", "Administra los movimientos y sus características.",
-            ["ID", "Nombre", "Tipo", "Categoría", "Potencia", "Precisión", "PP"], "＋  Nuevo movimiento",
+            "moves", "Movimientos", "Consulta las características y descripción de cada movimiento. Haz doble clic en una fila para ver todos los detalles.",
+            ["ID", "Nombre", "Tipo", "Categoría", "Potencia", "Precisión", "PP", "Descripción"], "＋  Nuevo movimiento",
             "No hay movimientos cargados", "Los movimientos importados o creados aparecerán aquí.", "⚔",
         )
+        self.moves_page.configure_columns({0: 55, 1: 155, 2: 100, 3: 105, 4: 80, 5: 90, 6: 55, 7: 370})
         self.moves_page.add_record_action("Eliminar movimiento", "delete_move")
         self.moves_page.record_action_requested.connect(self._catalog_record_action)
+        self.moves_page.record_double_clicked.connect(
+            lambda record_id: self._show_catalog_details("moves", record_id)
+        )
 
         self.statistics_page = StatisticsPage()
         self.statistics_page.generate_requested.connect(self._generate_weekly_report)
@@ -268,6 +288,7 @@ class MainWindow(QMainWindow):
             empty_message=empty_message, empty_symbol=empty_symbol,
         )
         page.action_requested.connect(self._open_create_form)
+        page.global_action_requested.connect(self._pokedex_global_action)
         self._add_page(key, page)
         return page
 
@@ -346,7 +367,7 @@ class MainWindow(QMainWindow):
 
             objects = self.catalogo_controller.listar_objetos()
             self.objects_page.set_records([
-                (item["id"], [item["id"], item["nombre"], item["categoria"], item["descripcion"]])
+                (item["id"], [item["id"], item["nombre"], item["categoria"], item["descripcion"], item["efecto"]])
                 for item in objects
             ])
             self.objects_page.set_info(f"{len(objects)} objeto(s) en el catálogo local.")
@@ -354,7 +375,7 @@ class MainWindow(QMainWindow):
             moves = self.catalogo_controller.listar_movimientos()
             self.moves_page.set_records([
                 (item["id"], [item["id"], item["nombre"], item["tipo"], item["categoria"],
-                              item["potencia"], item["precision"], item["pp"]])
+                              item["potencia"], item["precision"], item["pp"], item["descripcion"]])
                 for item in moves
             ])
             self.moves_page.set_info(f"{len(moves)} movimiento(s) en el catálogo local.")
@@ -452,6 +473,9 @@ class MainWindow(QMainWindow):
             self._show_error("No se pudo crear el equipo", exc)
 
     def _trainer_record_action(self, action: str, trainer_id: int) -> None:
+        if action == "paste_team":
+            self._paste_team(trainer_id)
+            return
         if action != "delete_trainer":
             return
         row_name = self._selected_cell_text(self.trainers_page, 1)
@@ -477,6 +501,88 @@ class MainWindow(QMainWindow):
             self._remove_pokemon(team_id)
         elif action == "configure_pokemon":
             self._configure_pokemon(team_id)
+        elif action == "copy_team":
+            self._copy_team(team_id)
+        elif action == "duplicate_team":
+            self._duplicate_team(team_id)
+
+    def _copy_team(self, team_id: int) -> None:
+        try:
+            summary = self.equipo_controller.copiar_equipo(team_id)
+            self.trainers_page.set_record_action_available("paste_team", True)
+            self.statusBar().showMessage(
+                f"Equipo '{summary['nombre']}' copiado: {summary['numero_pokemon']} Pokémon. "
+                "Selecciona un entrenador y pulsa 'Pegar equipo copiado'.", 9000
+            )
+        except Exception as exc:
+            self._show_error("No se pudo copiar el equipo", exc)
+
+    def _paste_team(self, entrenador_id: int) -> None:
+        summary = self.portapapeles_equipo.resumen()
+        if summary is None:
+            QMessageBox.information(self, "Portapapeles vacío", "Copia primero un equipo.")
+            self.trainers_page.set_record_action_available("paste_team", False)
+            return
+        trainer_name = self._selected_cell_text(self.trainers_page, 1)
+        dialog = PasteTeamDialog(summary["nombre"], trainer_name, self)
+        if not dialog.exec():
+            return
+        try:
+            result = self.equipo_controller.pegar_equipo(dialog.team_name(), entrenador_id)
+            self.refresh_data()
+            self.statusBar().showMessage(
+                f"Equipo '{result['nombre']}' pegado para {result['entrenador']} "
+                f"con {result['numero_pokemon']} Pokémon.", 8000
+            )
+        except Exception as exc:
+            self._show_error("No se pudo pegar el equipo", exc)
+
+    def _duplicate_team(self, team_id: int) -> None:
+        try:
+            result = self.equipo_controller.duplicar_equipo(team_id)
+            self.refresh_data()
+            self.statusBar().showMessage(
+                f"Equipo duplicado como '{result['nombre']}' para {result['entrenador']}. "
+                f"Se han copiado {result['numero_pokemon']} Pokémon.", 8000
+            )
+        except Exception as exc:
+            self._show_error("No se pudo duplicar el equipo", exc)
+
+    def _pokedex_global_action(self, action: str) -> None:
+        if action == "filter_pokemon":
+            self._filter_configured_pokemon()
+        elif action == "compare_pokemon":
+            self._compare_pokemon()
+
+    def _filter_configured_pokemon(self) -> None:
+        try:
+            species = self.pokemon_controller.listar_especies()
+            dialog = FilterPokemonDialog(
+                species,
+                max_level=getattr(self.pokemon_controller.reglas, "nivel_maximo", 100),
+                parent=self,
+            )
+            if not dialog.exec():
+                return
+            results = self.pokemon_controller.filtrar_pokemon_configurados(**dialog.filters())
+            result_dialog = FilteredPokemonResultsDialog(results, self)
+            result_dialog.exec()
+            self.statusBar().showMessage(f"Filtro aplicado: {len(results)} Pokémon encontrado(s).", 6000)
+        except Exception as exc:
+            self._show_error("No se pudieron filtrar los Pokémon", exc)
+
+    def _compare_pokemon(self) -> None:
+        try:
+            species = self.pokemon_controller.listar_especies()
+            if len(species) < 2:
+                QMessageBox.information(
+                    self, "Pokédex insuficiente", "Necesitas al menos dos especies en la Pokédex para compararlas."
+                )
+                return
+            dialog = ComparePokemonDialog(species, self.pokemon_controller.comparar_especies, self)
+            dialog.exec()
+        except Exception as exc:
+            self._show_error("No se pudieron comparar los Pokémon", exc)
 
     def _configure_pokemon(self, team_id: int) -> None:
         try:
@@ -546,6 +652,60 @@ class MainWindow(QMainWindow):
                 self.statusBar().showMessage(f"{name} retirado del equipo.", 6000)
         except Exception as exc:
             self._show_error("No se pudo retirar el Pokémon", exc)
+
+    def _show_catalog_details(self, section: str, record_id: int) -> None:
+        """Muestra descripciones extensas en un diálogo legible al hacer doble clic."""
+        if section == "objects":
+            records = self.catalogo_controller.listar_objetos()
+            fields = (("Categoría", "categoria"), ("Descripción", "descripcion"), ("Efecto", "efecto"))
+            title_prefix = "Objeto"
+        elif section == "moves":
+            records = self.catalogo_controller.listar_movimientos()
+            fields = (
+                ("Tipo", "tipo"), ("Categoría", "categoria"), ("Potencia", "potencia"),
+                ("Precisión", "precision"), ("PP", "pp"), ("Descripción", "descripcion"),
+            )
+            title_prefix = "Movimiento"
+        else:
+            return
+
+        record = next((item for item in records if item["id"] == record_id), None)
+        if record is None:
+            self._show_error("Registro no encontrado", RuntimeError("El registro ya no existe en el catálogo."))
+            return
+
+        dialog = QDialog(self)
+        dialog.setWindowTitle(f"{title_prefix}: {record['nombre']}")
+        dialog.setMinimumSize(560, 420)
+        dialog.resize(680, 540)
+        layout = QVBoxLayout(dialog)
+        heading = QLabel(record["nombre"])
+        heading.setStyleSheet("font-size: 19px; font-weight: 700; color: #20283a; padding: 4px 0;")
+        layout.addWidget(heading)
+
+        for label, key in fields:
+            value = record.get(key)
+            if value is None or value == "":
+                continue
+            field_label = QLabel(label)
+            field_label.setStyleSheet("font-weight: 650; color: #35415a; padding-top: 5px;")
+            layout.addWidget(field_label)
+            text = QPlainTextEdit()
+            text.setReadOnly(True)
+            text.setStyleSheet(
+                "QPlainTextEdit { background: #ffffff; color: #20283a; "
+                "border: 1px solid #d5dce8; border-radius: 7px; padding: 6px; }"
+            )
+            text.setPlainText(str(value))
+            text.setMinimumHeight(42)
+            text.setMaximumHeight(125 if key in {"descripcion", "efecto"} else 55)
+            layout.addWidget(text)
+
+        close_button = QPushButton("Cerrar")
+        close_button.setObjectName("primaryButton")
+        close_button.clicked.connect(dialog.accept)
+        layout.addWidget(close_button, 0, Qt.AlignmentFlag.AlignRight)
+        dialog.exec()
 
     def _catalog_record_action(self, action: str, record_id: int) -> None:
         if action == "delete_object":

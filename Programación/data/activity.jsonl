@@ -1,3 +1,0 @@
-{"fecha_hora":"2026-12-29T10:59:56.589035+00:00","rol":"Administrador","accion":"MovimientoAñadidoAlCatalogo","tipo_entidad":"Movimiento","entidad_id":1,"detalles":{"id":1,"nombre":"Placaje"}}
-{"fecha_hora":"2026-12-29T11:00:14.023401+00:00","rol":"Administrador","accion":"MovimientoEliminadoDelCatalogo","tipo_entidad":"Movimiento","entidad_id":1,"detalles":{"nombre":"Placaje"}}
-{"fecha_hora":"2026-12-29T11:00:19.682052+00:00","rol":"Administrador","accion":"InformeSemanalGenerado","tipo_entidad":"Informe","entidad_id":null,"detalles":{"inicio":"2026-12-22T11:00:19.681424+00:00","fin":"2026-12-29T11:00:19.681424+00:00","total_eventos":2}}
