@@ -9,6 +9,11 @@ from PySide6.QtWidgets import (
     QPlainTextEdit, QPushButton, QStackedWidget, QVBoxLayout, QWidget,
 )
 
+from PySide6 import QtSvg
+
+from PySide6.QtCore import Qt, QSize
+from PySide6.QtGui import QColor, QPalette, QIcon
+
 from controllers import (
     CatalogoController, EntrenadorController, EquipoController,
     EstadisticasController, PokemonController,
@@ -111,21 +116,43 @@ class MainWindow(QMainWindow):
         section_label = QLabel("ESPACIO DE TRABAJO")
         section_label.setObjectName("sidebarSection")
         layout.addWidget(section_label)
+        ruta_iconos = Path(__file__).resolve().parent / "assets"
+
+        ruta_prueba = ruta_iconos / "entrenadores.svg"
+        icono_prueba = QIcon(str(ruta_prueba))
+
+        print("Ruta:", ruta_prueba)
+        print("Existe el archivo:", ruta_prueba.is_file())
+        print("Imagen vacía:", icono_prueba.pixmap(QSize(22, 22)).isNull())
+
         entries = [
-            ("⌂   Inicio", "dashboard"), ("♟   Entrenadores", "trainers"),
-            ("▦   Equipos", "teams"), ("⌕   Pokédex", "pokedex"),
-            ("✧   Objetos", "objects"), ("⚔   Movimientos", "moves"),
+            ("Inicio", "dashboard", "inicio.svg"),
+            ("Entrenadores", "trainers", "entrenadores.svg"),
+            ("Equipos", "teams", "equipos.svg"),
+            ("Pokédex", "pokedex", "pokedex.svg"),
+            ("Objetos", "objects", "objetos.svg"),
+            ("Movimientos", "moves", "movimientos.svg"),
         ]
-        for label, key in entries:
+
+        for label, key, archivo_icono in entries:
             button = SidebarButton(label, key)
-            button.clicked.connect(lambda _checked=False, section=key: self.navigate_to(section))
+
+            button.setIcon(QIcon(str(ruta_iconos / archivo_icono)))
+            button.setIconSize(QSize(22, 22))
+
+            button.clicked.connect(
+                lambda _checked=False, section=key: self.navigate_to(section)
+            )
+
             self._nav_buttons[key] = button
             layout.addWidget(button)
 
         admin_label = QLabel("ADMINISTRACIÓN")
         admin_label.setObjectName("sidebarSection")
         layout.addWidget(admin_label)
-        statistics_button = SidebarButton("▤   Estadísticas", "statistics")
+        statistics_button = SidebarButton("Estadísticas", "statistics")
+        statistics_button.setIcon(QIcon(str(ruta_iconos / "estadisticas.svg")))
+        statistics_button.setIconSize(QSize(22, 22))
         statistics_button.clicked.connect(lambda: self.navigate_to("statistics"))
         self._nav_buttons["statistics"] = statistics_button
         layout.addWidget(statistics_button)

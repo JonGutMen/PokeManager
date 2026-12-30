@@ -10,7 +10,7 @@ QMainWindow, QWidget#appRoot {
     color: #20283a;
 }
 QFrame#sidebar {
-    background: #172033;
+    background: #B30F0F;
     border: none;
 }
 QLabel#brandTitle {
@@ -19,18 +19,18 @@ QLabel#brandTitle {
     font-weight: 800;
 }
 QLabel#brandSubtitle {
-    color: #aab5cb;
+    color: #FFE0E0;
     font-size: 10px;
     letter-spacing: 1px;
 }
 QLabel#sidebarSection {
-    color: #8491aa;
+    color: #FFE0E0;
     font-size: 10px;
     font-weight: 700;
     padding: 14px 12px 5px 12px;
 }
 QPushButton#navButton {
-    color: #c9d2e3;
+    color: #FFFFFF;
     background: transparent;
     border: none;
     border-radius: 9px;
@@ -39,15 +39,15 @@ QPushButton#navButton {
     font-weight: 600;
 }
 QPushButton#navButton:hover {
-    background: #26324a;
-    color: #ffffff;
+    background: #980D0D;
+    color: #FFFFFF;
 }
 QPushButton#navButton:checked {
-    background: #4058a8;
-    color: #ffffff;
+    background: #800B0B;
+    color: #FFFFFF;
 }
 QLabel#sidebarFooter {
-    color: #8491aa;
+    color: #FFE0E0;
     font-size: 11px;
 }
 QFrame#topbar {
